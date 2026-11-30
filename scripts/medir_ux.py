@@ -9,7 +9,9 @@ pero sin severidad; por eso se corre aparte con Playwright).
 Uso:
     python scripts/medir_ux.py <base_url> <salida.json> [--rapido]
 
-`--rapido` mide solo móvil. Necesita Node (npx) y Chrome instalados, y el
+`--rapido` mide solo móvil. Cada medida de Lighthouse es la mediana de
+CORRIDAS (por defecto 3): en una máquina con poca memoria, una corrida
+suelta del mismo sitio dio TBT de 11.3 s y otra de 1.1 s. Necesita Node (npx) y Chrome instalados, y el
 archivo de axe-core en AXE_JS (por defecto, scripts/vendor/axe.min.js).
 """
 import datetime
@@ -32,6 +34,7 @@ PAGINAS = [
 ]
 CHROME = os.environ.get("CHROME_PATH",
                         r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+CORRIDAS = int(os.environ.get("CORRIDAS", "3"))
 AXE_JS = os.environ.get("AXE_JS", os.path.join(os.path.dirname(__file__), "vendor", "axe.min.js"))
 
 
@@ -58,6 +61,19 @@ def lighthouse(url, formato):
         "bytes_transferidos": round(num("total-byte-weight")),
         "lighthouse": r["lighthouseVersion"],
     }
+
+
+def mediana_de(url, formato, n):
+    import statistics
+    corridas = [lighthouse(url, formato) for _ in range(n)]
+    med = lambda xs: statistics.median(xs) if xs else None  # noqa: E731
+    out = {"corridas": n, "lighthouse": corridas[0]["lighthouse"], "puntajes": {}}
+    for cat in corridas[0]["puntajes"]:
+        out["puntajes"][cat] = med([c["puntajes"][cat] for c in corridas if c["puntajes"][cat] is not None])
+    for k in ("cls", "lcp_ms", "tbt_ms", "fcp_ms", "bytes_transferidos"):
+        out[k] = med([c[k] for c in corridas])
+        out[k + "_rango"] = [min(c[k] for c in corridas), max(c[k] for c in corridas)]
+    return out
 
 
 def axe(base):
@@ -102,7 +118,7 @@ def main():
     for nombre, ruta in PAGINAS:
         for formato in formatos:
             print(f"lighthouse {nombre} {formato}…", flush=True)
-            out["paginas"].setdefault(nombre, {})[formato] = lighthouse(base + ruta, formato)
+            out["paginas"].setdefault(nombre, {})[formato] = mediana_de(base + ruta, formato, CORRIDAS)
     print("axe…", flush=True)
     for nombre, por_formato in axe(base).items():
         for formato, v in por_formato.items():

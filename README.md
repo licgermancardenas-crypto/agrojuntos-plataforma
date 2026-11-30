@@ -108,7 +108,7 @@ agro_insumos_pe_data/          proyecto autocontenido de comercio exterior
 | `datos/acopio/acopio_hub.csv` | Cuánta carga alcanza cada centro candidato a 2, 4 y 6 horas |
 | `datos/acopio/acopio_huerfanos.csv` | Los 416 distritos con embarque que no caen en ningún territorio de venta |
 | `datos/acopio/senasa_exportadores.csv` | Establecimientos certificados por SENASA, cruzados con quien embarca |
-| `datos/geoespacial/h3_r5.csv` | 1,992 celdas hexagonales de ~292 km² con mercado, clientes y accesibilidad |
+| `datos/geoespacial/h3_r5.csv` | 2,043 celdas hexagonales de ~292 km² (1,993 con mercado, las que dibuja el mapa), con mercado, clientes y accesibilidad |
 | `datos/geoespacial/clusters_territorio.csv` | 57 territorios de venta detectados por densidad |
 | `datos/geoespacial/hubs_cobertura.csv` | Orden óptimo de apertura de centros, a 2, 4 y 6 horas |
 | `datos/geoespacial/hubs_distrito.csv` | Los 1,826 distritos del país con su centro, sus horas y la distancia al nodo vial usado |
@@ -522,8 +522,9 @@ Sobre las capas anteriores se construyeron tres análisis, en
 
 **Grilla H3.** Los sectores estadísticos miden entre 200 y 30,000 hectáreas, de
 modo que comparar dos zonas mirando sectores mezcla densidad con tamaño de la
-unidad de medida. La grilla hexagonal tiene área constante: 1,992 celdas de
-~292 km² en r5, y 5,198 de ~42 km² en r6. **280 celdas concentran la mitad del
+unidad de medida. La grilla hexagonal tiene área constante: 2,043 celdas de
+~292 km² en r5 —1,993 con mercado, que son las del mapa— y 5,198 de ~42 km² en
+r6. **280 celdas concentran la mitad del
 mercado atendible.**
 
 **Territorios de venta.** DBSCAN con radio de 15 km sobre el 80% superior del

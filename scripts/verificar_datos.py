@@ -16,6 +16,7 @@ Es exactamente el trabajo que conviene que haga una máquina en cada push.
 Uso:
     python scripts/verificar_datos.py
 """
+import csv
 import glob
 import io
 import json
@@ -205,6 +206,21 @@ def documentacion():
         ("margen del mayor punto",
          "{:,.0f}".format(can["viabilidad"]["escenarios"][1]["margen_mayor"])),
     ]
+    # La grilla H3. El README decía 1,992 celdas cuando el archivo tenía 2,043
+    # y el mapa dibujaba 1,993: la cifra se escribió una vez y nadie la volvió
+    # a mirar. Se cuentan las tres —r5 entera, r5 con mercado, r6— desde los
+    # CSV que el README describe.
+    for res, con_mercado in (("r5", True), ("r6", False)):
+        ruta = os.path.join(RAIZ, "datos", "geoespacial", "h3_%s.csv" % res)
+        if not os.path.exists(ruta):
+            continue
+        with io.open(ruta, encoding="utf-8-sig") as fh:
+            filas = list(csv.DictReader(fh))
+        esperadas.append(("celdas %s" % res, "%s celdas" % mil(len(filas))
+                          if res == "r5" else "%s de ~" % mil(len(filas))))
+        if con_mercado:
+            esperadas.append(("celdas %s con mercado" % res, "%s con mercado" % mil(
+                sum(1 for f in filas if float(f["sam_usd"] or 0) > 0))))
     for que, valor in esperadas:
         if valor in txt:
             print("  %-30s %s: ok" % (que, valor))

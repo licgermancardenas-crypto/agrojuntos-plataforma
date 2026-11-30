@@ -792,3 +792,21 @@ html:not([data-cifras]) .periodo{display:none}
    de la última fila (22px) se escapaba hacia afuera y empujaba la nota de
    abajo al llegar el dato, que el esqueleto no tenía cómo prever. */
 #preCal{display:flow-root; min-height:146px}
+
+/* ------------------------------------------------ encabezado del teléfono --
+   En el teléfono el encabezado apilaba título, subtítulo, «clientes ·
+   territorios», el selector de periodo, Buscar y el tema: unos 170px antes
+   del primer dato, una quinta parte de la pantalla, en todas las vistas. Aquí
+   queda en una fila —la marca, la lupa y el tema— y el periodo, donde aparece,
+   en la siguiente. El subtítulo y el conteo repiten lo que dice el resumen. */
+@media (max-width:600px){
+  header.top{gap:8px 10px; padding-top:12px; flex-wrap:wrap}
+  .brand{gap:0}
+  .brand h1{font-size:19px}
+  .brand > span,.marca-resto,.upd{display:none}
+  .bbtn{width:40px; height:40px; padding:0; justify-content:center}
+  .bbtn .bbtn-txt{display:none}
+  .bbtn > span[aria-hidden]{font-size:22px; line-height:1}
+  .tema button{min-width:38px; padding-left:8px; padding-right:8px}
+  .periodo{order:9; flex-basis:100%; margin-right:0}
+}

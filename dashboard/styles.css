@@ -37,7 +37,7 @@
      cuántos píxeles mide: así se puede subir la escala entera sin recorrer el
      archivo buscando números sueltos. */
   --t-micro:9.5px;    /* marcas dentro de un gráfico */
-  --t-etiqueta:11.5px;/* rótulos en mayúsculas */
+  --t-etiqueta:12px;  /* rótulos en mayúsculas: 12 y no 11.5, el mínimo legible */
   --t-menor:12px;     /* notas al pie, apoyos */
   --t-apoyo:12.5px;   /* texto secundario */
   --t-dato:14px;      /* celdas de tabla y párrafos de tarjeta */
@@ -145,7 +145,7 @@ select,input[type="search"]{padding-top:9px; padding-bottom:9px}
 .saltar:focus{left:12px}
 .brand{display:flex; flex-direction:column; gap:3px; margin-right:auto}
 .brand h1{font-size:var(--t-titulo); font-weight:700; letter-spacing:-.015em}
-.brand span{font-size:var(--t-apoyo); color:var(--muted)}
+.brand > span{font-size:var(--t-apoyo); color:var(--muted)}
 .upd{font-size:var(--t-menor); color:var(--faint); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace;
   /* Se llena cuando llega el resumen, y vacía no ocupaba nada: al llenarse
      empujaba en lateral los controles del encabezado y, en el teléfono, donde
@@ -342,6 +342,10 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
 .card > .h h3{font-size:var(--t-base); font-weight:600}
 .card .b{padding:14px 15px}
 .card .b p{margin:0 0 8px; font-size:var(--t-dato); color:var(--ink2); line-height:1.55}
+/* Un párrafo de tarjeta no pasa de 75 caracteres por línea. Ocupaban el ancho
+   entero —unos 170 caracteres en escritorio— y el ojo perdía el comienzo de
+   la línea siguiente. Las tablas y los gráficos siguen a todo el ancho. */
+.card .b p,.card .b .note{max-width:75ch}
 .card .b p:last-child{margin:0}
 
 /* Una tarjeta que ocupa el alto de su fila. En el resumen, la curva mensual

@@ -688,6 +688,11 @@ function conCapas(cb){
     cargandoCapas=false; marcarCargando(false);
     // El selector de provincia nace vacio porque su capa es diferida.
     try{ poblarUnidades(); }catch(e){}
+    /* La cabecera se pinta al abrir, cuando todavía no hay sectores, y se
+       queda con los totales de la grilla. Sin repintarla aquí decía «1,993
+       celdas · 153,984 clientes» con los sectores ya dibujados y el pie
+       diciendo otra cosa. */
+    renderKpis();
     var cs=esperandoCapas; esperandoCapas=[];
     cs.forEach(function(f){ f(true); });
   }).catch(function(e){
@@ -708,6 +713,12 @@ var IS_SAM=2, IS_CLI=3, IS_HRS=4, IS_DEP=5, IS_REG=6, IS_PROV=7, IS_TER=8;
 var css=getComputedStyle(document.documentElement);
 function tok(n){ return css.getPropertyValue(n).trim(); }
 function refresh(){ css=getComputedStyle(document.documentElement); }
+/* Los clientes de los sectores viajan con decimales para que la suma no
+   acumule redondeos. Se muestran truncados, con la misma regla que el resumen
+   —`int()` en build_dashboard_data.py—: así un departamento filtrado en el
+   mapa da la misma cifra que su fila en la tabla de regiones (Ica, 3,863.7 →
+   3,863 en las dos). */
+function enteros(v){ return Math.floor(v+1e-6); }
 function nf(v,d){ return (+v).toLocaleString("es-PE",
   {minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
 function usd(v){
@@ -738,7 +749,7 @@ function renderKpis(){
     k=[{v:nf(SECT.length), l:"sectores"},
        {v:usd(SECT.reduce(function(a,x){ return a+x[IS_SAM]; },0)*1000),
         l:"mercado"},
-       {v:nf(SECT.reduce(function(a,x){ return a+x[IS_CLI]; },0)), l:"clientes"}];
+       {v:nf(enteros(SECT.reduce(function(a,x){ return a+x[IS_CLI]; },0))), l:"clientes"}];
   } else if(!porCelda && st.vista==="prov"){
     k=[{v:nf(PROVS.length), l:"provincias"},
        {v:usd(PROVS.reduce(function(a,p){ return a+p.sam; },0)), l:"mercado"},
@@ -816,7 +827,7 @@ function aplicarFiltros(){
     var fs=SECT.filter(visibleSect);
     n=fs.length; unidad=n===1?" sector":" sectores";
     sam=fs.reduce(function(s,x){ return s+x[IS_SAM]; },0)*1000;
-    cli=fs.reduce(function(s,x){ return s+x[IS_CLI]; },0);
+    cli=enteros(fs.reduce(function(s,x){ return s+x[IS_CLI]; },0));
   } else if(PROVS && st.vista==="prov"){
     var fp=PROVS.filter(function(p){
       if(st.dep>=0 && p.i!==st.dep) return false;
@@ -833,9 +844,24 @@ function aplicarFiltros(){
     n=f.length; unidad=n===1?" celda":" celdas";
     sam=f.reduce(function(s,h){ return s+h[SAM]; },0)*1000;
     cli=f.reduce(function(s,h){ return s+h[CLI]; },0);
+    /* Sin filtros, el total exacto de la grilla y no la suma de celdas
+       redondeadas: es el que muestra la cabecera, y sumar los redondeos daba
+       US$ 502.7 MM abajo contra 502.6 arriba. */
+    if(n===HEX.length){ sam=M.sam; cli=M.clientes; }
+  }
+  /* El total nacional es el de los sectores: 156,880 clientes, el mismo del
+     resumen. La grilla y las provincias suman menos porque no cubren todo
+     —sectores sin celda, provincias sin forma en el cruce—, y sin filtros lo
+     dicen, para que la diferencia no parezca un error. */
+  var fuera="";
+  if(SECT && unidad.indexOf("sector")<0 && st.dep<0 && st.ter<0 && st.prov<0 &&
+     st.reg<0 && !st.q){
+    var tot=SECT.reduce(function(s,x){ return s+x[IS_CLI]; },0);
+    var p=100*(1-cli/tot);
+    if(p>=0.05) fuera=" · deja fuera el "+nf(p,1)+"% de los clientes";
   }
   document.getElementById("cuenta").textContent =
-    nf(n)+unidad+" · "+usd(sam)+" · "+nf(cli)+" clientes";
+    nf(n)+unidad+" · "+usd(sam)+" · "+nf(cli)+" clientes"+fuera;
   renderList(); renderDet(); draw();
 }
 

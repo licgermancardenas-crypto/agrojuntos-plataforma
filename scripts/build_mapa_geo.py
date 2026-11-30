@@ -266,7 +266,12 @@ for _, r in sec_pt.sort_values("s_sam_usd", ascending=False).iterrows():
     sectores_pt.append([
         round(float(r["lon"]), 3), round(float(r["lat"]), 3),
         int(round(float(r["s_sam_usd"]) / 1000)),      # SAM en miles de US$
-        int(round(float(r["s_clientes_sam"]))),
+        # Clientes con tres decimales y no redondeados a entero. El atlas suma
+        # estos valores en el navegador, y 6,873 redondeos acumulaban +9: el pie
+        # del mapa decía 156,889 donde el resumen dice 156,880. Con tres
+        # decimales la suma nacional da 156,880.41 y se muestra igual que el
+        # modelo; con uno o dos, la deriva todavía cruzaba el entero.
+        round(float(r["s_clientes_sam"]), 3),
         finito(r["horas_capital_real"]),
         i_dep_sec.get(key(r["dep"]), -1),
         i_reg_sec.get(str(r["region_nat"]).upper(), -1),

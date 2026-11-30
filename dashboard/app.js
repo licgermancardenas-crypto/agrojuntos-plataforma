@@ -4772,10 +4772,22 @@ function fchMolecula(k) {
            "precio público todavía: la comparación se puede hacer cuando " +
            "alguno aparezca en una de las tiendas relevadas.</p></div>");
   }
-  h.push('<div class="b"><p class="sub">Todos los registrados: ' +
-         prods.map(function (p) {
-           return fchLink("producto", p.n.toUpperCase(), p.n);
-         }).join(" · ") + "</p></div>");
+  /* Todos los productos de la molécula, como lista y no como un párrafo de
+     enlaces separados por puntos: con cien nombres corridos no había forma de
+     recorrerlos con la vista ni con el teclado. Los doce primeros a la vista y
+     el resto plegado. */
+  var items = prods.map(function (p) {
+    return "<li>" + fchLink("producto", p.n.toUpperCase(), p.n) + "</li>";
+  });
+  var VISTOS = 12;
+  h.push('<div class="b"><p class="eyebrow">Todos los registrados · ' +
+         nf(items.length) + '</p><ul class="fchlista">' +
+         items.slice(0, VISTOS).join("") + "</ul>" +
+         (items.length > VISTOS
+           ? '<details class="fchmas"><summary>Ver los ' + nf(items.length) +
+             '</summary><ul class="fchlista">' + items.slice(VISTOS).join("") +
+             "</ul></details>"
+           : "") + "</div>");
   return { html: h.join(""), tabla: conp };
 }
 

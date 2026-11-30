@@ -5573,6 +5573,11 @@ function pintarRutas() {
   }).catch(fallo);
 }
 
+function quitarVistaInicial() {
+  var vi = document.getElementById("vistaInicial");
+  if (vi) vi.parentNode.removeChild(vi);
+}
+
 function ir(hash) {
   /* Los filtros viajan tras «?» dentro del hash y no forman parte de la ruta:
      se apartan antes de decidir qué vista se abre. */
@@ -5588,6 +5593,7 @@ function ir(hash) {
   if (mE) {
     document.querySelectorAll(".view").forEach(function (v) {
       v.classList.toggle("on", v.id === "v-empresa"); });
+    quitarVistaInicial();
     document.querySelectorAll("nav a").forEach(function (a) {
       var act = a.getAttribute("href") === "#empresas";
       a.classList.toggle("on", act);
@@ -5605,6 +5611,9 @@ function ir(hash) {
   if (!document.getElementById("v-" + id)) id = "resumen";
   document.querySelectorAll(".view").forEach(function (v) {
     v.classList.toggle("on", v.id === "v-" + id); });
+  /* La regla que el <head> puso para pintar de entrada la vista del enlace ya
+     no hace falta: desde aquí las clases mandan. */
+  quitarVistaInicial();
   document.querySelectorAll("nav a").forEach(function (a) {
     var activa = a.getAttribute("href") === "#" + id;
     a.classList.toggle("on", activa);

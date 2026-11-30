@@ -16,6 +16,16 @@
    aparecería un instante en claro antes de volverse oscura. */
 (function(){try{var t=localStorage.getItem("tema");
 if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();
+/* La vista del enlace también se decide antes de pintar. El HTML trae el
+   resumen visible y app.js —275 KB al pie— recién cambia a la vista pedida
+   cuando termina de cargar: quien abría «#productos» veía primero el resumen,
+   que después desaparecía de golpe. Era el corrimiento más grande del sitio
+   (CLS 0.69 en varias vistas). `ir()` quita esta regla al tomar el control. */
+(function(){try{var h=location.hash.replace(/^#/,"").split("?")[0].split("/")[0];
+if(/^empresa=\d+$/.test(h))h="empresa";if(h==="estacionalidad")h="canasta";
+if(h&&h!=="resumen"&&/^[a-z]+$/.test(h)){var s=document.createElement("style");
+s.id="vistaInicial";s.textContent="#v-resumen.view.on{display:none}#v-"+h+".view{display:block}";
+document.head.appendChild(s);}}catch(e){}})();
 </script>
 </head>
 <body>

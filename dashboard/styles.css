@@ -52,6 +52,30 @@
   --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
 }
 
+/* Las barras de desplazamiento las dibuja el navegador, no la página, y sin
+   `color-scheme` el navegador las pinta siempre en claro: en tema oscuro
+   quedaban franjas blancas sobre un fondo casi negro. `light dark` deja que
+   el modo automático siga al sistema; cuando el lector fija un tema, se fija
+   también aquí, porque el sistema puede estar diciendo lo contrario.
+
+   El color sale de los tokens y no de un gris suelto: así cambia solo con el
+   tema. El grosor no se toca en la página —manda el sistema— y en las listas
+   con scroll propio se usa `thin`, que en ningún navegador baja de 8px. */
+:root{color-scheme:light dark;
+  --sb-pulgar:color-mix(in srgb, var(--muted) 60%, transparent);
+  --sb-pulgar-activo:var(--muted)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{scrollbar-color:var(--sb-pulgar) transparent}
+html{scrollbar-color:var(--sb-pulgar) var(--bg)}
+/* Respaldo para los motores que todavía no leen `scrollbar-color` (Safari).
+   Chrome y Firefox usan la regla de arriba e ignoran estas. */
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--sb-pulgar); border-radius:10px;
+  border:2px solid transparent; background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--sb-pulgar-activo)}
+
 *{box-sizing:border-box}
 body{margin:0; background:var(--bg); color:var(--ink);
   font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;

@@ -678,6 +678,13 @@ td.faint{color:var(--muted)}
   border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent);
   white-space:nowrap}
 .vermapa:hover{border-bottom-color:currentColor}
+/* Fuera de un párrafo —en la cabecera de una tarjeta, junto a un contador—
+   el enlace medía 14px de alto, debajo de los 24 que pide WCAG 2.2 (2.5.8).
+   El relleno agranda el área que se puede tocar y el margen negativo lo
+   descuenta del diseño: se ve igual y se acierta con el dedo. Dentro de un
+   párrafo queda como está, que es donde la norma lo exime. */
+.h .vermapa,.filters .vermapa,.count .vermapa{display:inline-block;
+  padding-block:6px; margin-block:-6px}
 
 /* Perfil de empresa. El localizador es un lienzo y no una imagen porque tiene
    que repintarse al cambiar el tema: el CSS solo alcanza al DOM. */

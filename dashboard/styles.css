@@ -127,7 +127,12 @@ select,input[type="search"]{padding-top:9px; padding-bottom:9px}
 .brand{display:flex; flex-direction:column; gap:3px; margin-right:auto}
 .brand h1{font-size:var(--t-titulo); font-weight:700; letter-spacing:-.015em}
 .brand span{font-size:var(--t-apoyo); color:var(--muted)}
-.upd{font-size:var(--t-menor); color:var(--faint); font-family:"IBM Plex Mono",monospace}
+.upd{font-size:var(--t-menor); color:var(--faint); font-family:"IBM Plex Mono",monospace;
+  /* Se llena cuando llega el resumen, y vacía no ocupaba nada: al llenarse
+     empujaba en lateral los controles del encabezado y, en el teléfono, donde
+     va en su propia línea, bajaba la página entera 32px. Se le reserva el
+     sitio de «156,880 clientes · 57 territorios» desde el primer pintado. */
+  display:inline-block; min-width:33ch; min-height:1.5em}
 
 /* La navegacion es una columna y no una barra. Con catorce modulos la barra
    horizontal tenia `overflow-x:auto` y dejaba fuera de pantalla las ultimas
@@ -270,7 +275,6 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
 .kpis.jer > :nth-child(-n+2){grid-column:span 2}
 .kpis.jer{--cifra-pri:clamp(22px, 1.2rem + 0.9vw, 30px)}
 .kpis.jer > :nth-child(-n+2) .v{font-size:var(--cifra-pri)}
-.kpis.jer > .sk:nth-child(-n+2) .v{height:calc(var(--cifra-pri) * 1.15)}
 @media (max-width:820px){
   .kpis.jer[data-n]{grid-template-columns:repeat(2,1fr)}
   .kpis.jer > :nth-child(-n+2){grid-column:auto}
@@ -325,6 +329,10 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
 .card.llena > .b{flex:1; display:flex; flex-direction:column}
 .curvacaja{position:relative; flex:1; min-height:150px}
 .curvacaja canvas{position:absolute; left:0; top:0}
+/* La nota de la curva se escribe al llegar el dato y ocupa una línea en
+   escritorio y dos en el teléfono. Reservar dos no cuesta nada en escritorio
+   —la curva cede ese alto— y en el teléfono evita el salto. */
+#curvaNota{min-height:3em}
 
 /* --------------------------------------------------------------- embudo -- */
 .funnel{display:flex; flex-direction:column; gap:9px}
@@ -368,6 +376,10 @@ table.sin-p3 .p3,table.sin-p2 .p2{display:none}
   color:var(--muted); font:inherit; font-size:var(--t-etiqueta); font-weight:600;
   letter-spacing:.06em; padding:3px 9px; cursor:pointer; margin-left:auto}
 .csv:hover{color:var(--forest); border-color:var(--forest)}
+/* El CSV se agrega al encabezado de la tarjeta cuando la tabla se pinta, y con
+   sus 40px de objetivo táctil estiraba el encabezado 19px de golpe. El margen
+   negativo le deja el área táctil entera sin que cuente para el alto. */
+.card > .h .csv{margin-block:-10px}
 .tw.desborda{overflow-x:auto; overscroll-behavior-x:contain}
 table{border-collapse:collapse; width:100%; font-size:var(--t-dato)}
 thead th{position:sticky; top:0; z-index:2; background:var(--surf2);
@@ -504,9 +516,16 @@ input[type="search"]::placeholder{color:var(--faint)}
 /* Las mismas medidas que la celda real de KPI: 20px de cifra, 10px de rótulo,
    para que la altura de la parrilla no cambie al llegar el dato. */
 .kpis .sk{background:var(--surf); padding:13px 15px}
-.kpis .sk .v{display:block; height:23px; width:72%; margin-bottom:5px}
-.kpis .sk .l{display:block; height:11px; width:90%}
-.skfila{height:27px; margin-bottom:1px}
+/* Sin alto propio: cada pieza lleva un espacio duro y mide lo que mide su
+   texto con la tipografía de la celda real. */
+.kpis .sk .v{width:72%}
+.kpis .sk .l{width:90%}
+.kpis .sk .s{width:60%}
+.skfila{width:100%}
+/* Una línea de texto: mide lo que mide una línea de su contenedor. */
+.skl{display:block; background:linear-gradient(var(--line),var(--line)) 0 50%/100% 68% no-repeat}
+.skl:nth-child(3n){width:78%}
+.fstep .skel,.bar .skel{display:inline-block; min-width:4em}
 .skbloque{height:14px; margin-bottom:9px}
 .skbloque:nth-child(3n){width:78%}
 

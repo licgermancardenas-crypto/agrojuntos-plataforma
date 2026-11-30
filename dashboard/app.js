@@ -108,9 +108,8 @@ function medirDesborde(tablaEl) {
     caja.setAttribute("tabindex", "0");
     caja.setAttribute("role", "region");
     if (!caja.getAttribute("aria-label")) {
-      var t = caja.closest(".card") && caja.closest(".card").querySelector("h3");
       caja.setAttribute("aria-label",
-        "Tabla" + (t ? ": " + t.textContent.trim() : "") + ", desplazable en horizontal");
+        "Tabla: " + nombreTabla(caja) + ", desplazable en horizontal");
     }
   } else {
     caja.removeAttribute("tabindex");
@@ -252,7 +251,7 @@ function ponerPaginador(el, opts, pag, total, irA) {
   if (!nav) {
     nav = document.createElement("nav");
     nav.className = "pager";
-    nav.setAttribute("aria-label", "Paginación de la tabla");
+    nav.setAttribute("aria-label", "Paginación: " + nombreTabla(caja));
     caja.parentNode.insertBefore(nav, caja.nextSibling);
   }
   nav.innerHTML =
@@ -274,6 +273,29 @@ function ponerPaginador(el, opts, pag, total, irA) {
       caja.scrollIntoView({ block: "start", behavior: "auto" });
     };
   });
+}
+
+/* El nombre de una tabla para un lector de pantalla: el título de su
+   tarjeta, y si la tarjeta tiene más de una tabla, el rótulo que va encima
+   de esta o su número. Antes dos tablas de la misma tarjeta —y sus dos
+   paginadores— se llamaban igual, y quien navega por regiones no podía
+   distinguirlas (axe: landmark-unique). */
+function nombreTabla(caja) {
+  var card = caja.closest(".card");
+  var t = card && card.querySelector("h3");
+  var nombre = t ? t.textContent.trim() : "tabla";
+  var todas = card ? card.querySelectorAll(".tw") : [];
+  if (todas.length > 1) {
+    var rot = null, n = caja.previousElementSibling;
+    for (var k = 0; n && k < 4 && !rot; k++, n = n.previousElementSibling) {
+      if (n.classList.contains("tw")) break;
+      rot = n.matches(".eyebrow,h4") ? n : n.querySelector(".eyebrow,h4");
+    }
+    nombre += rot && rot.textContent.trim()
+      ? " · " + rot.textContent.trim()
+      : " · " + ([].indexOf.call(todas, caja) + 1) + " de " + todas.length;
+  }
+  return nombre;
 }
 
 function tabla(el, cols, filas, opts) {
@@ -691,6 +713,10 @@ var GRUPO_DE = {};
      siendo un hijo directo de la grilla y el layout no se entera. */
   var envoltura = document.createElement("div");
   envoltura.className = "navmov";
+  /* En el teléfono la barra de grupos queda fuera del <nav> de módulos: sin
+     esto, para un lector de pantalla no pertenecía a ninguna región. */
+  envoltura.setAttribute("role", "navigation");
+  envoltura.setAttribute("aria-label", "Menú");
   nav.parentNode.insertBefore(envoltura, nav);
   envoltura.appendChild(barra);
   envoltura.appendChild(nav);
@@ -4657,10 +4683,27 @@ function pintarPerfilExport(ruc) {
 }
 
 /* ------------------------------------------------------------ navegación -*/
+/* Cuando un dato no llega. Antes escribía el aviso en los «Cargando…», que
+   los esqueletos reemplazaron: la vista quedaba con los bloques grises
+   girando para siempre y sin decir nada. Ahora cada vista que todavía espera
+   su dato muestra arriba qué pasó y cómo seguir, y sus esqueletos dejan de
+   animarse para no prometer una carga que no va a llegar. «Reintentar»
+   recarga la página: la vista y sus filtros viven en la dirección, así que
+   se vuelve al mismo lugar. */
 function fallo(e) {
   console.error(e);
-  document.querySelectorAll(".load").forEach(function (n) {
-    n.textContent = "No se pudieron cargar los datos. Recarga la página.";
+  document.querySelectorAll(".view").forEach(function (v) {
+    if (!v.querySelector(".skel") || v.querySelector(".fallo")) return;
+    v.classList.add("fallida");
+    var d = document.createElement("div");
+    d.className = "fallo";
+    d.setAttribute("role", "alert");
+    d.innerHTML = "<p><b>No se pudieron cargar los datos de esta vista.</b> " +
+      "Puede ser la conexión o un archivo que no llegó; el resto del sitio " +
+      "sigue disponible.</p>" +
+      '<button type="button" class="pbtn">Reintentar</button>';
+    d.querySelector("button").onclick = function () { location.reload(); };
+    v.insertBefore(d, v.firstChild);
   });
 }
 
@@ -5565,6 +5608,7 @@ function ir(hash) {
     document.querySelectorAll(".view").forEach(function (v) {
       v.classList.toggle("on", v.id === "v-empresa"); });
     quitarVistaInicial();
+    marcarCifras("empresa");
     document.querySelectorAll("nav a").forEach(function (a) {
       var act = a.getAttribute("href") === "#empresas";
       a.classList.toggle("on", act);
@@ -5585,6 +5629,7 @@ function ir(hash) {
   /* La regla que el <head> puso para pintar de entrada la vista del enlace ya
      no hace falta: desde aquí las clases mandan. */
   quitarVistaInicial();
+  marcarCifras(id);
   document.querySelectorAll("nav a").forEach(function (a) {
     var activa = a.getAttribute("href") === "#" + id;
     a.classList.toggle("on", activa);

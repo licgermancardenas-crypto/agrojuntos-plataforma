@@ -512,6 +512,15 @@ input[type="search"]::placeholder{color:var(--faint)}
   margin-bottom:4px}
 
 .sub{font-size:var(--t-menor); color:var(--muted); line-height:1.5; margin-top:8px}
+
+/* El aviso de un dato que no llegó, y su vista quieta. */
+.fallo{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px;
+  border:1px solid var(--danger); border-left-width:4px; background:var(--surf);
+  border-radius:var(--r-md); padding:12px 16px; margin-bottom:16px}
+.fallo p{margin:0; flex:1 1 280px; color:var(--ink2)}
+.fallo b{color:var(--danger)}
+.view.fallida .skel::after{animation:none}
+.view.fallida .skel{opacity:.4}
 .load{padding:40px; text-align:center; color:var(--muted); font-size:var(--t-base)}
 
 /* Lo que se puede plegar sin que se pierda: la procedencia técnica de una
@@ -669,6 +678,13 @@ td.faint{color:var(--muted)}
   border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent);
   white-space:nowrap}
 .vermapa:hover{border-bottom-color:currentColor}
+/* Fuera de un párrafo —en la cabecera de una tarjeta, junto a un contador—
+   el enlace medía 14px de alto, debajo de los 24 que pide WCAG 2.2 (2.5.8).
+   El relleno agranda el área que se puede tocar y el margen negativo lo
+   descuenta del diseño: se ve igual y se acierta con el dedo. Dentro de un
+   párrafo queda como está, que es donde la norma lo exime. */
+.h .vermapa,.filters .vermapa,.count .vermapa{display:inline-block;
+  padding-block:6px; margin-block:-6px}
 
 /* Perfil de empresa. El localizador es un lienzo y no una imagen porque tiene
    que repintarse al cambiar el tema: el CSS solo alcanza al DOM. */
@@ -697,6 +713,9 @@ td.faint{color:var(--muted)}
    manda sobre todas: importación, comercio, productos, perfil y directorio
    tienen que hablar del mismo periodo o las cifras no se comparan. */
 .periodo{display:flex; align-items:center; gap:6px; margin-right:10px}
+/* Solo en las vistas cuyas cifras dependen del periodo (VISTAS_CON_CIFRAS,
+   en index.html). */
+html:not([data-cifras]) .periodo{display:none}
 .periodo .pl{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta);
   letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
 .periodo button{border:1px solid var(--line); background:var(--surf);

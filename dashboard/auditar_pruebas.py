@@ -115,6 +115,9 @@ CASOS = [
      "la cobertura pierde la banda mensual y queda solo el promedio"),
     ("canasta_sin_temporada", "EL MISMO CORTE POR CULTIVO",
      "la canasta pierde el calendario y todos los meses pesan lo mismo"),
+    # El pie del atlas tenía sus cifras escritas a mano y se desfasó.
+    ("pie_a_mano", "EL PIE DICE",
+     "el pie del mapa vuelve a una cifra escrita a mano"),
 ]
 
 

@@ -582,8 +582,13 @@ if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}}
 </div>
 
 <footer>
-  <b>Método.</b> 1,992 celdas H3 de resolución 5 (~292 km²) sobre 6,893 sectores
-  del MIDAGRI. Territorios por DBSCAN con radio de 15 km sobre el 80% superior
+  <!-- Las cifras del método salen de los datos al cargar: escritas a mano,
+       el pie decía 1,992 celdas y 6,893 sectores cuando el mapa dibujaba
+       1,993 y 6,873. Lo escrito aquí es solo lo que se ve antes del script. -->
+  <b>Método.</b> Grilla de <span id="pieCeldas">1,993</span> celdas H3 de
+  resolución 5 (~<span id="pieKm2">292</span> km²) con mercado, y
+  <span id="pieSectores">6,873</span> sectores estadísticos del MIDAGRI con
+  mercado en la vista por sectores. Territorios por DBSCAN con radio de 15 km sobre el 80% superior
   del mercado. Centros por cobertura máxima contra tiempos ruteados sobre 88,962
   vías de OpenStreetMap. La red dibujada está simplificada para lectura, no para
   ruteo.<br>
@@ -731,6 +736,7 @@ function conCapas(cb){
        celdas · 153,984 clientes» con los sectores ya dibujados y el pie
        diciendo otra cosa. */
     renderKpis();
+    document.getElementById("pieSectores").textContent=nf(SECT.length);
     var cs=esperandoCapas; esperandoCapas=[];
     cs.forEach(function(f){ f(true); });
   }).catch(function(e){
@@ -803,6 +809,8 @@ function renderKpis(){
       '</span><span class="l">'+x.l+'</span></div>'; }).join("");
 }
 renderKpis();
+document.getElementById("pieCeldas").textContent=nf(M.celdas);
+document.getElementById("pieKm2").textContent=M.km2_celda;
 
 /* ---------------- proyección ---------------- */
 var cv=document.getElementById("map"), ctx=cv.getContext("2d"),
@@ -858,7 +866,7 @@ function visible(h){
 function hexFiltrados(){ return HEX.filter(visible); }
 
 function aplicarFiltros(){
-  /* El contador cuenta lo que se está dibujando. Decir "1,992 celdas" con los
+  /* El contador cuenta lo que se está dibujando. Decir "1,993 celdas" con los
      sectores en pantalla es una cifra que no corresponde a nada visible. */
   var n, sam, cli, unidad;
   if(SECT && (st.vista==="pts"||st.vista==="calor"||st.vista==="area")){

@@ -461,6 +461,15 @@ MUTACIONES = {
       };
     })();""",
 
+    # El pie del mapa vuelve a una cifra escrita a mano, que no es la que el
+    # mapa dibuja: 6,893 sectores donde hay 6,873.
+    "pie_a_mano": """(() => {
+      setInterval(() => {
+        const e = document.getElementById('pieSectores');
+        if (e) e.textContent = '6,893';
+      }, 120);
+    })();""",
+
 }
 
 
@@ -2586,12 +2595,14 @@ with sync_playwright() as pw:
     # distinta. Se comprueba que el contador cambie de unidad: si siguiera
     # diciendo "celdas" con los sectores en pantalla, la cifra no
     # correspondería a nada visible.
+    contador = {}
     for vista, unidad in (("area", "sectores"), ("pts", "sectores"),
                           ("prov", "provincias"),
                           ("calor", "sectores"), ("hex", "celdas")):
         pg.click(f'#vistaCtl button[data-vista="{vista}"]')
         pg.wait_for_timeout(1100)
         txt = pg.text_content("#cuenta").strip()
+        contador[vista] = txt
         kpi = pg.text_content(".kpis").strip()
         print(f"  {vista:5s} {txt}")
         if unidad not in txt or unidad not in kpi:
@@ -2603,6 +2614,20 @@ with sync_playwright() as pw:
     else:
         print("  capas diferidas: descargadas al elegir una representación")
     print("  representaciones del mapa: ok")
+
+    # El pie del mapa decía 1,992 celdas y 6,893 sectores, escritos a mano,
+    # mientras el mapa dibujaba 1,993 y 6,873. Ahora salen del dato: se
+    # comprueba que digan lo mismo que el contador de cada representación.
+    pie_c = pg.text_content("#pieCeldas").strip()
+    pie_s = pg.text_content("#pieSectores").strip()
+    if not contador["hex"].startswith(pie_c + " celdas"):
+        print(f"  EL PIE DICE {pie_c} CELDAS Y EL MAPA {contador['hex']}")
+        ok = False
+    elif not contador["area"].startswith(pie_s + " sectores"):
+        print(f"  EL PIE DICE {pie_s} SECTORES Y EL MAPA {contador['area']}")
+        ok = False
+    else:
+        print(f"  pie del mapa: {pie_c} celdas y {pie_s} sectores, como el contador")
 
     pg.click('.tema button[data-tema="dark"]')
     pg.wait_for_timeout(400)

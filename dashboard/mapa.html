@@ -4,6 +4,10 @@
      está en español. -->
 <html lang="es">
 <meta charset="utf-8">
+<!-- Sin esta línea, un teléfono arma la página a 980px y la achica: ninguna
+     regla para pantallas angostas (menú al pie, filtros plegables, alto del
+     mapa) llegaba a aplicarse en un teléfono de verdad. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <title>AgroJuntos · Atlas comercial</title>
 <meta name="description" content="Atlas geoespacial del mercado peruano de insumos agrícolas: grilla hexagonal, territorios de venta, red vial y centros de distribución.">
@@ -757,7 +761,8 @@ if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}}
     };
     menu.addEventListener("scroll", bordes);
     window.addEventListener("resize", bordes);
-    bordes();
+    /* En el cuadro siguiente: leerlo al cargar forzaba un layout completo. */
+    requestAnimationFrame(bordes);
   }
 
   window.montarBuscador({
@@ -889,8 +894,12 @@ function refresh(){ css=getComputedStyle(document.documentElement); }
    mapa da la misma cifra que su fila en la tabla de regiones (Ica, 3,863.7 →
    3,863 en las dos). */
 function enteros(v){ return Math.floor(v+1e-6); }
-function nf(v,d){ return (+v).toLocaleString("es-PE",
-  {minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+/* Un formateador por cantidad de decimales, creado una vez (ver app.js). */
+var NF_ES={};
+function nf(v,d){ d=d||0;
+  var f=NF_ES[d]||(NF_ES[d]=new Intl.NumberFormat("es-PE",
+    {minimumFractionDigits:d,maximumFractionDigits:d}));
+  return f.format(+v); }
 function usd(v){
   if(v>=1e6) return "US$ "+nf(v/1e6,1)+" MM";
   if(v>=1e3) return "US$ "+nf(v/1e3)+" mil";

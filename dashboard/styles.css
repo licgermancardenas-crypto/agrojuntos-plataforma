@@ -315,6 +315,17 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
 .card .b p{margin:0 0 8px; font-size:var(--t-dato); color:var(--ink2); line-height:1.55}
 .card .b p:last-child{margin:0}
 
+/* Una tarjeta que ocupa el alto de su fila. En el resumen, la curva mensual
+   medía 150px fijos y la tarjeta se estiraba hasta la altura del embudo de al
+   lado: quedaba un hueco de ~150px bajo «Lo que decide». Ahora el gráfico se
+   queda con el alto sobrante. El lienzo va en posición absoluta para no
+   empujar a su caja: si su tamaño contara, la tarjeta no podría volver a
+   encogerse cuando la ventana cambia. */
+.card.llena{display:flex; flex-direction:column}
+.card.llena > .b{flex:1; display:flex; flex-direction:column}
+.curvacaja{position:relative; flex:1; min-height:150px}
+.curvacaja canvas{position:absolute; left:0; top:0}
+
 /* --------------------------------------------------------------- embudo -- */
 .funnel{display:flex; flex-direction:column; gap:9px}
 .fstep{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end}

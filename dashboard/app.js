@@ -419,7 +419,10 @@ function vistaResumen() {
 function dibujarCurva(curva) {
   var cv = document.getElementById("curva");
   if (!cv) return;
-  var w = cv.parentNode.clientWidth - 30, h = 150;
+  /* La caja manda en los dos sentidos: el ancho de la tarjeta y el alto que
+     le sobra en su fila, nunca menos de 150px. */
+  var caja = cv.parentNode;
+  var w = caja.clientWidth, h = Math.max(150, caja.clientHeight);
   if (w <= 0) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = w * dpr; cv.height = h * dpr;
@@ -792,10 +795,12 @@ var ANCHO_CURVA = 0;
 function repintarCurva(forzar) {
   var cv = document.getElementById("curva");
   if (!cv || !cache.resumen) return;
-  var w = cv.parentNode.clientWidth;
+  /* Ancho y alto: la caja de la curva crece con su fila, y un cambio solo de
+     alto también pide repintar. */
+  var w = cv.parentNode.clientWidth, medida = w + "x" + cv.parentNode.clientHeight;
   if (!w) return;
-  if (!forzar && w === ANCHO_CURVA) return;
-  ANCHO_CURVA = w;
+  if (!forzar && medida === ANCHO_CURVA) return;
+  ANCHO_CURVA = medida;
   cache.resumen.then(function (D) { dibujarCurva(D.curva); });
 }
 alMostrar("resumen", function () { repintarCurva(false); });

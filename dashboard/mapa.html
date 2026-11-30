@@ -1842,7 +1842,9 @@ function renderList(){
      el centro de la celda, que es lo que el dato tiene para distinguirlas:
      la grilla no guarda distrito. */
   var vistas={}, total={};
-  sub.forEach(function(h){ var c=h[PROV]+"|"+h[DEP]; total[c]=(total[c]||0)+1; });
+  /* El total cuenta todas las celdas filtradas de la provincia, no solo las
+     ochenta que se listan: «celda 2 de 9» tiene que ser cierto en el mapa. */
+  hexFiltrados().forEach(function(h){ var c=h[PROV]+"|"+h[DEP]; total[c]=(total[c]||0)+1; });
   function centro(v){
     var la=0, lo=0; v.forEach(function(p){ lo+=p[0]; la+=p[1]; });
     la/=v.length; lo/=v.length;

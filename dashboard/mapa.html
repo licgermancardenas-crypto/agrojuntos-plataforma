@@ -325,6 +325,14 @@ html.embed .barra{margin-top:0}
   overflow:hidden; margin-top:4px; flex:none}
 .bar i{display:block; height:100%; background:var(--forest)}
 .vacio{padding:22px 14px; color:var(--muted); font-size:12px; text-align:center}
+/* Cabecera de columnas de la lista de celdas: dice qué es cada fila antes de
+   que el lector tenga que adivinarlo por los nombres. Queda pegada arriba
+   mientras se desplaza la lista. */
+.lcab{position:sticky; top:0; z-index:1; display:flex; justify-content:space-between;
+  gap:8px; padding:5px 12px 5px 44px; background:var(--surf);
+  border-bottom:1px solid var(--line2); font-size:9.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); white-space:nowrap}
+.item .nro{font-weight:400; color:var(--muted)}
 
 .det{padding:12px}
 .det h3{font-size:16px; font-weight:700; letter-spacing:-.01em}
@@ -1826,11 +1834,31 @@ function renderList(){
   m.textContent=st.dep>=0?DEPS[st.dep].n:"Perú";
   if(!sub.length){ el.innerHTML='<div class="vacio">Ninguna celda con estos filtros.</div>'; return; }
   var mx2=sub[0][SAM]||1;
-  el.innerHTML=sub.map(function(h,i){
-    var idx=HEX.indexOf(h);
-    return '<button class="item" data-h="'+idx+'"><span class="r">'+
-      String(i+1).padStart(2,"0")+'</span><span><span class="n">'+h[PROV]+
-      '</span><span class="s">'+h[DEP]+'</span><span class="bar"><i style="width:'+
+  /* Cada fila es una celda H3 de ~292 km², no una provincia: la provincia y
+     el departamento que se leen son los predominantes entre sus sectores.
+     Una provincia grande ocupa varias celdas, y sin más dato salían filas
+     idénticas —«Lambayeque / Lambayeque» tres veces con montos distintos—.
+     Las repetidas llevan su número de celda dentro de la provincia, y todas
+     el centro de la celda, que es lo que el dato tiene para distinguirlas:
+     la grilla no guarda distrito. */
+  var vistas={}, total={};
+  sub.forEach(function(h){ var c=h[PROV]+"|"+h[DEP]; total[c]=(total[c]||0)+1; });
+  function centro(v){
+    var la=0, lo=0; v.forEach(function(p){ lo+=p[0]; la+=p[1]; });
+    la/=v.length; lo/=v.length;
+    return Math.abs(la).toFixed(2)+"° "+(la<0?"S":"N")+", "+
+           Math.abs(lo).toFixed(2)+"° "+(lo<0?"O":"E");
+  }
+  el.innerHTML='<div class="lcab" title="Cada fila es una celda H3 de ~292 km², con la provincia y el departamento predominantes entre sus sectores"><span>Celda · provincia</span>'+
+    '<span>Mercado anual</span></div>'+sub.map(function(h,i){
+    var idx=HEX.indexOf(h), c=h[PROV]+"|"+h[DEP];
+    vistas[c]=(vistas[c]||0)+1;
+    var nro = total[c]>1 ? ' <span class="nro">· celda '+vistas[c]+' de '+total[c]+'</span>' : '';
+    return '<button class="item" data-h="'+idx+'" title="Celda H3 de ~292 km² · provincia '+
+      h[PROV]+', departamento '+h[DEP]+'"><span class="r">'+
+      String(i+1).padStart(2,"0")+'</span><span><span class="n">'+h[PROV]+nro+
+      '</span><span class="s">Dep. '+h[DEP]+' · '+centro(h[VS])+
+      '</span><span class="bar"><i style="width:'+
       (100*h[SAM]/mx2).toFixed(0)+'%"></i></span></span><span class="v">'+
       usd(h[SAM]*1000)+'</span></button>';
   }).join("");

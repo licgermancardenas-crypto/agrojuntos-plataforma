@@ -182,10 +182,13 @@ input[type="search"]::placeholder{color:var(--faint)}
 /* `.panel.mapwrap` y no `.mapwrap`: la regla base del mapa se declara más
    abajo y, con la misma especificidad, ganaría por orden. */
 @media (max-width:700px){
-  /* El mapa se queda con la pantalla. En un teléfono, un atlas que ocupa media
-     pantalla y deja la otra media para una lista no es un atlas: es una lista
-     con una ilustración. */
-  .panel.mapwrap{min-height:76vh}
+  /* En el teléfono el mapa ocupa algo más de media pantalla y no tres
+     cuartos. Con 76vh la lista quedaba a casi una pantalla entera de scroll y
+     el gesto de bajar caía siempre sobre el lienzo, que lo usa para mover el
+     mapa. Con 58vh el mapa sigue siendo lo principal y el borde de la lista
+     asoma al pie. El alto va en CSS desde el primer pintado, así que el
+     lienzo no hace saltar nada al llegar. */
+  .panel.mapwrap{min-height:max(58vh, 320px)}
   .panel .list{max-height:260px}
 
   /* Y los controles bajan al pie del mapa, que es donde llega el pulgar. En la

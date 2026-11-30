@@ -3,6 +3,25 @@
    estructural, latón para lo que no se puede pasar por alto, y neutros con
    sesgo cálido para que los datos sean lo único saturado en pantalla. */
 
+/* Respaldos con la medida de las fuentes web. Mientras IBM Plex y Archivo
+   llegan de Google Fonts el texto se pinta con la fuente del sistema, y
+   `system-ui` —Segoe UI en Windows— es un 3% más angosta: al llegar la fuente
+   buena las líneas se cortaban en otro sitio y la página saltaba (el
+   subtítulo del encabezado pasaba de una línea a dos en el teléfono). Arial
+   ajustada con `size-adjust` ocupa lo mismo que Plex Sans, y Courier New lo
+   mismo que Plex Mono; los porcentajes se midieron sobre una frase del sitio. */
+@font-face{font-family:"Plex Sans Respaldo"; font-weight:400 500;
+  src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica");
+  size-adjust:100.6%}
+@font-face{font-family:"Plex Sans Respaldo"; font-weight:600 700;
+  src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");
+  size-adjust:97.2%}
+@font-face{font-family:"Archivo Respaldo"; font-weight:600 700;
+  src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");
+  size-adjust:99.6%}
+@font-face{font-family:"Plex Mono Respaldo";
+  src:local("Courier New"),local("CourierNewPSMT"),local("Liberation Mono"),local("Courier")}
+
 :root{
   --bg:#EFF2ED; --surf:#FFFFFF; --surf2:#F6F9F3; --surf3:#EDF1E9;
   --ink:#0F1A16; --ink2:#37443E; --muted:#545C56; --faint:#666F69;
@@ -78,10 +97,10 @@ html{scrollbar-color:var(--sb-pulgar) var(--bg)}
 
 *{box-sizing:border-box}
 body{margin:0; background:var(--bg); color:var(--ink);
-  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:var(--t-cuerpo); line-height:1.5; -webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif; margin:0; text-wrap:balance}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;
+h1,h2,h3{font-family:Archivo,"Archivo Respaldo",system-ui,sans-serif; margin:0; text-wrap:balance}
+.mono{font-family:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
   font-variant-numeric:tabular-nums}
 /* Un enlace dentro de un párrafo no puede distinguirse solo por el color:
    quien no separa el verde del gris no ve que hay un enlace. Subrayado
@@ -94,7 +113,7 @@ a:hover{text-decoration-color:var(--forest)}
    es un enlace más y tiene que verse como tal. */
 nav a,.bitem,.chip,a.tag{text-decoration:none}
 :focus-visible{outline:2px solid var(--forest); outline-offset:2px; border-radius:var(--r-xs)}
-.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:var(--t-etiqueta); font-weight:500;
+.eyebrow{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta); font-weight:500;
   letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 
 /* ---------------------------------------------------------------- shell -- */
@@ -127,7 +146,7 @@ select,input[type="search"]{padding-top:9px; padding-bottom:9px}
 .brand{display:flex; flex-direction:column; gap:3px; margin-right:auto}
 .brand h1{font-size:var(--t-titulo); font-weight:700; letter-spacing:-.015em}
 .brand span{font-size:var(--t-apoyo); color:var(--muted)}
-.upd{font-size:var(--t-menor); color:var(--faint); font-family:"IBM Plex Mono",monospace;
+.upd{font-size:var(--t-menor); color:var(--faint); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace;
   /* Se llena cuando llega el resumen, y vacía no ocupaba nada: al llenarse
      empujaba en lateral los controles del encabezado y, en el teléfono, donde
      va en su propia línea, bajaba la página entera 32px. Se le reserva el
@@ -477,7 +496,7 @@ input[type="search"]::placeholder{color:var(--faint)}
   color:var(--ink2)}
 .note.brass{border-color:var(--brass)}
 .note b{color:var(--ink)}
-.note .h{display:block; font-family:"IBM Plex Mono",monospace; font-size:var(--t-etiqueta);
+.note .h{display:block; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta);
   letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
   margin-bottom:4px}
 
@@ -622,7 +641,7 @@ footer b{color:var(--ink2); font-weight:500}
 
 /* ========================================================== tablas + ==== */
 .sub2{display:block; font-size:var(--t-etiqueta); color:var(--muted); margin-top:1px;
-  font-family:"IBM Plex Mono",monospace}
+  font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
 td.faint{color:var(--muted)}
 .delta{font-variant-numeric:tabular-nums; font-weight:600}
 .delta.mejor{color:var(--forest)}
@@ -667,7 +686,7 @@ td.faint{color:var(--muted)}
    manda sobre todas: importación, comercio, productos, perfil y directorio
    tienen que hablar del mismo periodo o las cifras no se comparan. */
 .periodo{display:flex; align-items:center; gap:6px; margin-right:10px}
-.periodo .pl{font-family:"IBM Plex Mono",monospace; font-size:var(--t-etiqueta);
+.periodo .pl{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta);
   letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
 .periodo button{border:1px solid var(--line); background:var(--surf);
   color:var(--muted); font:inherit; font-size:var(--t-apoyo); padding:3px 9px;
@@ -721,7 +740,7 @@ td.faint{color:var(--muted)}
 /* La concentracion leida de la etiqueta, pegada al nombre de la molecula.
    Va en monoespaciada porque es una cifra y se lee comparando: "18 g/L"
    contra "36 g/L" tienen que alinearse a la vista. */
-.conc{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:var(--t-menor);
+.conc{font-family:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace; font-size:var(--t-menor);
   font-weight:500; color:var(--muted); white-space:nowrap}
 
 /* Precios · el calendario del precio. El índice gira en torno a 100, así que

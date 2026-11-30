@@ -441,7 +441,7 @@ function dibujarCurva(curva) {
     c.fillStyle = orden.indexOf(x.m) >= 0 ? css("--forest") : css("--line");
     c.fillRect(pad / 2 + i * bw + 2, h - pad - bh, bw - 4, bh);
     c.fillStyle = css("--muted");
-    c.font = "9px 'IBM Plex Sans',sans-serif";
+    c.font = "9px 'IBM Plex Sans','Plex Sans Respaldo',sans-serif";
     c.textAlign = "center";
     c.fillText(x.m, pad / 2 + i * bw + bw / 2, h - 7);
   });

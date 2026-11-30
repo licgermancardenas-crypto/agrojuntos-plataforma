@@ -1,3 +1,8 @@
+<!doctype html>
+<!-- Doctype e idioma: sin ellos el navegador abría el atlas en modo de
+     compatibilidad (quirks) y un lector de pantalla no sabía que el texto
+     está en español. -->
+<html lang="es">
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <title>AgroJuntos · Atlas comercial</title>
@@ -502,6 +507,7 @@ if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}}
   </div>
 </nav>
 
+<main id="contenido">
 <div class="titulo">
   <div>
     <span class="eyebrow">Análisis geoespacial</span>
@@ -609,6 +615,8 @@ if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}}
     <div id="det" class="hint"></div>
   </div>
 </div>
+
+</main>
 
 <footer>
   <!-- Las cifras del método salen de los datos al cargar: escritas a mano,

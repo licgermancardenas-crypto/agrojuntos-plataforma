@@ -259,6 +259,22 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
   .kpis[data-n="3"] > div:last-child,
   .kpis[data-n="5"] > div:last-child{grid-column:1/-1}
 }
+/* Jerarquía del resumen. Los seis KPI pesaban lo mismo y no lo valen: TAM y
+   SAM dicen cuánto mercado hay, los otros cuatro lo describen. Los dos
+   primeros van en una fila propia y más grandes; los cuatro restantes, debajo.
+   Se escribe por posición y no por clase para que el esqueleto de carga —que
+   también tiene seis hijos— ocupe la misma forma y nada salte al llegar el
+   dato. La cifra grande se acota con `clamp` para que «US$ 1,734 MM» entre
+   en su celda también a 390px. */
+.kpis.jer[data-n]{grid-template-columns:repeat(4,1fr)}
+.kpis.jer > :nth-child(-n+2){grid-column:span 2}
+.kpis.jer{--cifra-pri:clamp(22px, 1.2rem + 0.9vw, 30px)}
+.kpis.jer > :nth-child(-n+2) .v{font-size:var(--cifra-pri)}
+.kpis.jer > .sk:nth-child(-n+2) .v{height:calc(var(--cifra-pri) * 1.15)}
+@media (max-width:820px){
+  .kpis.jer[data-n]{grid-template-columns:repeat(2,1fr)}
+  .kpis.jer > :nth-child(-n+2){grid-column:auto}
+}
 .kpis > div{background:var(--surf); padding:13px 15px}
 .kpis .v{font-variant-numeric:tabular-nums; font-size:var(--t-cifra); font-weight:600;
   white-space:nowrap;

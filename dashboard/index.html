@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=02047ddd">
+<link rel="stylesheet" href="/styles.css?v=01d0fc3c">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -98,6 +98,10 @@ function esqueleto(el) {
       out.push('<span class="chip skel">' + S + S + S + S + S + S + S + S + '</span>');
     }
   } else if (el.tagName === "SPAN") {
+    /* `data-sk-ancho`: el ancho del texto que va a llegar. En una fila de
+       filtros, un contador vacío deja sitio para que el desplegable y las
+       fichas quepan en una línea; lleno ya no caben y la fila se parte. */
+    if (el.dataset.skAncho) el.style.minWidth = el.dataset.skAncho + "px";
     for (i = 0; i < (n || 1); i++) {
       out.push('<span class="skel">' + S + S + S + S + S + S + S + S + '</span>');
     }
@@ -303,7 +307,7 @@ function esqVista() {
              autocomplete="off" spellcheck="false">
       <select id="fReg" aria-label="Filtrar por región"><option value="">Todas las regiones</option></select>
       <select id="fTer" aria-label="Filtrar por territorio de venta"><option value="">Todos los territorios</option></select>
-      <span class="count" id="cCount" role="status" aria-live="polite" data-sk="1"></span>
+      <span class="count" id="cCount" role="status" aria-live="polite" data-sk="1" data-sk-ancho="102"></span>
     </div>
     <div class="filters" style="border-top:0">
       <div class="chips" id="fClase"><!-- Las mismas fichas que pone el script: nacer vacías hacía saltar la tabla de abajo. --><button class="chip" data-c="-1" aria-pressed="true">Todas</button><button class="chip" data-c="0" aria-pressed="false">Productor</button><button class="chip" data-c="1" aria-pressed="false">Agroindustria</button><button class="chip" data-c="2" aria-pressed="false">Canal</button><button class="chip" data-c="3" aria-pressed="false">Proveedor</button><button class="chip" data-c="4" aria-pressed="false">Otro agro</button><button class="chip" data-c="5" aria-pressed="false">Agroexportador</button><button class="chip" data-c="6" aria-pressed="false">Importador de insumos</button></div>
@@ -422,7 +426,7 @@ function esqVista() {
       <span class="eyebrow" id="canMeta" data-sk="1" data-sk-movil="2"></span></div>
     <div class="filters">
       <select id="fCanDep" aria-label="Elegir departamento"></select>
-      <span class="count" id="canDepMeta" data-sk="1"></span>
+      <span class="count" id="canDepMeta" data-sk="1" data-sk-ancho="197"></span>
     </div>
     <div class="b"><p id="canIntro" data-sk="1" data-sk-movil="4"></p></div>
     <div id="canCal" data-sk="2" data-sk-movil="6"></div>
@@ -474,7 +478,7 @@ function esqVista() {
       <span class="eyebrow" id="preMeta" data-sk="1" data-sk-movil="3"></span></div>
     <div class="filters">
       <select id="fPreProd" aria-label="Elegir producto"></select>
-      <span class="count" id="preProdMeta" data-sk="1"></span>
+      <span class="count" id="preProdMeta" data-sk="1" data-sk-ancho="173"></span>
     </div>
     <div class="b">
       <div class="kpis" id="preFicha" data-sk="4" data-sk-movil="2" data-sk-l="s"></div>
@@ -573,7 +577,7 @@ function esqVista() {
       <span class="eyebrow">Cobertura máxima</span></div>
     <div class="filters">
       <div class="chips" id="fUmbral"><button class="chip" data-u="2" aria-pressed="true">Radio de 2 horas</button><button class="chip" data-u="4" aria-pressed="false">Radio de 4 horas</button><button class="chip" data-u="6" aria-pressed="false">Radio de 6 horas</button></div>
-      <span class="count" id="hubMeta" data-sk="1"></span>
+      <span class="count" id="hubMeta" data-sk="1" data-sk-ancho="198"></span>
     </div>
     <div class="b">
       <p>Orden en que conviene abrir centros para dejar la mayor parte del
@@ -613,7 +617,7 @@ function esqVista() {
     <div class="filters">
       <select id="fDepto" aria-label="Elegir departamento"></select>
       <div class="chips" id="fDeptoOrden"><button class="chip" data-o="rank" aria-pressed="true">Por atractivo</button><button class="chip" data-o="sam">Por mercado</button><button class="chip" data-o="n">Alfabético</button></div>
-      <span class="count" id="depPos" data-sk="1"></span>
+      <span class="count" id="depPos" data-sk="1" data-sk-ancho="245"></span>
     </div>
     <div class="b" id="depFicha" data-sk="25" data-sk-movil="65"></div>
   </div>
@@ -837,7 +841,7 @@ function esqVista() {
       <span class="eyebrow">Superficie cosechada · MIDAGRI 2023</span></div>
     <div class="filters">
       <select id="fProDep" aria-label="Elegir departamento"></select>
-      <span class="count" id="proDepMeta" data-sk="1"></span>
+      <span class="count" id="proDepMeta" data-sk="1" data-sk-ancho="165"></span>
     </div>
     <div class="b">
       <div class="grid2">

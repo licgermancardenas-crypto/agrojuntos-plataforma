@@ -155,6 +155,11 @@ select,input[type="search"]{font:inherit; font-size:12px; color:var(--ink);
   background:var(--surf); border:1px solid var(--line); border-radius:8px;
   padding:6px 9px}
 input[type="search"]{min-width:190px}
+/* Ancho fijo: un desplegable mide su opción más larga, y las opciones llegan
+   con el script. Sin esto el de territorios pasaba de 150 a 290px al cargar
+   y la barra cambiaba de forma. */
+#fDep{width:10em} #fTer{width:24em} #fProv{width:19em}
+#fDep,#fTer,#fProv{max-width:100%}
 input[type="search"]::placeholder{color:var(--faint)}
 .sep{width:1px; height:22px; background:var(--line)}
 .reset{border:1px solid var(--line); background:var(--surf); color:var(--muted);
@@ -494,10 +499,16 @@ if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}}
        primera pantalla. En escritorio no se muestra y la barra va entera. -->
   <button class="filtrosbtn" id="filtrosBtn" type="button"
           aria-expanded="false" aria-controls="barra">Filtros</button>
-  <select id="fDep" aria-label="Departamento"></select>
-  <select id="fTer" aria-label="Territorio de venta"></select>
-  <select id="fProv" aria-label="Provincia"></select>
-  <div class="grupo" id="fReg" role="group" aria-label="Región natural"></div>
+  <!-- Lo que se ve antes del script, con el mismo texto que el script pone
+       después: la barra nacía vacía, se llenaba al cargar y pasaba de una a
+       dos líneas empujando el mapa (CLS 0.40 en escritorio). -->
+  <select id="fDep" aria-label="Departamento"><option value="-1">Todo el Perú</option></select>
+  <select id="fTer" aria-label="Territorio de venta"><option value="-1">Todos los territorios</option></select>
+  <select id="fProv" aria-label="Provincia"><option value="-1">Todas las provincias</option></select>
+  <div class="grupo" id="fReg" role="group" aria-label="Región natural"><button
+    data-reg="-1" aria-pressed="true">Todas</button><button data-reg="0">Costa</button><button
+    data-reg="1">Sierra</button><button data-reg="2">Selva alta</button><button
+    data-reg="3">Selva baja</button></div>
   <div class="sep"></div>
   <div class="grupo" id="fVial" role="group" aria-label="Carreteras">
     <button data-vial="0">Sin vías</button>

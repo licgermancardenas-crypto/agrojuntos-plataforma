@@ -13,7 +13,7 @@
      siguiente, ya en caché. Con `swap` llegaba a mitad de la carga, cortaba
      las líneas en otro sitio y la vista saltaba (Fichas, 0.12 de CLS). -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=optional">
-<link rel="stylesheet" href="/styles.css?v=1c2de62a">
+<link rel="stylesheet" href="/styles.css?v=303991ce">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -317,7 +317,7 @@ function esqVista() {
       mayor parte de su cartera, y <b>&lt;2 h</b> cuántas de esas empresas
       quedan a menos de dos horas de él.</p>
     </div>
-    <div class="tw"><table id="tTerritorios" data-sk="57"></table></div>
+    <div class="tw"><table id="tTerritorios" data-sk="25"></table></div>
   </div>
 
   <div class="card mapacard" style="margin-top:16px">
@@ -345,7 +345,7 @@ function esqVista() {
     <div class="filters" style="border-top:0">
       <div class="chips" id="fClase"><!-- Las mismas fichas que pone el script: nacer vacías hacía saltar la tabla de abajo. --><button class="chip" data-c="-1" aria-pressed="true">Todas</button><button class="chip" data-c="0" aria-pressed="false">Productor</button><button class="chip" data-c="1" aria-pressed="false">Agroindustria</button><button class="chip" data-c="2" aria-pressed="false">Canal</button><button class="chip" data-c="3" aria-pressed="false">Proveedor</button><button class="chip" data-c="4" aria-pressed="false">Otro agro</button><button class="chip" data-c="5" aria-pressed="false">Agroexportador</button><button class="chip" data-c="6" aria-pressed="false">Importador de insumos</button></div>
     </div>
-    <div class="tw"><table id="tEmpresas" data-sk="100"></table></div>
+    <div class="tw"><table id="tEmpresas" data-sk="25"></table></div>
   </div>
 
   <!-- Resumen de la subcategoria: solo aparece con el chip de importadores -->
@@ -452,7 +452,7 @@ function esqVista() {
 <!-- ----------------------------------------------------------- expansion -->
 <!-- ------------------------------------------------------------ canasta -->
 <section class="view" id="v-canasta">
-  <div class="kpis" id="canKpis" data-sk="4" data-sk-alto="89" data-sk-alto-movil="226"></div>
+  <div class="kpis" id="canKpis" data-sk="4" data-sk-alto="91" data-sk-alto-movil="231"></div>
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Qué se compra, para qué cultivo y cuándo</h3>
@@ -461,8 +461,8 @@ function esqVista() {
       <select id="fCanDep" aria-label="Elegir departamento"></select>
       <span class="count" id="canDepMeta" data-sk="1" data-sk-ancho="197"></span>
     </div>
-    <div class="b"><p id="canIntro" data-sk="1" data-sk-movil="4" data-sk-alto="22" data-sk-alto-movil="87"></p></div>
-    <div id="canCal" data-sk="2" data-sk-movil="6" data-sk-alto="40" data-sk-alto-movil="130"></div>
+    <div class="b"><p id="canIntro" data-sk-alto="43" data-sk-alto-movil="87" data-sk="1" data-sk-movil="4"></p></div>
+    <div id="canCal" data-sk-alto="40" data-sk-alto-movil="130" data-sk="2" data-sk-movil="6"></div>
     <p class="sub" id="canCalNota"></p>
   </div>
 
@@ -470,19 +470,19 @@ function esqVista() {
     <div class="card">
       <div class="h"><h3>En qué se le va</h3>
         <span class="eyebrow" id="canInsEyebrow">Seis líneas de insumo</span></div>
-      <div class="b"><div id="canInsumos" data-sk="5" data-sk-movil="14" data-sk-alto="113" data-sk-alto-movil="317"></div></div>
+      <div class="b"><div id="canInsumos" data-sk-alto="112" data-sk-alto-movil="316" data-sk="5" data-sk-movil="14"></div></div>
     </div>
     <div class="card">
       <div class="h"><h3>Para qué cultivo</h3>
         <span class="eyebrow" id="canCulEyebrow" data-sk="1" data-sk-ancho="105"></span></div>
-      <div class="b"><div id="canCultivos" data-sk="7" data-sk-movil="19" data-sk-alto="150" data-sk-alto-movil="422"></div></div>
+      <div class="b"><div id="canCultivos" data-sk-alto="150" data-sk-alto-movil="422" data-sk="7" data-sk-movil="19"></div></div>
     </div>
   </div>
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>El calendario de todas las regiones a la vez</h3>
       <span class="eyebrow">% del año de cada región</span></div>
-    <div class="b" id="calWrap" data-sk="34" data-sk-movil="39" data-sk-alto="791" data-sk-alto-movil="914"></div>
+    <div class="b" id="calWrap" data-sk-alto="853" data-sk-alto-movil="916" data-sk="34" data-sk-movil="39"></div>
   </div>
 
   <div class="card mapacard" style="margin-top:16px">
@@ -494,7 +494,7 @@ function esqVista() {
   </div>
 
   <div class="card" style="margin-top:16px">
-    <div class="b"><p class="sub" id="canNota" data-sk="3" data-sk-movil="11"></p></div>
+    <div class="b"><p class="sub" id="canNota" data-sk="6" data-sk-movil="11"></p></div>
   </div>
 </section>
 <script>esqVista()</script>
@@ -533,12 +533,12 @@ function esqVista() {
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Los cultivos de la canasta, contra su precio</h3>
       <span class="eyebrow" id="preTabMeta" data-sk="1" data-sk-movil="2" data-sk-ancho="134"></span></div>
-    <div class="b"><p id="preTabIntro" class="sub" data-sk="2" data-sk-movil="5"></p></div>
+    <div class="b"><p id="preTabIntro" class="sub" data-sk="3" data-sk-movil="5"></p></div>
     <div class="tw"><table id="tPrecios" data-sk="15"></table></div>
   </div>
 
   <div class="card" style="margin-top:16px">
-    <div class="b"><p class="sub" id="preNota" data-sk="4" data-sk-movil="15"></p></div>
+    <div class="b"><p class="sub" id="preNota" data-sk="8" data-sk-movil="16"></p></div>
   </div>
 </section>
 <script>esqVista()</script>
@@ -549,7 +549,7 @@ function esqVista() {
     <div class="h"><h3>La misma molécula, distinto precio</h3>
       <span class="eyebrow" id="fchMeta" data-sk="1" data-sk-movil="2" data-sk-ancho="211"></span></div>
     <div class="b">
-      <p id="fchIntro" data-sk="2" data-sk-movil="8" data-sk-alto="43" data-sk-alto-movil="174"></p>
+      <p id="fchIntro" data-sk-alto="87" data-sk-alto-movil="174" data-sk="2" data-sk-movil="8"></p>
       <p><input type="search" id="fchQ" autocomplete="off"
                 placeholder="Buscar molécula, producto, cultivo o plaga…"
                 style="width:100%;max-width:420px"></p>
@@ -557,10 +557,10 @@ function esqVista() {
     </div>
   </div>
 
-  <div class="card" id="fchFicha" style="margin-top:16px" data-sk="21" data-sk-movil="33" data-sk-alto="483" data-sk-alto-movil="787"></div>
+  <div class="card" id="fchFicha" style="margin-top:16px" data-sk-alto="566" data-sk-alto-movil="832" data-sk="21" data-sk-movil="33"></div>
 
   <div class="card" style="margin-top:16px">
-    <div class="b"><p class="sub" id="fchNota" data-sk="2" data-sk-movil="7" data-sk-alto="43" data-sk-alto-movil="152"></p></div>
+    <div class="b"><p class="sub" id="fchNota" data-sk-alto="87" data-sk-alto-movil="152" data-sk="2" data-sk-movil="7"></p></div>
   </div>
 </section>
 <script>esqVista()</script>
@@ -571,38 +571,38 @@ function esqVista() {
     <div class="h"><h3>Lo que se decidió, y contra qué se decidió</h3>
       <span class="eyebrow" id="decMeta" data-sk="1" data-sk-ancho="132"></span></div>
     <div class="b">
-      <p id="decIntro" data-sk="2" data-sk-movil="6"></p>
+      <p id="decIntro" data-sk="4" data-sk-movil="6"></p>
     </div>
   </div>
-  <div id="decLista" style="margin-top:16px" data-sk="106" data-sk-movil="208"></div>
+  <div id="decLista" style="margin-top:16px" data-sk="141" data-sk-movil="214"></div>
   <div class="card" style="margin-top:16px">
-    <div class="b"><p class="sub" id="decNota" data-sk="2" data-sk-movil="5"></p></div>
+    <div class="b"><p class="sub" id="decNota" data-sk="3" data-sk-movil="5"></p></div>
   </div>
 </section>
 <script>esqVista()</script>
 
 <section class="view" id="v-expansion">
-  <div class="card" id="redElegida" data-sk="33" data-sk-movil="53"></div>
+  <div class="card" id="redElegida" data-sk="36" data-sk-movil="54"></div>
 
-  <div class="card" id="redCanal" style="margin-top:16px" data-sk="89" data-sk-movil="158"></div>
+  <div class="card" id="redCanal" style="margin-top:16px" data-sk="96" data-sk-movil="159"></div>
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Con qué puntos trabajar primero</h3>
       <span class="eyebrow" id="recEyebrow" data-sk="1" data-sk-movil="2" data-sk-ancho="158"></span></div>
-    <div class="b"><p id="recIntro" data-sk="2" data-sk-movil="7"></p></div>
-    <div class="tw"><table id="tReclutar" data-sk="60"></table></div>
-    <div class="b"><p class="sub" id="recNota" data-sk="5" data-sk-movil="18"></p></div>
+    <div class="b"><p id="recIntro" data-sk="4" data-sk-movil="7"></p></div>
+    <div class="tw"><table id="tReclutar" data-sk="25"></table></div>
+    <div class="b"><p class="sub" id="recNota" data-sk="9" data-sk-movil="18"></p></div>
   </div>
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Las rutas de visita</h3>
       <span class="eyebrow" id="rutEyebrow" data-sk="1" data-sk-ancho="171"></span></div>
     <div class="b">
-      <p id="rutIntro" data-sk="2" data-sk-movil="5"></p>
-      <div class="note warn" id="rutSupuestos" data-sk="9" data-sk-movil="22"></div>
+      <p id="rutIntro" data-sk="3" data-sk-movil="5"></p>
+      <div class="note warn" id="rutSupuestos" data-sk="13" data-sk-movil="22"></div>
     </div>
     <div class="tw"><table id="tRutas" data-sk="8"></table></div>
-    <div class="b"><p class="sub" id="rutNota" data-sk="1" data-sk-movil="3"></p></div>
+    <div class="b"><p class="sub" id="rutNota" data-sk="2" data-sk-movil="3"></p></div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -652,7 +652,7 @@ function esqVista() {
       <div class="chips" id="fDeptoOrden"><button class="chip" data-o="rank" aria-pressed="true">Por atractivo</button><button class="chip" data-o="sam">Por mercado</button><button class="chip" data-o="n">Alfabético</button></div>
       <span class="count" id="depPos" data-sk="1" data-sk-ancho="245"></span>
     </div>
-    <div class="b" id="depFicha" data-sk="25" data-sk-movil="65"></div>
+    <div class="b" id="depFicha" data-sk="25" data-sk-movil="64"></div>
   </div>
 
   <div class="card mapacard" style="margin-top:16px">
@@ -700,14 +700,14 @@ function esqVista() {
     <div class="card">
       <div class="h"><h3>Quién trae el insumo</h3>
         <span class="eyebrow">100 mayores importadores</span></div>
-      <div class="tw"><table id="tImportadores" data-sk="100" data-sk-fila="2"></table></div>
+      <div class="tw"><table id="tImportadores" data-sk="25" data-sk-fila="2"></table></div>
     </div>
   </div>
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Quién exporta agro</h3>
       <span class="eyebrow">100 mayores · FOB medido, sin anualizar</span></div>
-    <div class="tw"><table id="tExportadores" data-sk="100" data-sk-fila="2"></table></div>
+    <div class="tw"><table id="tExportadores" data-sk="25" data-sk-fila="2"></table></div>
   </div>
 
   <p class="sub" id="comNota" data-sk="5" data-sk-movil="17"></p>
@@ -740,7 +740,7 @@ function esqVista() {
                 placeholder="Buscar producto, ingrediente activo o titular…"
                 style="width:100%;max-width:420px"></p>
     </div>
-    <div class="tw"><table id="tReg" data-sk="100"></table></div>
+    <div class="tw"><table id="tReg" data-sk="25"></table></div>
     <div class="b"><p class="sub" id="regPie" data-sk="1"></p></div>
   </div>
 
@@ -760,7 +760,7 @@ function esqVista() {
     <div class="h"><h3>Qué respalda cada composición</h3>
       <span class="eyebrow">Veredicto por fila leída</span></div>
     <div class="b">
-      <p id="regVer" data-sk="2" data-sk-movil="5"></p>
+      <p id="regVer" data-sk="3" data-sk-movil="5"></p>
     </div>
     <div class="tw"><table id="tRegVer" data-sk="4"></table></div>
   </div>
@@ -776,11 +776,11 @@ function esqVista() {
                 placeholder="Buscar producto, titular o molécula…"
                 style="width:100%;max-width:420px"></p>
     </div>
-    <div class="tw"><table id="tRegEs" data-sk="100"></table></div>
+    <div class="tw"><table id="tRegEs" data-sk="25"></table></div>
   </div>
 
   <div class="card" style="margin-top:16px">
-    <div class="b"><p class="sub" id="regNota" data-sk="2" data-sk-movil="6"></p></div>
+    <div class="b"><p class="sub" id="regNota" data-sk="4" data-sk-movil="6"></p></div>
   </div>
 </section>
 <script>esqVista()</script>
@@ -794,7 +794,7 @@ function esqVista() {
       <span class="eyebrow" id="expSerieEt">FOB por año</span></div>
     <div class="b">
       <div id="expSerie" data-sk="3"></div>
-      <p class="sub" id="expSerieNota" data-sk="2" data-sk-movil="7"></p>
+      <p class="sub" id="expSerieNota" data-sk="4" data-sk-movil="7"></p>
     </div>
   </div>
 
@@ -822,14 +822,14 @@ function esqVista() {
       <span class="eyebrow" id="expDepEt" data-sk="1" data-sk-ancho="160"></span></div>
     <div class="b">
       <div class="tw"><table id="tExpDeps" data-sk="25" data-sk-fila="2"></table></div>
-      <div class="note" id="expDepNota" data-sk="4" data-sk-movil="13"></div>
+      <div class="note" id="expDepNota" data-sk="6" data-sk-movil="13"></div>
     </div>
   </div>
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Quién exporta</h3>
       <span class="eyebrow" id="expTopEt" data-sk="1" data-sk-movil="2" data-sk-ancho="200"></span></div>
-    <div class="tw"><table id="tExpEmpresas" data-sk="100" data-sk-fila="2"></table></div>
+    <div class="tw"><table id="tExpEmpresas" data-sk="25" data-sk-fila="2"></table></div>
   </div>
 
   <p class="sub" id="expNota" data-sk="3" data-sk-movil="8"></p>
@@ -839,7 +839,7 @@ function esqVista() {
       <span class="eyebrow" id="expAcopioEt" data-sk="1" data-sk-movil="2" data-sk-ancho="139"></span></div>
     <div class="b">
       <div class="tw"><table id="tAcopioHub" data-sk="8" data-sk-fila="2"></table></div>
-      <p class="sub" id="expAcopioNota" data-sk="4" data-sk-movil="13"></p>
+      <p class="sub" id="expAcopioNota" data-sk="7" data-sk-movil="13"></p>
       <div class="grid2" style="margin-top:10px">
         <div class="sub-card">
           <div class="eyebrow">Los distritos que más embarcan</div>
@@ -850,8 +850,8 @@ function esqVista() {
           <div class="tw"><table id="tAcopioTer" data-sk="10" data-sk-fila="2"></table></div>
         </div>
       </div>
-      <div class="note brass" id="expSenasa" data-sk="5" data-sk-movil="18"></div>
-      <div class="sub-card" id="expSinLista" style="margin-top:10px" data-sk="27" data-sk-movil="31"></div>
+      <div class="note brass" id="expSenasa" data-sk="10" data-sk-movil="18"></div>
+      <div class="sub-card" id="expSinLista" style="margin-top:10px" data-sk="28" data-sk-movil="31"></div>
     </div>
   </div>
 
@@ -889,13 +889,13 @@ function esqVista() {
         </div>
       </div>
     </div>
-    <div class="tw"><table id="tCultivos" data-sk="60" data-sk-fila="2"></table></div>
+    <div class="tw"><table id="tCultivos" data-sk="25" data-sk-fila="2"></table></div>
   </div>
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Qué se exporta</h3>
       <span class="eyebrow">FOB medido por familia · cinco años</span></div>
-    <div class="tw"><table id="tProductos" data-sk="177"></table></div>
+    <div class="tw"><table id="tProductos" data-sk="25"></table></div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -927,9 +927,9 @@ function esqVista() {
   <div class="card">
     <div class="h"><h3>La cobertura no es un número, es una banda</h3>
       <span class="eyebrow" id="cmEyebrow" data-sk="1" data-sk-ancho="154"></span></div>
-    <div class="b"><p id="cmIntro" data-sk="2" data-sk-movil="5"></p></div>
-    <div id="cmCal" data-sk="5" data-sk-movil="15"></div>
-    <div class="b"><p class="sub" id="cmNota" data-sk="2" data-sk-movil="8"></p></div>
+    <div class="b"><p id="cmIntro" data-sk="3" data-sk-movil="5"></p></div>
+    <div id="cmCal" data-sk="5" data-sk-movil="16"></div>
+    <div class="b"><p class="sub" id="cmNota" data-sk="4" data-sk-movil="8"></p></div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -954,7 +954,7 @@ function esqVista() {
     </div>
     <div class="card">
       <div class="h"><h3>Lo que corrigió el ruteo real</h3></div>
-      <div class="b" id="logNota" data-sk="17" data-sk-movil="27"></div>
+      <div class="b" id="logNota" data-sk="18" data-sk-movil="27"></div>
     </div>
   </div>
 
@@ -968,8 +968,8 @@ function esqVista() {
         <div class="sub-card"><div class="eyebrow">Dónde sale el FOB
           exportador</div><div class="barras compact" id="altFob" data-sk="8"></div></div>
       </div>
-      <div class="tw" style="margin-top:18px"><table id="tAltBanda" data-sk="49" data-sk-fila="2"></table></div>
-      <p class="sub" id="altNota" data-sk="4" data-sk-movil="15"></p>
+      <div class="tw" style="margin-top:18px"><table id="tAltBanda" data-sk="25" data-sk-fila="2"></table></div>
+      <p class="sub" id="altNota" data-sk="8" data-sk-movil="15"></p>
     </div>
   </div>
 
@@ -1007,7 +1007,7 @@ function esqVista() {
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Límites de lo que aquí se afirma</h3>
       <span class="eyebrow">Léase antes de decidir</span></div>
-    <div class="b" id="metLimites" data-sk="21" data-sk-movil="39"></div>
+    <div class="b" id="metLimites" data-sk="27" data-sk-movil="41"></div>
   </div>
 </section>
 <script>esqVista()</script>
@@ -1028,6 +1028,6 @@ function esqVista() {
 
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=4baf5a2c"></script>
-<script src="/app.js?v=1e9ae0ff"></script>
+<script src="/app.js?v=cafc9c60"></script>
 </body>
 </html>

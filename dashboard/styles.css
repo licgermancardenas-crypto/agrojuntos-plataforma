@@ -37,7 +37,7 @@
      cuántos píxeles mide: así se puede subir la escala entera sin recorrer el
      archivo buscando números sueltos. */
   --t-micro:9.5px;    /* marcas dentro de un gráfico */
-  --t-etiqueta:11.5px;/* rótulos en mayúsculas */
+  --t-etiqueta:12px;  /* rótulos en mayúsculas: 12 y no 11.5, el mínimo legible */
   --t-menor:12px;     /* notas al pie, apoyos */
   --t-apoyo:12.5px;   /* texto secundario */
   --t-dato:14px;      /* celdas de tabla y párrafos de tarjeta */
@@ -342,6 +342,10 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
 .card > .h h3{font-size:var(--t-base); font-weight:600}
 .card .b{padding:14px 15px}
 .card .b p{margin:0 0 8px; font-size:var(--t-dato); color:var(--ink2); line-height:1.55}
+/* Un párrafo de tarjeta no pasa de 75 caracteres por línea. Ocupaban el ancho
+   entero —unos 170 caracteres en escritorio— y el ojo perdía el comienzo de
+   la línea siguiente. Las tablas y los gráficos siguen a todo el ancho. */
+.card .b p,.card .b .note{max-width:75ch}
 .card .b p:last-child{margin:0}
 
 /* Una tarjeta que ocupa el alto de su fila. En el resumen, la curva mensual
@@ -823,3 +827,12 @@ html:not([data-cifras]) .periodo{display:none}
   .card > .h > .csv{grid-column:2; grid-row:1}
   .card > .h > .eyebrow{grid-column:1 / -1; grid-row:2; min-width:0 !important}
 }
+
+/* Fichas: los productos de una molécula, en columnas que se leen de arriba
+   abajo. */
+.fchlista{list-style:none; margin:6px 0 0; padding:0; columns:4 13em;
+  column-gap:24px; font-size:var(--t-apoyo)}
+.fchlista li{break-inside:avoid; padding:3px 0}
+.fchmas{margin-top:4px}
+.fchmas summary{cursor:pointer; color:var(--forest); font-size:var(--t-apoyo);
+  padding:8px 0; min-height:40px; display:inline-flex; align-items:center}

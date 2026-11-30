@@ -92,7 +92,7 @@ body{background:var(--bg); color:var(--ink); margin:0;
 h1,h2,h3{font-family:Archivo,"Archivo Respaldo",system-ui,sans-serif; margin:0; text-wrap:balance}
 .mono{font-family:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
   font-variant-numeric:tabular-nums}
-.eyebrow{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10px; font-weight:500;
+.eyebrow{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11px; font-weight:500;
   letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 :focus-visible{outline:2px solid var(--brass); outline-offset:2px}
 
@@ -105,7 +105,7 @@ header.top{display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px;
   padding:20px 0 0}
 .brand{display:flex; flex-direction:column; gap:3px; margin-right:auto}
 .brand h1{font-size:20px; font-weight:700; letter-spacing:-.015em}
-.brand > span{font-size:11.5px; color:var(--muted)}
+.brand > span{font-size:12px; color:var(--muted)}
 
 /* Aquí el menú es una barra y no una columna, porque el mapa se queda con todo
    el ancho. Los grupos se leen como racimos separados por una línea fina: el
@@ -133,7 +133,7 @@ nav.masini.masfin{mask-image:linear-gradient(90deg,transparent 0,#000 22px,
    como píldoras. Dos cosas distintas, dos nombres distintos. */
 nav .gnav{display:flex; align-items:center; gap:2px; padding-right:8px}
 nav .gnav + .gnav{border-left:1px solid var(--line2); padding-left:8px}
-nav .gt{font-size:9.5px; font-weight:600; letter-spacing:.09em;
+nav .gt{font-size:11px; font-weight:600; letter-spacing:.09em;
   text-transform:uppercase; color:var(--faint); padding:0 6px;
   white-space:nowrap}
 nav a{display:block; padding:9px 15px; font-size:13px; color:var(--ink2);
@@ -153,12 +153,12 @@ nav a.on{color:var(--forest); border-bottom-color:var(--forest); font-weight:600
 .kpi:first-child{padding-left:0; border-left:0}
 .kpi .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:18px; font-weight:600;
   letter-spacing:-.02em; display:block; line-height:1.15; color:var(--forest)}
-.kpi .l{display:block; font-size:9.5px; color:var(--muted); margin-top:3px;
+.kpi .l{display:block; font-size:11px; color:var(--muted); margin-top:3px;
   letter-spacing:.1em; text-transform:uppercase}
 .tema{display:flex; gap:2px; background:var(--surf2); border:1px solid var(--line);
   border-radius:8px; padding:2px; align-self:flex-end}
 .tema button{border:0; background:none; color:var(--muted); font:inherit;
-  font-size:11.5px; line-height:1; padding:5px 9px; border-radius:6px; cursor:pointer}
+  font-size:12px; line-height:1; padding:5px 9px; border-radius:6px; cursor:pointer}
 .tema button:hover{color:var(--ink)}
 /* La misma medida que en el sitio: 40px. Medían 22 de alto. */
 .tema button{min-height:40px; min-width:40px; padding-left:12px; padding-right:12px}
@@ -171,7 +171,7 @@ nav a.on{color:var(--forest); border-bottom-color:var(--forest); font-weight:600
 .grupo{display:flex; gap:2px; background:var(--surf2); border:1px solid var(--line);
   border-radius:8px; padding:2px}
 .grupo button{border:0; background:none; color:var(--ink2); font:inherit;
-  font-size:11.5px; padding:5px 10px; border-radius:6px; cursor:pointer;
+  font-size:12px; padding:5px 10px; border-radius:6px; cursor:pointer;
   white-space:nowrap}
 .grupo button:hover{color:var(--ink)}
 .grupo button[aria-pressed="true"]{background:var(--forest); color:var(--sobre-acento);
@@ -188,7 +188,7 @@ input[type="search"]{min-width:190px}
 input[type="search"]::placeholder{color:var(--faint)}
 .sep{width:1px; height:22px; background:var(--line)}
 .reset{border:1px solid var(--line); background:var(--surf); color:var(--muted);
-  font:inherit; font-size:11.5px; padding:6px 11px; border-radius:8px;
+  font:inherit; font-size:12px; padding:6px 11px; border-radius:8px;
   cursor:pointer}
 .reset:hover{color:var(--ink)}
 .filtrosbtn{display:none; align-items:center; gap:6px; border:1px solid var(--line);
@@ -197,7 +197,7 @@ input[type="search"]::placeholder{color:var(--faint)}
 .filtrosbtn::after{content:"▾"; color:var(--faint)}
 .filtrosbtn[aria-expanded="true"]::after{content:"▴"}
 .filtrosbtn.activos{border-color:var(--forest); color:var(--forest); font-weight:600}
-.cuenta{margin-left:auto; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11.5px;
+.cuenta{margin-left:auto; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:12px;
   color:var(--muted); white-space:nowrap}
 
 .stage{display:grid; grid-template-columns:290px minmax(0,1fr) 300px;
@@ -253,7 +253,7 @@ input[type="search"]::placeholder{color:var(--faint)}
     /* El script que las pinta corre después de leer 1.5 MB de datos
        embebidos, así que el primer pintado las ve vacías: se reserva su
        alto, dos filas de cifra y rótulo. */
-    min-height:75px}
+    min-height:79.5px}
   .kpi{padding:0 10px}
   .kpi:nth-child(odd){padding-left:0; border-left:0}
   .kpi .v{font-size:15px}
@@ -290,7 +290,7 @@ input[type="search"]::placeholder{color:var(--faint)}
   border:1px solid var(--line); border-radius:8px; padding:3px;
   box-shadow:var(--shadow); pointer-events:auto}
 .seg button{border:0; background:none; color:var(--ink2); font:inherit;
-  font-size:11.5px; padding:5px 10px; border-radius:5px; cursor:pointer;
+  font-size:12px; padding:5px 10px; border-radius:5px; cursor:pointer;
   white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--forest); color:var(--sobre-acento); font-weight:500}
 .seg button[disabled]{opacity:.5; cursor:progress}
@@ -298,15 +298,15 @@ input[type="search"]::placeholder{color:var(--faint)}
 .ctrl{background:var(--surf); border:1px solid var(--line); border-radius:9px;
   box-shadow:var(--shadow); padding:6px 8px 8px; pointer-events:auto;
   max-width:min(420px,52vw)}
-.ctrl > summary{list-style:none; cursor:pointer; font-size:10px; font-weight:600;
+.ctrl > summary{list-style:none; cursor:pointer; font-size:11px; font-weight:600;
   letter-spacing:.09em; text-transform:uppercase; color:var(--muted);
   display:flex; align-items:center; gap:5px; padding:2px 2px 6px}
 .ctrl > summary::-webkit-details-marker{display:none}
-.ctrl > summary::before{content:"▸"; color:var(--faint); font-size:11px}
+.ctrl > summary::before{content:"▸"; color:var(--faint); font-size:12px}
 .ctrl[open] > summary::before{content:"▾"}
 .ctrl > summary:hover{color:var(--ink)}
 .cgrp{display:flex; align-items:center; gap:7px; margin-top:5px; flex-wrap:wrap}
-.ct{font-size:9.5px; font-weight:600; letter-spacing:.08em;
+.ct{font-size:11px; font-weight:600; letter-spacing:.08em;
   text-transform:uppercase; color:var(--faint); min-width:62px}
 
 /* Elegir una entre varias, y encender varias a la vez, no son lo mismo y no
@@ -339,7 +339,7 @@ html.embed .barra{margin-top:0}
   background:var(--surf); color:var(--ink); border-radius:7px; cursor:pointer;
   font-size:15px; line-height:1; box-shadow:var(--shadow);
   font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
-.zoom button.w{width:auto; padding:0 10px; font-size:11px}
+.zoom button.w{width:auto; padding:0 10px; font-size:12px}
 .legend{position:absolute; right:10px; bottom:11px; background:var(--surf);
   border:1px solid var(--line); border-radius:8px; padding:8px 10px;
   box-shadow:var(--shadow); max-width:196px; display:flex;
@@ -348,13 +348,13 @@ html.embed .barra{margin-top:0}
    y, al llenarse, crecía hacia arriba hasta 159 —un desplazamiento que el
    lector ve—. Aparecer de una vez no mueve nada. */
 .legend:empty{display:none}
-.legend .row{display:flex; align-items:center; gap:7px; font-size:10.5px;
+.legend .row{display:flex; align-items:center; gap:7px; font-size:11.5px;
   color:var(--ink2)}
 .dot{width:9px; height:9px; border-radius:50%; flex:none}
 .ln{width:16px; height:0; border-top:2px solid; flex:none}
 .ramp{display:flex; height:8px; border-radius:3px; overflow:hidden; margin-top:2px}
 .ramp i{flex:1}
-.rampL{display:flex; justify-content:space-between; font-size:9px;
+.rampL{display:flex; justify-content:space-between; font-size:11px;
   color:var(--muted); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
 
 .tip{position:absolute; pointer-events:none; background:var(--surf);
@@ -363,10 +363,10 @@ html.embed .barra{margin-top:0}
   opacity:0; transition:opacity .1s}
 .tip.on{opacity:1}
 .tip b{display:block; font-family:Archivo,"Archivo Respaldo",sans-serif; font-size:13px}
-.tip .m{color:var(--muted); font-size:10.5px; margin-bottom:6px}
+.tip .m{color:var(--muted); font-size:11.5px; margin-bottom:6px}
 .tip dl{display:grid; grid-template-columns:auto auto; gap:2px 12px; margin:0}
-.tip dt{color:var(--muted); font-size:11px}
-.tip dd{margin:0; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11.5px;
+.tip dt{color:var(--muted); font-size:12px}
+.tip dd{margin:0; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:12px;
   text-align:right; font-variant-numeric:tabular-nums}
 
 /* La lista lleva hasta ochenta filas y conserva su scroll, pero no lo
@@ -386,17 +386,17 @@ html.embed .barra{margin-top:0}
   color:var(--ink); cursor:pointer; font:inherit}
 .item:hover{background:var(--surf2)}
 .item[aria-pressed="true"]{background:var(--brass2)}
-.item .r{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10px; color:var(--muted)}
+.item .r{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11px; color:var(--muted)}
 .item[aria-pressed="true"] .r{color:var(--brass); font-weight:600}
 /* La celda del medio es un span; sin volverla contenedor de bloque, el
    nombre, la region y la barra se encabalgan. min-width:0 permite que el
    texto largo se recorte en vez de ensanchar la rejilla. */
 .item > span:nth-child(2){display:flex; flex-direction:column; min-width:0}
-.item .n{font-size:11.5px; font-weight:500; overflow:hidden;
+.item .n{font-size:12px; font-weight:500; overflow:hidden;
   text-overflow:ellipsis; white-space:nowrap}
-.item .s{font-size:9.5px; color:var(--muted); margin-top:1px; overflow:hidden;
+.item .s{font-size:11px; color:var(--muted); margin-top:1px; overflow:hidden;
   text-overflow:ellipsis; white-space:nowrap}
-.item .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10.5px; text-align:right}
+.item .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11.5px; text-align:right}
 .bar{width:48px; height:4px; background:var(--line2); border-radius:2px;
   overflow:hidden; margin-top:4px; flex:none}
 .bar i{display:block; height:100%; background:var(--forest)}
@@ -406,7 +406,7 @@ html.embed .barra{margin-top:0}
    mientras se desplaza la lista. */
 .lcab{position:sticky; top:0; z-index:1; display:flex; justify-content:space-between;
   gap:8px; padding:5px 12px 5px 44px; background:var(--surf);
-  border-bottom:1px solid var(--line2); font-size:9.5px; letter-spacing:.08em;
+  border-bottom:1px solid var(--line2); font-size:11px; letter-spacing:.08em;
   text-transform:uppercase; color:var(--muted); white-space:nowrap}
 .item .nro{font-weight:400; color:var(--muted)}
 
@@ -414,26 +414,28 @@ html.embed .barra{margin-top:0}
 .det h3{font-size:16px; font-weight:700; letter-spacing:-.01em}
 .chip{display:inline-flex; gap:5px; margin-top:5px; padding:3px 8px;
   border-radius:20px; background:var(--brass2); color:var(--brass);
-  font-size:10px; font-weight:600; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
+  font-size:11px; font-weight:600; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:11px;
   background:var(--line2); border:1px solid var(--line2); border-radius:8px;
   overflow:hidden}
 .grid div{background:var(--surf); padding:7px 9px}
 .grid .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:13.5px;
   font-weight:600; display:block; color:var(--forest)}
-.grid .l{font-size:9px; color:var(--muted); display:block; margin-top:1px}
+.grid .l{font-size:11px; color:var(--muted); display:block; margin-top:1px}
 .hint{color:var(--muted); font-size:12px; padding:12px; line-height:1.55}
 .hint b{color:var(--ink2)}
 .note{border-left:2px solid var(--brass); background:var(--surf2);
-  padding:9px 11px; margin-top:10px; font-size:11.5px; line-height:1.5;
+  padding:9px 11px; margin-top:10px; font-size:12px; line-height:1.5;
   color:var(--ink2)}
 .note b{color:var(--ink)}
 
 footer{margin-top:22px; padding-top:12px; border-top:1px solid var(--line);
-  color:var(--muted); font-size:11px; line-height:1.7}
+  color:var(--muted); font-size:12px; line-height:1.7}
 footer b{color:var(--ink2); font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* En el atlas ningún texto baja de 11px (antes había de 9, 9.5, 10 y 10.5
+   en la lista de zonas, la leyenda y las fichas). */
 /* ------------------------------------------------ encabezado del teléfono --
    En el teléfono el encabezado apilaba título, subtítulo, «clientes ·
    territorios», el selector de periodo, Buscar y el tema: unos 170px antes

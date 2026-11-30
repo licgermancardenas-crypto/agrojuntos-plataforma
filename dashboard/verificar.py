@@ -2728,6 +2728,26 @@ with sync_playwright() as pw:
     else:
         print("  empresas -> mapa: ok")
 
+    # ------------------------------------------------- un dato que no llega --
+    # Si un JSON no llega, la vista tiene que decirlo y ofrecer reintentar.
+    # Antes quedaba con 342 esqueletos girando para siempre, sin un aviso: el
+    # mensaje de error se escribía en los «Cargando…» que los esqueletos
+    # habían reemplazado, y nadie lo notó porque el camino feliz nunca falla.
+    print("\nun dato que no llega")
+    cx = b.new_context(viewport={"width": 1440, "height": 900})
+    cx.route("**/data/productos.json", lambda r: r.abort())
+    px = cx.new_page()
+    px.goto(BASE + "/#productos", wait_until="domcontentloaded", timeout=60000)
+    px.wait_for_timeout(4000)
+    aviso = px.evaluate("""() => { const f = document.querySelector('#v-productos .fallo');
+        return f ? [f.getAttribute('role'), !!f.querySelector('button')] : null; }""")
+    cx.close()
+    if aviso != ["alert", True]:
+        print("  LA VISTA NO AVISA QUE SU DATO NO LLEGO")
+        ok = False
+    else:
+        print("  avisa con role=alert y ofrece reintentar: ok")
+
     # ------------------------------------------------------ estabilidad --
     # Cada vista se abre en frío, como la abre quien llega por un enlace, y se
     # mide cuánto se mueve mientras carga (CLS). Llegó a 0.5-1.5 en casi todas:

@@ -4657,10 +4657,27 @@ function pintarPerfilExport(ruc) {
 }
 
 /* ------------------------------------------------------------ navegación -*/
+/* Cuando un dato no llega. Antes escribía el aviso en los «Cargando…», que
+   los esqueletos reemplazaron: la vista quedaba con los bloques grises
+   girando para siempre y sin decir nada. Ahora cada vista que todavía espera
+   su dato muestra arriba qué pasó y cómo seguir, y sus esqueletos dejan de
+   animarse para no prometer una carga que no va a llegar. «Reintentar»
+   recarga la página: la vista y sus filtros viven en la dirección, así que
+   se vuelve al mismo lugar. */
 function fallo(e) {
   console.error(e);
-  document.querySelectorAll(".load").forEach(function (n) {
-    n.textContent = "No se pudieron cargar los datos. Recarga la página.";
+  document.querySelectorAll(".view").forEach(function (v) {
+    if (!v.querySelector(".skel") || v.querySelector(".fallo")) return;
+    v.classList.add("fallida");
+    var d = document.createElement("div");
+    d.className = "fallo";
+    d.setAttribute("role", "alert");
+    d.innerHTML = "<p><b>No se pudieron cargar los datos de esta vista.</b> " +
+      "Puede ser la conexión o un archivo que no llegó; el resto del sitio " +
+      "sigue disponible.</p>" +
+      '<button type="button" class="pbtn">Reintentar</button>';
+    d.querySelector("button").onclick = function () { location.reload(); };
+    v.insertBefore(d, v.firstChild);
   });
 }
 

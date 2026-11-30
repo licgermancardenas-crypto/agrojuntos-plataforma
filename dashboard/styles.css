@@ -145,7 +145,7 @@ select,input[type="search"]{padding-top:9px; padding-bottom:9px}
 .saltar:focus{left:12px}
 .brand{display:flex; flex-direction:column; gap:3px; margin-right:auto}
 .brand h1{font-size:var(--t-titulo); font-weight:700; letter-spacing:-.015em}
-.brand span{font-size:var(--t-apoyo); color:var(--muted)}
+.brand > span{font-size:var(--t-apoyo); color:var(--muted)}
 .upd{font-size:var(--t-menor); color:var(--faint); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace;
   /* Se llena cuando llega el resumen, y vacía no ocupaba nada: al llenarse
      empujaba en lateral los controles del encabezado y, en el teléfono, donde

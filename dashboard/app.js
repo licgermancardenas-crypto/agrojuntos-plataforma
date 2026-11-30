@@ -318,11 +318,13 @@ function tabla(el, cols, filas, opts) {
     /* `todas` es lo filtrado y ordenado sin recortar: es lo que se lleva el
        CSV. `d` es lo que cabe en pantalla. */
     var todas = d;
+    /* Primero el recorte (las cien mayores) y después la página: una tabla
+       puede tener las dos cosas. Antes `pagina` anulaba a `limite`. */
+    var visibles = opts.limite ? d.slice(0, opts.limite) : d;
+    d = visibles;
     if (opts.pagina) {
       var desde = pag * opts.pagina;
-      d = d.slice(desde, desde + opts.pagina);
-    } else if (opts.limite) {
-      d = d.slice(0, opts.limite);
+      d = visibles.slice(desde, desde + opts.pagina);
     }
 
     /* La tabla se presenta a sí misma. Un lector de pantalla que cae en una
@@ -356,7 +358,7 @@ function tabla(el, cols, filas, opts) {
 
     medirDesborde(el);
     ponerBotonCsv(el, cols, todas, opts);
-    ponerPaginador(el, opts, pag, todas.length, function (n) { pag = n; pintar(); });
+    ponerPaginador(el, opts, pag, visibles.length, function (n) { pag = n; pintar(); });
 
     el.querySelectorAll("th").forEach(function (th) {
       th.onclick = function () {
@@ -1025,7 +1027,7 @@ function vistaTerritorios() {
                        : '<span class="tag">pernocte</span>'; } },
       { k: "mapa", t: "Mapa", l: true, f: function (r) {
           return enlaceMapa("ver", "ter=" + r.rank); } }
-    ], T, { sort: "rank", asc: true });
+    ], T, { sort: "rank", asc: true, pagina: 25 });
 
     /* Pulsar una fila enfoca su territorio en el mapa de abajo. El enlace
        «ver» de la ultima columna sigue abriendo el atlas completo aparte. */
@@ -1164,7 +1166,7 @@ function pintarEmpresas() {
         return r.x ? pFob(r.x, EMP.sem) : "—"; } },
     { k: "i", t: "Importa · " + pSuf(EMP.sem), f: function (r) {
         return r.i ? pFob(r.i, EMP.sem) : "—"; } }
-  ], f, { sort: "x", pagina: 100 });
+  ], f, { sort: "x", pagina: 25 });
 }
 REPINTAR.empresas = function () { if (EMP) pintarEmpresas(); };
 
@@ -1263,7 +1265,7 @@ function pintarRegistro(D) {
              (p.a || []).join(" ").toLowerCase().indexOf(q) >= 0;
     });
     tabla(document.getElementById("tReg"), cols, filas,
-          { sort: "n", asc: true, pagina: 100 });
+          { sort: "n", asc: true, pagina: 25 });
     /* Ya no hace falta pedir que se acote la búsqueda: el paginador dice
        cuántos hay y deja llegar a todos. El pie se queda con el recuento, que
        sigue valiendo. */
@@ -1355,7 +1357,7 @@ function pintarRegistro(D) {
       return (p.n + " " + p.t + " " + p.F).toLowerCase().indexOf(q) >= 0;
     });
     tabla(document.getElementById("tRegEs"), colsEs, filas,
-          { sort: "n", asc: true, pagina: 100 });
+          { sort: "n", asc: true, pagina: 25 });
   }
   document.getElementById("regEsQ").oninput = pintarEs;
   pintarEs();
@@ -3656,7 +3658,7 @@ function pintarComercio(D, E, W) {
         return pFob(r.fob, si); } },
     { k: "tn", p: 2, t: "Toneladas", f: function (r) { return pNum(r.tn, si); } },
     { k: "pct", p: 3, t: "% del total", f: function (r) { return pct(r.pct, 2); } },
-  ], D.importadores, { sort: "fob" });
+  ], D.importadores, { sort: "fob", pagina: 25 });
 
   /* El ranking exportador sale del recorte de cinco años, no de la ventana.
      El departamento que acompaña al RUC es el ubigeo del manifiesto, que
@@ -3674,7 +3676,7 @@ function pintarComercio(D, E, W) {
     { k: "ult", t: "FOB " + ac, f: function (r) { return usd(r.ult); } },
     { k: "np", t: "Destinos", f: function (r) { return nf(r.np); } },
     { k: "o", t: "Embarques", f: function (r) { return nf(r.o); } },
-  ], top, { sort: "t" });
+  ], top, { sort: "t", pagina: 25 });
 
   document.getElementById("comNota").innerHTML =
     "Esta pantalla junta dos relojes y conviene leerlos por separado. " +
@@ -3845,7 +3847,7 @@ function pintarPisos() {
       { k: "p50", t: "Mediana", f: function (r) {
           return "<b>" + nf(r.p50) + " m</b>"; } },
       { k: "p90", t: "p90", f: function (r) { return nf(r.p90) + " m"; } },
-    ], A.bandas, { sort: "fob_mm" });
+    ], A.bandas, { sort: "fob_mm", pagina: 25 });
 
     var sierra = sam.filter(function (r) {
       return ["quechua", "suni", "puna"].indexOf(r.piso) >= 0; });
@@ -4148,7 +4150,7 @@ function pintarProductos(D, E) {
         { k: "lider", t: "Dónde se concentra", l: 1, f: function (r) {
             return esc(r.lider) + "<span class='sub2'>" + pct(r.pct, 1) +
               " de la superficie</span>"; } },
-      ], cult || D.cultivos, { sort: "ha" });
+      ], cult || D.cultivos, { sort: "ha", pagina: 25 });
     }
 
     document.getElementById("fProDep").onchange = function () {
@@ -4170,7 +4172,7 @@ function pintarProductos(D, E) {
       { k: "empresas", t: "Empresas", f: function (r) {
           return nf(r.empresas); } },
       { k: "pct", t: "% del FOB", f: function (r) { return pct(r.pct, 1); } },
-    ], E.familias, { sort: "fob" });
+    ], E.familias, { sort: "fob", pagina: 25 });
 
     /* ---- por dónde sale ---- */
     tabla(document.getElementById("tAduanas"), [
@@ -4477,7 +4479,7 @@ function pintarExpAnio() {
             " destinos</span>" : "—"; } },
     { k: "t", t: "FOB total · " + rango, f: function (r) {
         return usd(r.t); } },
-  ], filas, { sort: "fob", limite: 100 });
+  ], filas, { sort: "fob", limite: 100, pagina: 25 });
 
   document.getElementById("expNota").innerHTML =
     "Fuente: microdatos de manifiestos de SUNAT bajo la Ley 27806, " +
@@ -5506,7 +5508,7 @@ function pintarReclutar() {
           return '<span class="mono">' + nf(r.clientes, 0) + "</span>"; } },
       { k: "margen_anual", t: "US$/año", f: function (r) {
           return '<span class="mono">' + nf(r.margen_anual, 0) + "</span>"; } },
-    ], R.lista, { sort: "margen_anual" });
+    ], R.lista, { sort: "margen_anual", pagina: 25 });
 
     /* Y cuánto compra ese argumento, que es la pregunta siguiente. Poco: los
        bloqueados no están apenas fuera de la línea sino lejos, así que

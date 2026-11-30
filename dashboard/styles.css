@@ -757,3 +757,6 @@ td.faint{color:var(--muted)}
 .pidx i.arr{bottom:50%; background:var(--forest2)}
 .pidx i.aba{top:50%; background:var(--brass)}
 .serie.compra{height:40px}
+/* El calendario del precio mide 118px: dos filas de doce barras y sus
+   rótulos. Se reserva para que el esqueleto de líneas no lo deje 5px corto. */
+#preCal{min-height:118px}

@@ -293,11 +293,17 @@ html.embed .barra{margin-top:0}
 .tip dd{margin:0; font-family:"IBM Plex Mono",monospace; font-size:11.5px;
   text-align:right; font-variant-numeric:tabular-nums}
 
-/* `overscroll-behavior:contain` corta la cadena del scroll: al llegar al final
-   de la lista la rueda deja de heredarse a la página. Sin eso, el puntero que
-   pasa por encima de las zonas atrapa el gesto y no hay forma de bajar hasta el
-   mapa sin sacar el ratón de la lista primero. */
-.list{overflow-y:auto; overscroll-behavior:contain; max-height:620px; flex:1}
+/* La lista lleva hasta ochenta filas y conserva su scroll, pero no lo
+   esconde ni lo retiene. Al llegar al final la rueda sigue con la página
+   (`overscroll-behavior:auto`): retenerla dejaba al lector atrapado en la
+   lista hasta sacar el puntero. Y mientras quede algo abajo, un degradado lo
+   dice: sin él la fila cortada por el borde parecía la última. */
+.list{overflow-y:auto; overscroll-behavior:auto; max-height:620px; flex:1;
+  scrollbar-width:thin}
+.panel.masabajo{position:relative}
+.panel.masabajo::after{content:""; position:absolute; left:0; right:12px;
+  bottom:0; height:44px; pointer-events:none;
+  background:linear-gradient(to bottom, transparent, var(--surf) 85%)}
 .item{display:grid; grid-template-columns:24px 1fr auto; gap:8px;
   align-items:center; width:100%; text-align:left; padding:7px 12px;
   background:none; border:0; border-bottom:1px solid var(--line2);
@@ -1932,6 +1938,21 @@ function aplicarTema(t){
     b.onclick=function(){ aplicarTema(b.dataset.tema); };
     b.setAttribute("aria-pressed", String(b.dataset.tema===g));
   });
+})();
+
+/* ---------------- indicador de la lista ---------------- */
+/* El degradado del pie de la lista solo aparece si de verdad queda algo
+   abajo. Se recalcula al desplazar, al cambiar el contenido —cada filtro
+   repinta la lista— y al cambiar el alto. */
+(function(){
+  var L=document.getElementById("list");
+  function marca(){
+    L.parentNode.classList.toggle("masabajo",
+      L.scrollHeight-L.scrollTop-L.clientHeight>4);
+  }
+  L.addEventListener("scroll", marca, {passive:true});
+  new MutationObserver(marca).observe(L, {childList:true});
+  if(window.ResizeObserver) new ResizeObserver(marca).observe(L);
 })();
 
 /* ---------------- arranque ---------------- */

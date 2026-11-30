@@ -141,13 +141,14 @@ select,input[type="search"]{padding-top:9px; padding-bottom:9px}
 nav{position:sticky; top:14px; display:flex; flex-direction:column; gap:1px;
   border-right:1px solid var(--line); padding:2px 12px 12px 0;
   max-height:calc(100vh - 28px); overflow-y:auto;
-  /* La barra de desplazamiento del propio menú no aporta nada y parte el
-     borde derecho en dos. El menú sigue desplazándose; solo deja de
-     anunciarlo. */
-  scrollbar-width:none; -ms-overflow-style:none}
-nav::-webkit-scrollbar{display:none}
+  /* El menú tiene scroll propio solo cuando no entra en la ventana. Antes
+     desbordaba por 10px en una pantalla de 900 de alto: aparecía un scroll
+     que no llevaba a nada. Con 8px entre grupos entra entero desde unos 880px
+     de alto; por debajo, la barra se ve —fina y con el color del tema—
+     porque es el único aviso de que quedan entradas abajo. */
+  scrollbar-width:thin}
 .grupo{display:flex; flex-direction:column; gap:1px}
-.grupo + .grupo{margin-top:14px}
+.grupo + .grupo{margin-top:8px}
 /* El rótulo del grupo no es un enlace y no debe parecerlo: ni color de acento
    ni cursor de mano. Solo dice de qué van las cuatro entradas de abajo. */
 .gt{display:block; padding:0 12px 5px 11px; font-size:var(--t-etiqueta); font-weight:600;
@@ -205,7 +206,7 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
     border-bottom-color:var(--forest)}
 
   nav{order:1; z-index:19; flex-direction:row; gap:2px;
-    overflow-x:auto; background:var(--bg);
+    overflow-x:auto; background:var(--bg); scrollbar-width:none;
     border-right:0; border-bottom:0; padding:0;
     max-height:none}
   .gt{display:none}
@@ -213,6 +214,7 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
   .grupo{display:none; flex-direction:row; gap:2px}
   .grupo.abierto{display:flex}
   .grupo + .grupo{margin-top:0}
+  nav::-webkit-scrollbar{display:none}
   nav a{border-left:0; border-bottom:2px solid transparent; border-radius:0;
     padding:9px 15px}
   nav a.on{border-left-color:transparent; border-bottom-color:var(--forest);

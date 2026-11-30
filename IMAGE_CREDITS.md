@@ -1,0 +1,30 @@
+# Créditos de recursos de terceros
+
+Todo recurso visual o tipográfico de terceros que usa el sitio, con su licencia
+verificada antes de incorporarlo. Si un recurso no tiene licencia verificable,
+no se usa.
+
+## Tipografías
+
+Servidas desde el propio sitio (`dashboard/fuentes/`), solo el subconjunto
+latino. Descargadas de Google Fonts el 30/11/2026; las licencias se copiaron
+del repositorio oficial `google/fonts` y viajan junto a los archivos.
+
+| Familia | Archivos | Autores | Licencia |
+|---|---|---|---|
+| Archivo | `archivo-latin.woff2` (variable, 100–900) | The Archivo Project Authors (Omnibus-Type) | SIL Open Font License 1.1 — `dashboard/fuentes/OFL-Archivo.txt` |
+| IBM Plex Sans | `plexsans-latin.woff2` (variable, 100–700) | IBM Corp. | SIL Open Font License 1.1 — `dashboard/fuentes/OFL-IBMPlexSans.txt` |
+| IBM Plex Mono | `plexmono-{400,500,600}-latin.woff2` | IBM Corp. | SIL Open Font License 1.1 — `dashboard/fuentes/OFL-IBMPlexMono.txt` |
+
+## Imágenes y datos de mapa
+
+| Recurso | Uso | Fuente | Licencia |
+|---|---|---|---|
+| `dashboard/data/relieve.jpg` | Sombreado de relieve del atlas | Teselas de elevación Terrarium de AWS (proyecto Tilezen/joerd, `elevation-tiles-prod`), procesadas por `scripts/build_relieve_web.py`. Para Perú los datos de origen son SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA). | Datos de dominio público con atribución requerida según https://github.com/tilezen/joerd/blob/master/docs/attribution.md : «SRTM y GMTED2010 por cortesía del U.S. Geological Survey; ETOPO1 de la NOAA». La atribución aparece en el pie del atlas. |
+| Red vial | Capa del atlas | OpenStreetMap, © colaboradores de OpenStreetMap | ODbL 1.0 — la atribución aparece en el pie del atlas. |
+
+## Herramientas de medición
+
+| Recurso | Uso | Licencia |
+|---|---|---|
+| `scripts/vendor/axe.min.js` (axe-core 4.10.2, Deque Systems) | Medir accesibilidad sin red | Mozilla Public License 2.0 |

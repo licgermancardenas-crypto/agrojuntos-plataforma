@@ -46,8 +46,16 @@ def lighthouse(url, formato):
     if formato == "escritorio":
         cmd.append("--preset=desktop")
     env = dict(os.environ, CHROME_PATH=CHROME)
-    subprocess.run(cmd, check=True, env=env, shell=(os.name == "nt"),
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+    # Hasta tres intentos: Lighthouse a veces no logra abrir Chrome cuando la
+    # máquina está cargada, y una falla suelta no es una medida.
+    for intento in range(3):
+        try:
+            subprocess.run(cmd, check=True, env=env, shell=(os.name == "nt"),
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+            break
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if intento == 2:
+                raise
     r = json.load(open(salida, encoding="utf-8"))
     a = r["audits"]
     num = lambda k: a[k].get("numericValue")  # noqa: E731

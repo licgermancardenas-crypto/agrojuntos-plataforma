@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgroJuntos · Inteligencia de mercado</title>
 <meta name="description" content="Mercado peruano de insumos agrícolas: territorios, clientes, estacionalidad y comercio exterior.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- `display=optional` y no `swap`: si la fuente no llega en los primeros
-     ~100 ms, esta visita entera se queda con el respaldo (Arial ajustada al
-     ancho de IBM Plex, en styles.css) y la fuente buena se usa desde la
-     siguiente, ya en caché. Con `swap` llegaba a mitad de la carga, cortaba
-     las líneas en otro sitio y la vista saltaba (Fichas, 0.12 de CLS). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=optional">
-<link rel="stylesheet" href="/styles.css?v=303991ce">
+<!-- Las fuentes se sirven desde el sitio (fuentes.css) y no desde Google
+     Fonts: la hoja de Google bloqueaba el primer pintado ~1 s en un teléfono.
+     Se precargan las dos que pinta la primera pantalla. font-display es
+     `optional` (decidido en #29): sin salto al llegar la fuente. -->
+<link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fuentes.css?v=f0fee0a8">
+<link rel="stylesheet" href="/styles.css?v=b160b402">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -1028,6 +1027,6 @@ function esqVista() {
 
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=4baf5a2c"></script>
-<script src="/app.js?v=cafc9c60"></script>
+<script src="/app.js?v=a8f131e1"></script>
 </body>
 </html>

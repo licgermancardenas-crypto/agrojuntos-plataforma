@@ -24,10 +24,17 @@ function hayDato(v) {
   if (v === null || v === undefined || v === "") return false;
   return isFinite(typeof v === "number" ? v : +v);
 }
+/* Un formateador por cantidad de decimales, creado una vez. toLocaleString
+   con opciones arma un Intl.NumberFormat nuevo en cada llamada, y con miles
+   de cifras por vista eso se notaba en el teléfono. Mismo resultado, la
+   misma API por dentro. */
+var NF_ES = {};
 function nf(v, d) {
   if (!hayDato(v)) return SIN_DATO;
-  return (+v).toLocaleString("es-PE",
-    { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  d = d || 0;
+  var f = NF_ES[d] || (NF_ES[d] = new Intl.NumberFormat("es-PE",
+    { minimumFractionDigits: d, maximumFractionDigits: d }));
+  return f.format(+v);
 }
 /* Un solo sufijo por monto, nunca dos palabras.
 
@@ -733,7 +740,10 @@ var GRUPO_DE = {};
   }
   barra.addEventListener("scroll", bordes);
   window.addEventListener("resize", bordes);
-  bordes();
+  /* En el cuadro siguiente y solo donde la barra existe (teléfono): leer el
+     desplazamiento al cargar forzaba un layout completo de la página en
+     medio de la carga, también en escritorio, donde la barra ni se muestra. */
+  if (window.matchMedia("(max-width: 900px)").matches) requestAnimationFrame(bordes);
 })();
 
 function abrirGrupo(clave) {

@@ -49,6 +49,15 @@
   /* Radios y espaciados, por el mismo motivo. */
   --r-xs:3px; --r-sm:4px; --r-md:7px; --r-lg:10px; --r-pill:20px;
   --e-xs:4px; --e-sm:8px; --e-md:12px; --e-lg:16px; --e-xl:24px;
+
+  /* Movimiento. Toda transición y animación toma su duración y su curva de
+     aquí: el sitio entero se mueve con el mismo ritmo, y prefers-reduced-motion
+     las anula todas en un solo lugar. Salida rápida y entrada suave: lo que
+     aparece desacelera, lo que se va acelera. */
+  --dur-rapida:150ms; --dur-media:240ms; --dur-lenta:420ms; --dur-cuenta:800ms;
+  --curva-entrada:cubic-bezier(.16,1,.3,1);
+  --curva-salida:cubic-bezier(.7,0,.84,0);
+  --curva-estandar:cubic-bezier(.4,0,.2,1);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){

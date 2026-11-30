@@ -47,6 +47,21 @@
   --via1:#E0B871; --via2:#A98E5C; --via3:#6E6349;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 30px -16px rgba(0,0,0,.8);
 }
+/* Barras de desplazamiento con el tema: la misma regla que en `styles.css`,
+   donde está explicada. Sin `color-scheme` el navegador las pinta en claro
+   aunque la página esté en oscuro. */
+:root{color-scheme:light dark;
+  --sb-pulgar:color-mix(in srgb, var(--muted) 60%, transparent);
+  --sb-pulgar-activo:var(--muted)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{scrollbar-color:var(--sb-pulgar) transparent}
+html{scrollbar-color:var(--sb-pulgar) var(--bg)}
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--sb-pulgar); border-radius:10px;
+  border:2px solid transparent; background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--sb-pulgar-activo)}
 *{box-sizing:border-box}
 body{background:var(--bg); color:var(--ink); margin:0;
   font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
@@ -76,6 +91,13 @@ header.top{display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px;
 nav{display:flex; gap:0; margin:16px 0 0; border-bottom:1px solid var(--line);
   overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none}
 nav::-webkit-scrollbar{display:none}
+/* Con ratón, en cambio, la barra hace falta: la rueda vertical no desplaza en
+   lateral, y sin barra las últimas entradas —Método, Decisiones— solo se
+   alcanzaban con un trackpad. Se muestra fina y con el color del tema. */
+@media (hover:hover) and (pointer:fine){
+  nav{scrollbar-width:thin; padding-bottom:2px}
+  nav::-webkit-scrollbar{display:block; height:8px}
+}
 /* Igual que en el sitio: ocultar la barra sin avisar del corte haría que el
    grupo que queda fuera pareciera no existir. */
 nav.masini{mask-image:linear-gradient(90deg,transparent 0,#000 22px)}
@@ -139,6 +161,12 @@ input[type="search"]::placeholder{color:var(--faint)}
   font:inherit; font-size:11.5px; padding:6px 11px; border-radius:8px;
   cursor:pointer}
 .reset:hover{color:var(--ink)}
+.filtrosbtn{display:none; align-items:center; gap:6px; border:1px solid var(--line);
+  background:var(--surf); color:var(--ink2); font:inherit; font-size:12px;
+  padding:6px 12px; border-radius:8px; cursor:pointer; min-height:34px}
+.filtrosbtn::after{content:"▾"; color:var(--faint)}
+.filtrosbtn[aria-expanded="true"]::after{content:"▴"}
+.filtrosbtn.activos{border-color:var(--forest); color:var(--forest); font-weight:600}
 .cuenta{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:11.5px;
   color:var(--muted); white-space:nowrap}
 
@@ -160,10 +188,41 @@ input[type="search"]::placeholder{color:var(--faint)}
 /* `.panel.mapwrap` y no `.mapwrap`: la regla base del mapa se declara más
    abajo y, con la misma especificidad, ganaría por orden. */
 @media (max-width:700px){
-  /* El mapa se queda con la pantalla. En un teléfono, un atlas que ocupa media
-     pantalla y deja la otra media para una lista no es un atlas: es una lista
-     con una ilustración. */
-  .panel.mapwrap{min-height:76vh}
+  /* En el teléfono el mapa ocupa algo más de media pantalla y no tres
+     cuartos. Con 76vh la lista quedaba a casi una pantalla entera de scroll y
+     el gesto de bajar caía siempre sobre el lienzo, que lo usa para mover el
+     mapa. Con 58vh el mapa sigue siendo lo principal y el borde de la lista
+     asoma al pie. El alto va en CSS desde el primer pintado, así que el
+     lienzo no hace saltar nada al llegar. */
+  .panel.mapwrap{min-height:max(58vh, 320px)}
+
+  /* Los filtros se pliegan. Abiertos ocupaban ~280px —tres desplegables y
+     dos grupos de botones, cada uno en su línea— y el mapa empezaba casi al
+     pie de la primera pantalla. Plegados quedan la búsqueda, «Limpiar» y un
+     botón que dice cuántos filtros hay puestos; el contador sigue a la vista.
+     La bajada del título y las cifras se compactan por la misma razón. */
+  .barra .filtrosbtn{display:inline-flex}
+  .barra:not(.abierta) > select,
+  .barra:not(.abierta) > .grupo,
+  .barra:not(.abierta) > .sep{display:none}
+  .barra input[type="search"]{min-width:0; flex:1}
+  .titulo{padding-top:10px}
+  .titulo p{display:none}
+  /* Alto fijo desde el primer pintado. Las cifras de la cabecera cambian al
+     llegar la capa de sectores («1,993 celdas» pasa a «6,873 sectores») y el
+     contador arranca vacío: en una fila que envuelve según el texto, cada
+     cambio de largo empujaba el mapa hacia abajo. Dos por dos y el contador
+     en su propia línea reservada, el alto no depende de lo que diga. */
+  .titulo .kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px 0; width:100%;
+    /* El script que las pinta corre después de leer 1.5 MB de datos
+       embebidos, así que el primer pintado las ve vacías: se reserva su
+       alto, dos filas de cifra y rótulo. */
+    min-height:75px}
+  .kpi{padding:0 10px}
+  .kpi:nth-child(odd){padding-left:0; border-left:0}
+  .kpi .v{font-size:15px}
+  .cuenta{flex-basis:100%; margin-left:0; min-height:1.5em}
   .panel .list{max-height:260px}
 
   /* Y los controles bajan al pie del mapa, que es donde llega el pulgar. En la
@@ -271,11 +330,17 @@ html.embed .barra{margin-top:0}
 .tip dd{margin:0; font-family:"IBM Plex Mono",monospace; font-size:11.5px;
   text-align:right; font-variant-numeric:tabular-nums}
 
-/* `overscroll-behavior:contain` corta la cadena del scroll: al llegar al final
-   de la lista la rueda deja de heredarse a la página. Sin eso, el puntero que
-   pasa por encima de las zonas atrapa el gesto y no hay forma de bajar hasta el
-   mapa sin sacar el ratón de la lista primero. */
-.list{overflow-y:auto; overscroll-behavior:contain; max-height:620px; flex:1}
+/* La lista lleva hasta ochenta filas y conserva su scroll, pero no lo
+   esconde ni lo retiene. Al llegar al final la rueda sigue con la página
+   (`overscroll-behavior:auto`): retenerla dejaba al lector atrapado en la
+   lista hasta sacar el puntero. Y mientras quede algo abajo, un degradado lo
+   dice: sin él la fila cortada por el borde parecía la última. */
+.list{overflow-y:auto; overscroll-behavior:auto; max-height:620px; flex:1;
+  scrollbar-width:thin}
+.panel.masabajo{position:relative}
+.panel.masabajo::after{content:""; position:absolute; left:0; right:12px;
+  bottom:0; height:44px; pointer-events:none;
+  background:linear-gradient(to bottom, transparent, var(--surf) 85%)}
 .item{display:grid; grid-template-columns:24px 1fr auto; gap:8px;
   align-items:center; width:100%; text-align:left; padding:7px 12px;
   background:none; border:0; border-bottom:1px solid var(--line2);
@@ -297,6 +362,14 @@ html.embed .barra{margin-top:0}
   overflow:hidden; margin-top:4px; flex:none}
 .bar i{display:block; height:100%; background:var(--forest)}
 .vacio{padding:22px 14px; color:var(--muted); font-size:12px; text-align:center}
+/* Cabecera de columnas de la lista de celdas: dice qué es cada fila antes de
+   que el lector tenga que adivinarlo por los nombres. Queda pegada arriba
+   mientras se desplaza la lista. */
+.lcab{position:sticky; top:0; z-index:1; display:flex; justify-content:space-between;
+  gap:8px; padding:5px 12px 5px 44px; background:var(--surf);
+  border-bottom:1px solid var(--line2); font-size:9.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); white-space:nowrap}
+.item .nro{font-weight:400; color:var(--muted)}
 
 .det{padding:12px}
 .det h3{font-size:16px; font-weight:700; letter-spacing:-.01em}
@@ -416,7 +489,11 @@ if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}}
   <div class="kpis" id="kpis"></div>
 </div>
 
-<div class="barra">
+<div class="barra" id="barra">
+  <!-- Solo en el teléfono: pliega los filtros para que el mapa entre en la
+       primera pantalla. En escritorio no se muestra y la barra va entera. -->
+  <button class="filtrosbtn" id="filtrosBtn" type="button"
+          aria-expanded="false" aria-controls="barra">Filtros</button>
   <select id="fDep" aria-label="Departamento"></select>
   <select id="fTer" aria-label="Territorio de venta"></select>
   <select id="fProv" aria-label="Provincia"></select>
@@ -649,6 +726,11 @@ function conCapas(cb){
     cargandoCapas=false; marcarCargando(false);
     // El selector de provincia nace vacio porque su capa es diferida.
     try{ poblarUnidades(); }catch(e){}
+    /* La cabecera se pinta al abrir, cuando todavía no hay sectores, y se
+       queda con los totales de la grilla. Sin repintarla aquí decía «1,993
+       celdas · 153,984 clientes» con los sectores ya dibujados y el pie
+       diciendo otra cosa. */
+    renderKpis();
     var cs=esperandoCapas; esperandoCapas=[];
     cs.forEach(function(f){ f(true); });
   }).catch(function(e){
@@ -669,6 +751,12 @@ var IS_SAM=2, IS_CLI=3, IS_HRS=4, IS_DEP=5, IS_REG=6, IS_PROV=7, IS_TER=8;
 var css=getComputedStyle(document.documentElement);
 function tok(n){ return css.getPropertyValue(n).trim(); }
 function refresh(){ css=getComputedStyle(document.documentElement); }
+/* Los clientes de los sectores viajan con decimales para que la suma no
+   acumule redondeos. Se muestran truncados, con la misma regla que el resumen
+   —`int()` en build_dashboard_data.py—: así un departamento filtrado en el
+   mapa da la misma cifra que su fila en la tabla de regiones (Ica, 3,863.7 →
+   3,863 en las dos). */
+function enteros(v){ return Math.floor(v+1e-6); }
 function nf(v,d){ return (+v).toLocaleString("es-PE",
   {minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
 function usd(v){
@@ -699,7 +787,7 @@ function renderKpis(){
     k=[{v:nf(SECT.length), l:"sectores"},
        {v:usd(SECT.reduce(function(a,x){ return a+x[IS_SAM]; },0)*1000),
         l:"mercado"},
-       {v:nf(SECT.reduce(function(a,x){ return a+x[IS_CLI]; },0)), l:"clientes"}];
+       {v:nf(enteros(SECT.reduce(function(a,x){ return a+x[IS_CLI]; },0))), l:"clientes"}];
   } else if(!porCelda && st.vista==="prov"){
     k=[{v:nf(PROVS.length), l:"provincias"},
        {v:usd(PROVS.reduce(function(a,p){ return a+p.sam; },0)), l:"mercado"},
@@ -777,7 +865,7 @@ function aplicarFiltros(){
     var fs=SECT.filter(visibleSect);
     n=fs.length; unidad=n===1?" sector":" sectores";
     sam=fs.reduce(function(s,x){ return s+x[IS_SAM]; },0)*1000;
-    cli=fs.reduce(function(s,x){ return s+x[IS_CLI]; },0);
+    cli=enteros(fs.reduce(function(s,x){ return s+x[IS_CLI]; },0));
   } else if(PROVS && st.vista==="prov"){
     var fp=PROVS.filter(function(p){
       if(st.dep>=0 && p.i!==st.dep) return false;
@@ -794,9 +882,25 @@ function aplicarFiltros(){
     n=f.length; unidad=n===1?" celda":" celdas";
     sam=f.reduce(function(s,h){ return s+h[SAM]; },0)*1000;
     cli=f.reduce(function(s,h){ return s+h[CLI]; },0);
+    /* Sin filtros, el total exacto de la grilla y no la suma de celdas
+       redondeadas: es el que muestra la cabecera, y sumar los redondeos daba
+       US$ 502.7 MM abajo contra 502.6 arriba. */
+    if(n===HEX.length){ sam=M.sam; cli=M.clientes; }
+  }
+  /* El total nacional es el de los sectores: 156,880 clientes, el mismo del
+     resumen. La grilla y las provincias suman menos porque no cubren todo
+     —sectores sin celda, provincias sin forma en el cruce—, y sin filtros lo
+     dicen, para que la diferencia no parezca un error. */
+  var fuera="";
+  if(SECT && unidad.indexOf("sector")<0 && st.dep<0 && st.ter<0 && st.prov<0 &&
+     st.reg<0 && !st.q){
+    var tot=SECT.reduce(function(s,x){ return s+x[IS_CLI]; },0);
+    var p=100*(1-cli/tot);
+    if(p>=0.05) fuera=" · deja fuera el "+nf(p,1)+"% de los clientes";
   }
   document.getElementById("cuenta").textContent =
-    nf(n)+unidad+" · "+usd(sam)+" · "+nf(cli)+" clientes";
+    nf(n)+unidad+" · "+usd(sam)+" · "+nf(cli)+" clientes"+fuera;
+  marcarFiltros();
   renderList(); renderDet(); draw();
 }
 
@@ -1798,11 +1902,33 @@ function renderList(){
   m.textContent=st.dep>=0?DEPS[st.dep].n:"Perú";
   if(!sub.length){ el.innerHTML='<div class="vacio">Ninguna celda con estos filtros.</div>'; return; }
   var mx2=sub[0][SAM]||1;
-  el.innerHTML=sub.map(function(h,i){
-    var idx=HEX.indexOf(h);
-    return '<button class="item" data-h="'+idx+'"><span class="r">'+
-      String(i+1).padStart(2,"0")+'</span><span><span class="n">'+h[PROV]+
-      '</span><span class="s">'+h[DEP]+'</span><span class="bar"><i style="width:'+
+  /* Cada fila es una celda H3 de ~292 km², no una provincia: la provincia y
+     el departamento que se leen son los predominantes entre sus sectores.
+     Una provincia grande ocupa varias celdas, y sin más dato salían filas
+     idénticas —«Lambayeque / Lambayeque» tres veces con montos distintos—.
+     Las repetidas llevan su número de celda dentro de la provincia, y todas
+     el centro de la celda, que es lo que el dato tiene para distinguirlas:
+     la grilla no guarda distrito. */
+  var vistas={}, total={};
+  /* El total cuenta todas las celdas filtradas de la provincia, no solo las
+     ochenta que se listan: «celda 2 de 9» tiene que ser cierto en el mapa. */
+  hexFiltrados().forEach(function(h){ var c=h[PROV]+"|"+h[DEP]; total[c]=(total[c]||0)+1; });
+  function centro(v){
+    var la=0, lo=0; v.forEach(function(p){ lo+=p[0]; la+=p[1]; });
+    la/=v.length; lo/=v.length;
+    return Math.abs(la).toFixed(2)+"° "+(la<0?"S":"N")+", "+
+           Math.abs(lo).toFixed(2)+"° "+(lo<0?"O":"E");
+  }
+  el.innerHTML='<div class="lcab" title="Cada fila es una celda H3 de ~292 km², con la provincia y el departamento predominantes entre sus sectores"><span>Celda · provincia</span>'+
+    '<span>Mercado anual</span></div>'+sub.map(function(h,i){
+    var idx=HEX.indexOf(h), c=h[PROV]+"|"+h[DEP];
+    vistas[c]=(vistas[c]||0)+1;
+    var nro = total[c]>1 ? ' <span class="nro">· celda '+vistas[c]+' de '+total[c]+'</span>' : '';
+    return '<button class="item" data-h="'+idx+'" title="Celda H3 de ~292 km² · provincia '+
+      h[PROV]+', departamento '+h[DEP]+'"><span class="r">'+
+      String(i+1).padStart(2,"0")+'</span><span><span class="n">'+h[PROV]+nro+
+      '</span><span class="s">Dep. '+h[DEP]+' · '+centro(h[VS])+
+      '</span><span class="bar"><i style="width:'+
       (100*h[SAM]/mx2).toFixed(0)+'%"></i></span></span><span class="v">'+
       usd(h[SAM]*1000)+'</span></button>';
   }).join("");
@@ -1910,6 +2036,39 @@ function aplicarTema(t){
     b.onclick=function(){ aplicarTema(b.dataset.tema); };
     b.setAttribute("aria-pressed", String(b.dataset.tema===g));
   });
+})();
+
+/* ---------------- filtros plegables (teléfono) ---------------- */
+(function(){
+  var btn=document.getElementById("filtrosBtn"), barra=document.getElementById("barra");
+  btn.onclick=function(){
+    var ab=!barra.classList.contains("abierta");
+    barra.classList.toggle("abierta", ab);
+    btn.setAttribute("aria-expanded", String(ab));
+  };
+})();
+/* El botón dice cuántos filtros hay puestos: plegados, no se ven, y un mapa
+   recortado sin aviso parece el mapa entero. */
+function marcarFiltros(){
+  var n=(st.dep>=0)+(st.ter>=0)+(st.prov>=0)+(st.reg>=0);
+  var b=document.getElementById("filtrosBtn");
+  b.textContent = n ? "Filtros · "+n : "Filtros";
+  b.classList.toggle("activos", n>0);
+}
+
+/* ---------------- indicador de la lista ---------------- */
+/* El degradado del pie de la lista solo aparece si de verdad queda algo
+   abajo. Se recalcula al desplazar, al cambiar el contenido —cada filtro
+   repinta la lista— y al cambiar el alto. */
+(function(){
+  var L=document.getElementById("list");
+  function marca(){
+    L.parentNode.classList.toggle("masabajo",
+      L.scrollHeight-L.scrollTop-L.clientHeight>4);
+  }
+  L.addEventListener("scroll", marca, {passive:true});
+  new MutationObserver(marca).observe(L, {childList:true});
+  if(window.ResizeObserver) new ResizeObserver(marca).observe(L);
 })();
 
 /* ---------------- arranque ---------------- */

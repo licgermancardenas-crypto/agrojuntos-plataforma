@@ -52,6 +52,30 @@
   --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
 }
 
+/* Las barras de desplazamiento las dibuja el navegador, no la página, y sin
+   `color-scheme` el navegador las pinta siempre en claro: en tema oscuro
+   quedaban franjas blancas sobre un fondo casi negro. `light dark` deja que
+   el modo automático siga al sistema; cuando el lector fija un tema, se fija
+   también aquí, porque el sistema puede estar diciendo lo contrario.
+
+   El color sale de los tokens y no de un gris suelto: así cambia solo con el
+   tema. El grosor no se toca en la página —manda el sistema— y en las listas
+   con scroll propio se usa `thin`, que en ningún navegador baja de 8px. */
+:root{color-scheme:light dark;
+  --sb-pulgar:color-mix(in srgb, var(--muted) 60%, transparent);
+  --sb-pulgar-activo:var(--muted)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{scrollbar-color:var(--sb-pulgar) transparent}
+html{scrollbar-color:var(--sb-pulgar) var(--bg)}
+/* Respaldo para los motores que todavía no leen `scrollbar-color` (Safari).
+   Chrome y Firefox usan la regla de arriba e ignoran estas. */
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--sb-pulgar); border-radius:10px;
+  border:2px solid transparent; background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--sb-pulgar-activo)}
+
 *{box-sizing:border-box}
 body{margin:0; background:var(--bg); color:var(--ink);
   font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -117,13 +141,14 @@ select,input[type="search"]{padding-top:9px; padding-bottom:9px}
 nav{position:sticky; top:14px; display:flex; flex-direction:column; gap:1px;
   border-right:1px solid var(--line); padding:2px 12px 12px 0;
   max-height:calc(100vh - 28px); overflow-y:auto;
-  /* La barra de desplazamiento del propio menú no aporta nada y parte el
-     borde derecho en dos. El menú sigue desplazándose; solo deja de
-     anunciarlo. */
-  scrollbar-width:none; -ms-overflow-style:none}
-nav::-webkit-scrollbar{display:none}
+  /* El menú tiene scroll propio solo cuando no entra en la ventana. Antes
+     desbordaba por 10px en una pantalla de 900 de alto: aparecía un scroll
+     que no llevaba a nada. Con 8px entre grupos entra entero desde unos 880px
+     de alto; por debajo, la barra se ve —fina y con el color del tema—
+     porque es el único aviso de que quedan entradas abajo. */
+  scrollbar-width:thin}
 .grupo{display:flex; flex-direction:column; gap:1px}
-.grupo + .grupo{margin-top:14px}
+.grupo + .grupo{margin-top:8px}
 /* El rótulo del grupo no es un enlace y no debe parecerlo: ni color de acento
    ni cursor de mano. Solo dice de qué van las cuatro entradas de abajo. */
 .gt{display:block; padding:0 12px 5px 11px; font-size:var(--t-etiqueta); font-weight:600;
@@ -181,7 +206,7 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
     border-bottom-color:var(--forest)}
 
   nav{order:1; z-index:19; flex-direction:row; gap:2px;
-    overflow-x:auto; background:var(--bg);
+    overflow-x:auto; background:var(--bg); scrollbar-width:none;
     border-right:0; border-bottom:0; padding:0;
     max-height:none}
   .gt{display:none}
@@ -189,6 +214,7 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
   .grupo{display:none; flex-direction:row; gap:2px}
   .grupo.abierto{display:flex}
   .grupo + .grupo{margin-top:0}
+  nav::-webkit-scrollbar{display:none}
   nav a{border-left:0; border-bottom:2px solid transparent; border-radius:0;
     padding:9px 15px}
   nav a.on{border-left-color:transparent; border-bottom-color:var(--forest);
@@ -233,6 +259,22 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
   .kpis[data-n="3"] > div:last-child,
   .kpis[data-n="5"] > div:last-child{grid-column:1/-1}
 }
+/* Jerarquía del resumen. Los seis KPI pesaban lo mismo y no lo valen: TAM y
+   SAM dicen cuánto mercado hay, los otros cuatro lo describen. Los dos
+   primeros van en una fila propia y más grandes; los cuatro restantes, debajo.
+   Se escribe por posición y no por clase para que el esqueleto de carga —que
+   también tiene seis hijos— ocupe la misma forma y nada salte al llegar el
+   dato. La cifra grande se acota con `clamp` para que «US$ 1,734 MM» entre
+   en su celda también a 390px. */
+.kpis.jer[data-n]{grid-template-columns:repeat(4,1fr)}
+.kpis.jer > :nth-child(-n+2){grid-column:span 2}
+.kpis.jer{--cifra-pri:clamp(22px, 1.2rem + 0.9vw, 30px)}
+.kpis.jer > :nth-child(-n+2) .v{font-size:var(--cifra-pri)}
+.kpis.jer > .sk:nth-child(-n+2) .v{height:calc(var(--cifra-pri) * 1.15)}
+@media (max-width:820px){
+  .kpis.jer[data-n]{grid-template-columns:repeat(2,1fr)}
+  .kpis.jer > :nth-child(-n+2){grid-column:auto}
+}
 .kpis > div{background:var(--surf); padding:13px 15px}
 .kpis .v{font-variant-numeric:tabular-nums; font-size:var(--t-cifra); font-weight:600;
   white-space:nowrap;
@@ -272,6 +314,17 @@ nav a.on{color:var(--forest); border-left-color:var(--forest);
 .card .b{padding:14px 15px}
 .card .b p{margin:0 0 8px; font-size:var(--t-dato); color:var(--ink2); line-height:1.55}
 .card .b p:last-child{margin:0}
+
+/* Una tarjeta que ocupa el alto de su fila. En el resumen, la curva mensual
+   medía 150px fijos y la tarjeta se estiraba hasta la altura del embudo de al
+   lado: quedaba un hueco de ~150px bajo «Lo que decide». Ahora el gráfico se
+   queda con el alto sobrante. El lienzo va en posición absoluta para no
+   empujar a su caja: si su tamaño contara, la tarjeta no podría volver a
+   encogerse cuando la ventana cambia. */
+.card.llena{display:flex; flex-direction:column}
+.card.llena > .b{flex:1; display:flex; flex-direction:column}
+.curvacaja{position:relative; flex:1; min-height:150px}
+.curvacaja canvas{position:absolute; left:0; top:0}
 
 /* --------------------------------------------------------------- embudo -- */
 .funnel{display:flex; flex-direction:column; gap:9px}

@@ -5,8 +5,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/buscador.css?v=016a13f3">
+<link rel="stylesheet" href="/buscador.css?v=d539d797">
 <style>
+/* Respaldos con la medida de las fuentes web. Mientras IBM Plex y Archivo
+   llegan de Google Fonts el texto se pinta con la fuente del sistema, y
+   `system-ui` —Segoe UI en Windows— es un 3% más angosta: al llegar la fuente
+   buena las líneas se cortaban en otro sitio y la página saltaba (el
+   subtítulo del encabezado pasaba de una línea a dos en el teléfono). Arial
+   ajustada con `size-adjust` ocupa lo mismo que Plex Sans, y Courier New lo
+   mismo que Plex Mono; los porcentajes se midieron sobre una frase del sitio. */
+@font-face{font-family:"Plex Sans Respaldo"; font-weight:400 500;
+  src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica");
+  size-adjust:100.6%}
+@font-face{font-family:"Plex Sans Respaldo"; font-weight:600 700;
+  src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");
+  size-adjust:97.2%}
+@font-face{font-family:"Archivo Respaldo"; font-weight:600 700;
+  src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");
+  size-adjust:99.6%}
+@font-face{font-family:"Plex Mono Respaldo";
+  src:local("Courier New"),local("CourierNewPSMT"),local("Liberation Mono"),local("Courier")}
 :root{
   --bg:#EFF2ED; --surf:#FFFFFF; --surf2:#F6F9F3;
   /* Estos valores tienen que coincidir con los de `styles.css`: son el mismo
@@ -64,12 +82,12 @@ html{scrollbar-color:var(--sb-pulgar) var(--bg)}
 ::-webkit-scrollbar-thumb:hover{background-color:var(--sb-pulgar-activo)}
 *{box-sizing:border-box}
 body{background:var(--bg); color:var(--ink); margin:0;
-  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  font-family:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,sans-serif;
   font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif; margin:0; text-wrap:balance}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;
+h1,h2,h3{font-family:Archivo,"Archivo Respaldo",system-ui,sans-serif; margin:0; text-wrap:balance}
+.mono{font-family:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
   font-variant-numeric:tabular-nums}
-.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:500;
+.eyebrow{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10px; font-weight:500;
   letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 :focus-visible{outline:2px solid var(--brass); outline-offset:2px}
 
@@ -128,7 +146,7 @@ nav a.on{color:var(--forest); border-bottom-color:var(--forest); font-weight:600
 .kpis{display:flex; flex-wrap:wrap}
 .kpi{padding:0 16px; border-left:1px solid var(--line)}
 .kpi:first-child{padding-left:0; border-left:0}
-.kpi .v{font-family:"IBM Plex Mono",monospace; font-size:18px; font-weight:600;
+.kpi .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:18px; font-weight:600;
   letter-spacing:-.02em; display:block; line-height:1.15; color:var(--forest)}
 .kpi .l{display:block; font-size:9.5px; color:var(--muted); margin-top:3px;
   letter-spacing:.1em; text-transform:uppercase}
@@ -155,6 +173,11 @@ select,input[type="search"]{font:inherit; font-size:12px; color:var(--ink);
   background:var(--surf); border:1px solid var(--line); border-radius:8px;
   padding:6px 9px}
 input[type="search"]{min-width:190px}
+/* Ancho fijo: un desplegable mide su opción más larga, y las opciones llegan
+   con el script. Sin esto el de territorios pasaba de 150 a 290px al cargar
+   y la barra cambiaba de forma. */
+#fDep{width:10em} #fTer{width:24em} #fProv{width:19em}
+#fDep,#fTer,#fProv{max-width:100%}
 input[type="search"]::placeholder{color:var(--faint)}
 .sep{width:1px; height:22px; background:var(--line)}
 .reset{border:1px solid var(--line); background:var(--surf); color:var(--muted);
@@ -167,7 +190,7 @@ input[type="search"]::placeholder{color:var(--faint)}
 .filtrosbtn::after{content:"▾"; color:var(--faint)}
 .filtrosbtn[aria-expanded="true"]::after{content:"▴"}
 .filtrosbtn.activos{border-color:var(--forest); color:var(--forest); font-weight:600}
-.cuenta{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:11.5px;
+.cuenta{margin-left:auto; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11.5px;
   color:var(--muted); white-space:nowrap}
 
 .stage{display:grid; grid-template-columns:290px minmax(0,1fr) 300px;
@@ -303,7 +326,7 @@ html.embed .barra{margin-top:0}
 .zoom button{width:29px; height:29px; border:1px solid var(--line);
   background:var(--surf); color:var(--ink); border-radius:7px; cursor:pointer;
   font-size:15px; line-height:1; box-shadow:var(--shadow);
-  font-family:"IBM Plex Mono",monospace}
+  font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
 .zoom button.w{width:auto; padding:0 10px; font-size:11px}
 .legend{position:absolute; right:10px; bottom:11px; background:var(--surf);
   border:1px solid var(--line); border-radius:8px; padding:8px 10px;
@@ -316,18 +339,18 @@ html.embed .barra{margin-top:0}
 .ramp{display:flex; height:8px; border-radius:3px; overflow:hidden; margin-top:2px}
 .ramp i{flex:1}
 .rampL{display:flex; justify-content:space-between; font-size:9px;
-  color:var(--muted); font-family:"IBM Plex Mono",monospace}
+  color:var(--muted); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
 
 .tip{position:absolute; pointer-events:none; background:var(--surf);
   border:1px solid var(--line); border-radius:8px; padding:9px 11px;
   box-shadow:var(--shadow); font-size:12px; max-width:246px; z-index:6;
   opacity:0; transition:opacity .1s}
 .tip.on{opacity:1}
-.tip b{display:block; font-family:Archivo,sans-serif; font-size:13px}
+.tip b{display:block; font-family:Archivo,"Archivo Respaldo",sans-serif; font-size:13px}
 .tip .m{color:var(--muted); font-size:10.5px; margin-bottom:6px}
 .tip dl{display:grid; grid-template-columns:auto auto; gap:2px 12px; margin:0}
 .tip dt{color:var(--muted); font-size:11px}
-.tip dd{margin:0; font-family:"IBM Plex Mono",monospace; font-size:11.5px;
+.tip dd{margin:0; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11.5px;
   text-align:right; font-variant-numeric:tabular-nums}
 
 /* La lista lleva hasta ochenta filas y conserva su scroll, pero no lo
@@ -347,7 +370,7 @@ html.embed .barra{margin-top:0}
   color:var(--ink); cursor:pointer; font:inherit}
 .item:hover{background:var(--surf2)}
 .item[aria-pressed="true"]{background:var(--brass2)}
-.item .r{font-family:"IBM Plex Mono",monospace; font-size:10px; color:var(--muted)}
+.item .r{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10px; color:var(--muted)}
 .item[aria-pressed="true"] .r{color:var(--brass); font-weight:600}
 /* La celda del medio es un span; sin volverla contenedor de bloque, el
    nombre, la region y la barra se encabalgan. min-width:0 permite que el
@@ -357,7 +380,7 @@ html.embed .barra{margin-top:0}
   text-overflow:ellipsis; white-space:nowrap}
 .item .s{font-size:9.5px; color:var(--muted); margin-top:1px; overflow:hidden;
   text-overflow:ellipsis; white-space:nowrap}
-.item .v{font-family:"IBM Plex Mono",monospace; font-size:10.5px; text-align:right}
+.item .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10.5px; text-align:right}
 .bar{width:48px; height:4px; background:var(--line2); border-radius:2px;
   overflow:hidden; margin-top:4px; flex:none}
 .bar i{display:block; height:100%; background:var(--forest)}
@@ -375,12 +398,12 @@ html.embed .barra{margin-top:0}
 .det h3{font-size:16px; font-weight:700; letter-spacing:-.01em}
 .chip{display:inline-flex; gap:5px; margin-top:5px; padding:3px 8px;
   border-radius:20px; background:var(--brass2); color:var(--brass);
-  font-size:10px; font-weight:600; font-family:"IBM Plex Mono",monospace}
+  font-size:10px; font-weight:600; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:11px;
   background:var(--line2); border:1px solid var(--line2); border-radius:8px;
   overflow:hidden}
 .grid div{background:var(--surf); padding:7px 9px}
-.grid .v{font-family:"IBM Plex Mono",monospace; font-size:13.5px;
+.grid .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:13.5px;
   font-weight:600; display:block; color:var(--forest)}
 .grid .l{font-size:9px; color:var(--muted); display:block; margin-top:1px}
 .hint{color:var(--muted); font-size:12px; padding:12px; line-height:1.55}
@@ -494,10 +517,16 @@ if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}}
        primera pantalla. En escritorio no se muestra y la barra va entera. -->
   <button class="filtrosbtn" id="filtrosBtn" type="button"
           aria-expanded="false" aria-controls="barra">Filtros</button>
-  <select id="fDep" aria-label="Departamento"></select>
-  <select id="fTer" aria-label="Territorio de venta"></select>
-  <select id="fProv" aria-label="Provincia"></select>
-  <div class="grupo" id="fReg" role="group" aria-label="Región natural"></div>
+  <!-- Lo que se ve antes del script, con el mismo texto que el script pone
+       después: la barra nacía vacía, se llenaba al cargar y pasaba de una a
+       dos líneas empujando el mapa (CLS 0.40 en escritorio). -->
+  <select id="fDep" aria-label="Departamento"><option value="-1">Todo el Perú</option></select>
+  <select id="fTer" aria-label="Territorio de venta"><option value="-1">Todos los territorios</option></select>
+  <select id="fProv" aria-label="Provincia"><option value="-1">Todas las provincias</option></select>
+  <div class="grupo" id="fReg" role="group" aria-label="Región natural"><button
+    data-reg="-1" aria-pressed="true">Todas</button><button data-reg="0">Costa</button><button
+    data-reg="1">Sierra</button><button data-reg="2">Selva alta</button><button
+    data-reg="3">Selva baja</button></div>
   <div class="sep"></div>
   <div class="grupo" id="fVial" role="group" aria-label="Carreteras">
     <button data-vial="0">Sin vías</button>
@@ -1484,7 +1513,7 @@ function draw(){
       ctx.beginPath(); ctx.arc(X,Y,on?7:4.5,0,6.2832);
       ctx.fillStyle=on?brass:tok("--surf");
       ctx.strokeStyle=ink; ctx.lineWidth=on?1.6:1; ctx.fill(); ctx.stroke();
-      if(on){ ctx.fillStyle=ink; ctx.font="600 10px 'IBM Plex Sans',sans-serif";
+      if(on){ ctx.fillStyle=ink; ctx.font="600 10px 'IBM Plex Sans','Plex Sans Respaldo',sans-serif";
         ctx.textAlign="center"; ctx.fillText(h.hub,X,Y-11); }
     });
   } else if(st.capa==="territorios"){
@@ -1500,7 +1529,7 @@ function draw(){
       });
       if(!dim && t.rank<=12){
         ctx.globalAlpha=1; ctx.fillStyle=ink;
-        ctx.font="600 10px 'IBM Plex Sans',sans-serif"; ctx.textAlign="center";
+        ctx.font="600 10px 'IBM Plex Sans','Plex Sans Respaldo',sans-serif"; ctx.textAlign="center";
         ctx.fillText(String(t.rank),sx(t.lon),sy(t.lat)+3);
       }
     });
@@ -1558,7 +1587,7 @@ function draw(){
      declararla aparte. */
   if(st.ciudades){
     var cuantas = view.k<1.5?14 : (view.k<3?40 : (view.k<6?90 : CIU.length));
-    ctx.font="600 10.5px 'IBM Plex Sans',sans-serif"; ctx.textAlign="left";
+    ctx.font="600 10.5px 'IBM Plex Sans','Plex Sans Respaldo',sans-serif"; ctx.textAlign="left";
     var ocupadas=[];
     function chocan(a,b){
       return !(a.x2<b.x1 || b.x2<a.x1 || a.y2<b.y1 || b.y2<a.y1);

@@ -118,6 +118,9 @@ CASOS = [
     # El pie del atlas tenía sus cifras escritas a mano y se desfasó.
     ("pie_a_mano", "EL PIE DICE",
      "el pie del mapa vuelve a una cifra escrita a mano"),
+    # La oleada de CLS: los esqueletos reservan el sitio del dato.
+    ("esqueletos_invisibles", "SALTA AL ABRIR",
+     "los esqueletos dejan de reservar el sitio del dato"),
 ]
 
 

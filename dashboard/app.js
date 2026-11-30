@@ -441,7 +441,7 @@ function dibujarCurva(curva) {
     c.fillStyle = orden.indexOf(x.m) >= 0 ? css("--forest") : css("--line");
     c.fillRect(pad / 2 + i * bw + 2, h - pad - bh, bw - 4, bh);
     c.fillStyle = css("--muted");
-    c.font = "9px 'IBM Plex Sans',sans-serif";
+    c.font = "9px 'IBM Plex Sans','Plex Sans Respaldo',sans-serif";
     c.textAlign = "center";
     c.fillText(x.m, pad / 2 + i * bw + bw / 2, h - 7);
   });
@@ -718,36 +718,8 @@ function abrirGrupo(clave) {
 }
 
 /* --------------------------------------------------------- esqueletos -- */
-/* Reemplaza los «Cargando…» por bloques de la forma y el tamaño que tendrá el
-   dato. Se ejecuta al abrir la vista, antes de pedir nada, y cada trozo se
-   reconoce por dónde está: dentro de una parrilla de KPI hacen falta celdas,
-   dentro de una tabla hacen falta filas, y en cualquier otro sitio, líneas.
-
-   El número de celdas no se adivina: va escrito en `data-sk` junto al
-   contenedor, con la cantidad que esa vista pinta de verdad. Una parrilla que
-   promete cuatro y entrega seis salta igual que si no hubiera esqueleto. */
-function esqueleto(el) {
-  var n = +(el.dataset.sk || 0);
-  var i, out = [];
-  if (el.classList.contains("kpis")) {
-    for (i = 0; i < (n || 4); i++) {
-      out.push('<div class="sk"><span class="v skel"></span>' +
-               '<span class="l skel"></span></div>');
-    }
-  } else if (el.tagName === "TABLE") {
-    /* La barra va dentro de la celda y no en la celda misma: la primera columna
-       de una tabla lleva fondo propio para poder quedarse fija al desplazar en
-       lateral, y ese fondo taparía el esqueleto. */
-    for (i = 0; i < (n || 8); i++) {
-      out.push('<tr><td><div class="skel skfila"></div></td></tr>');
-    }
-    el.innerHTML = "<tbody>" + out.join("") + "</tbody>";
-    return;
-  } else {
-    for (i = 0; i < (n || 5); i++) out.push('<div class="skel skbloque"></div>');
-  }
-  el.innerHTML = out.join("");
-}
+/* `esqueleto(el)` vive en index.html, en línea, para poder correr antes
+   del primer pintado. Aquí se usa la misma. */
 
 /* Cuántos KPI hay en cada parrilla, escrito donde el CSS pueda leerlo. Se
    observa en vez de llamarse desde cada vista: las parrillas las pinta cada
@@ -1047,7 +1019,6 @@ var EMP = null;
 function vistaEmpresas() {
   if (EMP) return;
   var tbl = document.getElementById("tEmpresas");
-  tbl.dataset.sk = "12";
   esqueleto(tbl);
 
   cargar("empresas").then(function (D) {
@@ -5573,6 +5544,11 @@ function pintarRutas() {
   }).catch(fallo);
 }
 
+function quitarVistaInicial() {
+  var vi = document.getElementById("vistaInicial");
+  if (vi) vi.parentNode.removeChild(vi);
+}
+
 function ir(hash) {
   /* Los filtros viajan tras «?» dentro del hash y no forman parte de la ruta:
      se apartan antes de decidir qué vista se abre. */
@@ -5588,6 +5564,7 @@ function ir(hash) {
   if (mE) {
     document.querySelectorAll(".view").forEach(function (v) {
       v.classList.toggle("on", v.id === "v-empresa"); });
+    quitarVistaInicial();
     document.querySelectorAll("nav a").forEach(function (a) {
       var act = a.getAttribute("href") === "#empresas";
       a.classList.toggle("on", act);
@@ -5605,6 +5582,9 @@ function ir(hash) {
   if (!document.getElementById("v-" + id)) id = "resumen";
   document.querySelectorAll(".view").forEach(function (v) {
     v.classList.toggle("on", v.id === "v-" + id); });
+  /* La regla que el <head> puso para pintar de entrada la vista del enlace ya
+     no hace falta: desde aquí las clases mandan. */
+  quitarVistaInicial();
   document.querySelectorAll("nav a").forEach(function (a) {
     var activa = a.getAttribute("href") === "#" + id;
     a.classList.toggle("on", activa);

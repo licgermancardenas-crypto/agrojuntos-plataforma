@@ -15,7 +15,7 @@
   border:1px solid var(--line); border-radius:7px; color:var(--muted);
   font:inherit; font-size:12px; padding:7px 10px; cursor:pointer}
 .bbtn:hover{color:var(--ink); border-color:var(--forest)}
-.bbtn kbd,.bpie kbd{font-family:"IBM Plex Mono",monospace; font-size:10px;
+.bbtn kbd,.bpie kbd{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10px;
   border:1px solid var(--line); border-radius:4px; padding:1px 5px;
   color:var(--faint); background:var(--surf2)}
 
@@ -40,7 +40,7 @@
 .bitem .bn{font-size:13px; flex:1; overflow:hidden; text-overflow:ellipsis;
   white-space:nowrap}
 .bitem .bs{font-size:10.5px; color:var(--muted); white-space:nowrap}
-.bitem .bruc{font-family:"IBM Plex Mono",monospace; font-size:10.5px;
+.bitem .bruc{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:10.5px;
   color:var(--faint)}
 .bitem:hover,.bitem[aria-selected="true"]{background:var(--surf3)}
 .bitem[aria-selected="true"]{box-shadow:inset 2px 0 0 var(--forest)}

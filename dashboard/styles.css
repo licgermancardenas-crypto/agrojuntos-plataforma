@@ -706,6 +706,9 @@ td.faint{color:var(--muted)}
    manda sobre todas: importación, comercio, productos, perfil y directorio
    tienen que hablar del mismo periodo o las cifras no se comparan. */
 .periodo{display:flex; align-items:center; gap:6px; margin-right:10px}
+/* Solo en las vistas cuyas cifras dependen del periodo (VISTAS_CON_CIFRAS,
+   en index.html). */
+html:not([data-cifras]) .periodo{display:none}
 .periodo .pl{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta);
   letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
 .periodo button{border:1px solid var(--line); background:var(--surf);

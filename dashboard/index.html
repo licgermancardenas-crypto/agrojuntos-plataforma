@@ -13,7 +13,7 @@
      siguiente, ya en caché. Con `swap` llegaba a mitad de la carga, cortaba
      las líneas en otro sitio y la vista saltaba (Fichas, 0.12 de CLS). -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=optional">
-<link rel="stylesheet" href="/styles.css?v=1091d41f">
+<link rel="stylesheet" href="/styles.css?v=fb372d08">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -142,6 +142,18 @@ var VISTA_INICIAL = (function () {
     return h || "resumen";
   } catch (e) { return "resumen"; }
 })();
+/* Las vistas en las que el selector «Cifras» (medido, mensual, anual) cambia
+   algo. Aparecía en las diecisiete y actuaba en ocho: en las demás el botón
+   cambiaba de estado y no se movía nada. Se decide aquí, antes de pintar, para
+   que el encabezado nazca con o sin él; ir() lo actualiza al cambiar de vista.
+   Una vista que empiece a usar el periodo se agrega a esta lista. */
+var VISTAS_CON_CIFRAS = ["empresas", "registro", "importacion", "departamentos",
+  "comercio", "productos", "exportacion", "empresa"];
+function marcarCifras(v) {
+  if (VISTAS_CON_CIFRAS.indexOf(v) >= 0) document.documentElement.setAttribute("data-cifras", "");
+  else document.documentElement.removeAttribute("data-cifras");
+}
+marcarCifras(VISTA_INICIAL);
 function esqVista() {
   try {
     var sec = document.currentScript.previousElementSibling;
@@ -1016,6 +1028,6 @@ function esqVista() {
 
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=4baf5a2c"></script>
-<script src="/app.js?v=29120cb6"></script>
+<script src="/app.js?v=594cbd84"></script>
 </body>
 </html>

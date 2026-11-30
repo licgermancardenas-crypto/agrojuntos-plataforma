@@ -5582,6 +5582,7 @@ function ir(hash) {
     document.querySelectorAll(".view").forEach(function (v) {
       v.classList.toggle("on", v.id === "v-empresa"); });
     quitarVistaInicial();
+    marcarCifras("empresa");
     document.querySelectorAll("nav a").forEach(function (a) {
       var act = a.getAttribute("href") === "#empresas";
       a.classList.toggle("on", act);
@@ -5602,6 +5603,7 @@ function ir(hash) {
   /* La regla que el <head> puso para pintar de entrada la vista del enlace ya
      no hace falta: desde aquí las clases mandan. */
   quitarVistaInicial();
+  marcarCifras(id);
   document.querySelectorAll("nav a").forEach(function (a) {
     var activa = a.getAttribute("href") === "#" + id;
     a.classList.toggle("on", activa);

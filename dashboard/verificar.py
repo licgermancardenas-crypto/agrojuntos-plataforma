@@ -2748,6 +2748,22 @@ with sync_playwright() as pw:
     else:
         print("  avisa con role=alert y ofrece reintentar: ok")
 
+    # «Cifras» solo donde cambia algo: un control que no hace nada enseña a no
+    # tocar los demás.
+    cx = b.new_context(viewport={"width": 1440, "height": 900})
+    px = cx.new_page()
+    vis_cif = {}
+    for v in ("resumen", "comercio", "canasta", "productos"):
+        px.goto(BASE + "/#" + v, wait_until="domcontentloaded", timeout=60000)
+        px.wait_for_timeout(1200)
+        vis_cif[v] = px.is_visible("#fPeriodo")
+    cx.close()
+    if vis_cif != {"resumen": False, "comercio": True, "canasta": False, "productos": True}:
+        print("  EL SELECTOR CIFRAS APARECE DONDE NO ACTUA O FALTA DONDE ACTUA: " + str(vis_cif))
+        ok = False
+    else:
+        print("  cifras solo donde actúa: ok")
+
     # ------------------------------------------------------ estabilidad --
     # Cada vista se abre en frío, como la abre quien llega por un enlace, y se
     # mide cuánto se mueve mientras carga (CLS). Llegó a 0.5-1.5 en casi todas:

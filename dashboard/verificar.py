@@ -461,6 +461,16 @@ MUTACIONES = {
       };
     })();""",
 
+    # Los esqueletos dejan de ocupar sitio: cada vista vuelve a nacer vacía y
+    # a crecer cuando llega el dato, que es justo lo que mide el CLS.
+    "esqueletos_invisibles": """(() => {
+      const st = document.createElement('style');
+      st.textContent = '.skel{display:none!important}';
+      new MutationObserver((m, o) => {
+        if (document.head) { document.head.appendChild(st); o.disconnect(); }
+      }).observe(document, {childList: true, subtree: true});
+    })();""",
+
     # El pie del mapa vuelve a una cifra escrita a mano, que no es la que el
     # mapa dibuja: 6,893 sectores donde hay 6,873.
     "pie_a_mano": """(() => {
@@ -2717,6 +2727,46 @@ with sync_playwright() as pw:
         ok = False
     else:
         print("  empresas -> mapa: ok")
+
+    # ------------------------------------------------------ estabilidad --
+    # Cada vista se abre en frío, como la abre quien llega por un enlace, y se
+    # mide cuánto se mueve mientras carga (CLS). Llegó a 0.5-1.5 en casi todas:
+    # el resumen se pintaba antes que la vista pedida, los esqueletos no
+    # medían lo que el dato y la fuente web cortaba las líneas en otro lugar.
+    # Las fuentes de Google se bloquean aquí para que la medida no dependa de
+    # cuándo llegan: lo que se comprueba es el sitio, no la red.
+    print("\nestabilidad al abrir (CLS, sin fuentes web)")
+    _CLS = ("window.__cls=0;new PerformanceObserver(l=>{for(const e of "
+            "l.getEntries()) if(!e.hadRecentInput) window.__cls+=e.value;})"
+            ".observe({type:'layout-shift',buffered:true});")
+    _ESTABLES = ["resumen", "canasta", "precios", "productos", "departamentos",
+                 "territorios", "empresas", "fichas", "registro", "comercio",
+                 "importacion", "exportacion", "logistica", "expansion",
+                 "metodo", "decisiones", "mapa"]
+    saltan = []
+    peor = (0.0, "")
+    for ancho, alto in ((1440, 900), (390, 844)):
+        for v in _ESTABLES:
+            cx = b.new_context(viewport={"width": ancho, "height": alto})
+            cx.route("**/fonts.g*/**", lambda r: r.abort())
+            cx.add_init_script(_CLS)
+            if _mut:
+                cx.add_init_script(MUTACIONES[_mut])
+            px = cx.new_page()
+            px.goto(BASE + ("/mapa" if v == "mapa" else "/#" + v),
+                    wait_until="domcontentloaded", timeout=60000)
+            px.wait_for_timeout(4000)
+            cls = px.evaluate("window.__cls")
+            cx.close()
+            if cls > peor[0]:
+                peor = (cls, f"{v} a {ancho}px")
+            if cls >= 0.1:
+                saltan.append(f"{v} a {ancho}px: {cls:.3f}")
+    print(f"  {len(_ESTABLES) * 2} aperturas, la que más se mueve: "
+          f"{peor[1]} ({peor[0]:.3f})")
+    if saltan:
+        print("  LA VISTA SALTA AL ABRIR (CLS >= 0.1): " + "; ".join(saltan))
+        ok = False
 
     b.close()
 

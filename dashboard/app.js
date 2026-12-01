@@ -3242,8 +3242,12 @@ function repintarPrevias() {
   try { guardado = localStorage.getItem("tema") || "auto"; } catch (e) {}
   document.querySelectorAll(".tema button").forEach(function (b) {
     b.onclick = function () { aplicarTema(b.dataset.tema); };
+    /* Al arrancar solo se marca el botón: el <head> ya aplicó el tema antes
+       de pintar, y la curva y las vistas previas se dibujan con su vista.
+       Llamar aquí a aplicarTema las repintaba en vano: 263 ms con CPU 4x al
+       abrir cualquier vista con mapa. */
+    b.setAttribute("aria-pressed", String(b.dataset.tema === guardado));
   });
-  aplicarTema(guardado);
   // Si el usuario dejó "auto", seguir los cambios del sistema en vivo.
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
   var cb = function () {

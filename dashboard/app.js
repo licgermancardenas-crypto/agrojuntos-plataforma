@@ -352,9 +352,17 @@ function tabla(el, cols, filas, opts) {
         var a = c.k === estado.k
           ? ' aria-sort="' + (estado.asc ? "ascending" : "descending") + '"' : "";
         var cls = (c.l ? "l" : "") + (c.p > 1 ? " p" + c.p : "");
+        /* El orden se cambia con un botón dentro de la cabecera y no con un
+           clic en la celda: una celda no recibe el foco, así que con teclado
+           no había forma de ordenar ninguna tabla. */
         return "<th scope=\"col\"" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") +
-               a + ' data-k="' + c.k + '">' + c.t + "</th>";
+               a + ' data-k="' + c.k + '"><button type="button" class="ord">' +
+               c.t + "</button></th>";
       }).join("") + "</tr></thead><tbody>" +
+      /* Sin filas, la tabla lo dice: un cuerpo vacío no se distinguía de una
+         tabla que todavía no cargó. */
+      (d.length ? "" : '<tr class="vacia"><td colspan="' + cols.length +
+        '">Ningún resultado con estos filtros.</td></tr>') +
       d.map(function (row) {
         return "<tr>" + cols.map(function (c) {
           var cls = (c.l ? "l" : "n") + (c.cls ? " " + c.cls : "") +
@@ -368,13 +376,16 @@ function tabla(el, cols, filas, opts) {
     ponerPaginador(el, opts, pag, visibles.length, function (n) { pag = n; pintar(); });
 
     el.querySelectorAll("th").forEach(function (th) {
-      th.onclick = function () {
+      th.querySelector(".ord").onclick = function () {
         var k = th.dataset.k;
         pag = 0;
         if (k === estado.k) estado.asc = !estado.asc;
         else { estado.k = k; estado.asc = !!cols.filter(function (c) {
           return c.k === k; })[0].l; }
         pintar();
+        /* Repintar reemplaza la cabecera: el foco vuelve al mismo botón. */
+        var nuevo = el.querySelector('th[data-k="' + k + '"] .ord');
+        if (nuevo) nuevo.focus();
       };
     });
   }
@@ -461,6 +472,15 @@ function dibujarCurva(curva) {
   var c = cv.getContext("2d");
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   c.clearRect(0, 0, w, h);
+
+  /* Un lienzo es una imagen para un lector de pantalla: se describe con los
+     mismos datos que dibuja, mes por mes, y el pico. */
+  var picoC = curva.reduce(function (a, b) { return b.pct > a.pct ? b : a; });
+  cv.setAttribute("role", "img");
+  cv.setAttribute("aria-label", "Demanda de insumos mes a mes, en porcentaje de la " +
+    "demanda anual del país: " + curva.map(function (x) {
+      return x.m + " " + pct(x.pct); }).join(", ") +
+    ". El pico es " + picoC.m + ", con " + pct(picoC.pct) + ".");
 
   var mx = Math.max.apply(null, curva.map(function (x) { return x.v; }));
   var pad = 22, bw = (w - pad) / curva.length;
@@ -2850,6 +2870,9 @@ function vistaEmpresa(ruc) {
 
     var cv = document.getElementById("empMapa");
     if (cv) {
+      cv.setAttribute("role", "img");
+      cv.setAttribute("aria-label", "Ubicación de " + (P.n || "la empresa") +
+        (P.dep ? " en el mapa del Perú, departamento de " + P.dep : " en el mapa del Perú") + ".");
       dibujarLocalizador(cv, P, GEO);
       if (!window.__locObs) {
         window.__locObs = true;

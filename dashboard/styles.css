@@ -427,6 +427,14 @@ thead th{position:sticky; top:0; z-index:2; background:var(--surf2);
   white-space:nowrap}
 thead th:first-child,thead th.l{text-align:left}
 thead th:hover{color:var(--ink)}
+/* El botón de orden se ve como la cabecera de siempre: hereda letra, color
+   y alineación, ocupa la celda entera y muestra el foco. */
+thead th .ord{all:unset; box-sizing:border-box; display:inline;
+  cursor:pointer; text-align:inherit; font:inherit; letter-spacing:inherit;
+  text-transform:inherit; color:inherit; white-space:nowrap}
+thead th .ord:focus-visible{outline:2px solid var(--forest); outline-offset:2px;
+  border-radius:var(--r-xs)}
+tbody tr.vacia td{text-align:left; color:var(--muted); padding:18px 10px}
 thead th[aria-sort]::after{content:" ▾"; color:var(--brass)}
 thead th[aria-sort="asc"]::after{content:" ▴"}
 tbody td{padding:6px 10px; border-bottom:1px solid var(--line2);

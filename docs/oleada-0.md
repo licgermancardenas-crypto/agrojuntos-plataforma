@@ -29,10 +29,39 @@ Después: `docs/medicion-oleada-0.json`. Comparación en el mismo entorno local:
 
 Accesibilidad 100 y axe sin violaciones en todas las páginas, antes y después.
 
+## Verificación A/B de las regresiones
+
+La medición mostró TBT más alto en Resumen y Directorio en móvil. Con el ruido
+de Lighthouse en esta máquina, se verificó con corridas alternadas main/rama
+(5 cada uno, mediana):
+
+| Caso | TBT main → rama | LCP main → rama |
+|---|---|---|
+| Resumen, móvil (antes del arreglo) | 252 → 604 ms | 3,275 → 3,121 ms |
+| Directorio, móvil (antes del arreglo) | 272 → 593 ms | 5,859 → 5,512 ms |
+| Directorio, escritorio | 0 → 33 ms | 751 → 740 ms |
+| /mapa, escritorio | 310 → 416 ms | 2,089 → 1,984 ms |
+| **Resumen, móvil (después del arreglo)** | **112 → 244 ms** | **3,182 → 2,674 ms** |
+| **Directorio, móvil (después del arreglo)** | **297 → 506 ms** | **5,821 → 5,281 ms** |
+
+**Causa.** No es más trabajo: es el mismo trabajo medido en otro momento. TBT
+solo cuenta tareas largas después del primer pintado (FCP). Sin la hoja de
+Google Fonts bloqueando, la rama pinta ~500 ms antes (FCP 2,290 contra 2,802 ms
+en Resumen), y las tareas de `app.js` que en main corrían *antes* del primer
+pintado ahora caen *después*. El trabajo total del hilo principal subió ~10 %
+(2.7–3.0 s contra 3.0–3.3 s), por usar la fuente web en vez del respaldo.
+
+**Arreglo.** Al arrancar se repintaban en vano las vistas previas de mapa
+(`initTema` → `aplicarTema` → `repintarPrevias`, 263 ms con CPU 4×). Quitado:
+Resumen baja de 604 a 244 ms.
+
+**Desvío explicado.** Resumen queda dentro de la meta de TBT (≤ 300 ms). El
+Directorio queda en 506 ms: su arranque pinta la tabla y mide su desborde
+(~320 ms con CPU 4×) y el menú móvil fuerza el primer layout (~170 ms). El
+contenido aparece antes en las dos (LCP −16 % y −9 %).
+
 ## Pendiente y decisiones
 
-- **Posibles regresiones** (TBT de Resumen y Directorio en móvil, LCP del
-  Directorio y de /mapa en escritorio): ver la sección «Verificación A/B».
 - **Carga por vista de `app.js`**: diagnosticada en `docs/presupuesto.md`, no
   implementada. Requiere tu decisión.
 - **TBT del atlas** (2.8 s en móvil): parseo de ~1.5 MB embebidos y dibujo de

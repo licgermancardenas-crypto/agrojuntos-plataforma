@@ -2754,8 +2754,14 @@ function vistaEmpresa(ruc) {
         "<h3>" + esc(P.n || ruc) + "</h3>" +
         '<span class="eyebrow"><span class="mono">' + esc(ruc) + "</span>" +
         (P.clase ? " · " + esc(P.clase) : "") + "</span></div>" +
-        '<div class="b"><p class="sub"><a class="vermapa" href="#empresas">' +
-        "← Volver al directorio</a></p></div>" +
+        /* Migas en lugar de «Volver al directorio»: dicen dónde está la ficha
+           dentro del sitio y cada tramo lleva a su nivel. Misma línea, mismo
+           alto que el enlace que reemplazan. */
+        '<div class="b"><nav class="migas sub" aria-label="Ruta"><ol>' +
+          '<li>Empresas</li>' +
+          '<li><a class="vermapa" href="#empresas">Directorio</a></li>' +
+          '<li aria-current="page">' + esc(P.n || ruc) + "</li>" +
+        "</ol></nav></div>" +
       "</div>" +
       '<div class="kpis" style="margin-top:14px">' +
         kpis.map(function (k) {

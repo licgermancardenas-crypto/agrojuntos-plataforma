@@ -88,6 +88,13 @@ nav{position:sticky; top:14px; display:flex; flex-direction:column; gap:1px;
    ni cursor de mano. Solo dice de qué van las cuatro entradas de abajo. */
 .gt{display:block; padding:0 12px 5px 11px; font-size:var(--t-etiqueta); font-weight:600;
   letter-spacing:.09em; text-transform:uppercase; color:var(--faint)}
+/* Los grupos van numerados: 01 Mercado … 05 Metodología. El número sale de un
+   contador y no del HTML, así que reordenar el menú no obliga a renumerar. */
+#nav{counter-reset:grupo}
+#nav .gt{white-space:nowrap}
+.gt::before{counter-increment:grupo; content:counter(grupo, decimal-leading-zero);
+  margin-right:var(--e-xs); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace;
+  font-weight:500; letter-spacing:0; color:var(--forest)}
 .navmov{display:contents}
 .gbar{display:none}
 nav a{display:block; padding:7px 12px 7px 11px; font-size:var(--t-base);
@@ -756,3 +763,18 @@ html:not([data-cifras]) .periodo{display:none}
 .fchmas{margin-top:4px}
 .fchmas summary{cursor:pointer; color:var(--forest); font-size:var(--t-apoyo);
   padding:8px 0; min-height:40px; display:inline-flex; align-items:center}
+
+/* Migas de pan. Una sola línea: si el nombre no entra, se recorta con puntos
+   suspensivos en vez de partir la línea y empujar la ficha. */
+.migas ol{list-style:none; margin:0; padding:0; display:flex; min-width:0;
+  white-space:nowrap}
+.migas li{flex:none}
+/* `nav` y `nav a` son el menú lateral (pegajoso, columna, bloque de 40px,
+   borde): nada de eso va en la miga. */
+nav.migas{position:static; display:block; order:0; z-index:auto; gap:0;
+  border:0; padding:0; max-height:none; overflow:visible; background:none}
+.migas a{display:inline; min-height:0; padding:0; border:0; border-radius:0;
+  font-size:inherit; white-space:nowrap; background:none}
+.migas li[aria-current]{flex:0 1 auto; min-width:0; overflow:hidden;
+  text-overflow:ellipsis; color:var(--ink2)}
+.migas li + li::before{content:"›"; margin:0 var(--e-sm); color:var(--faint)}

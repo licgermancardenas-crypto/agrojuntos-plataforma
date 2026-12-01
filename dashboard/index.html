@@ -17,6 +17,39 @@
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
+/* Dónde está el código de cada vista (ver «carga por vista» en app.js). Las
+   huellas ?v= las pone scripts/versionar_assets.py. Y la vista del enlace con
+   que se entra se pide ya, en paralelo con app.js, en vez de esperar a que
+   app.js termine para descubrir que la necesita. */
+var VISTA_JS = {
+  canasta: "/vistas/canasta.js?v=f577bb2f",
+  comercio: "/vistas/comercio.js?v=8981a95d",
+  decisiones: "/vistas/decisiones.js?v=a4ac89fc",
+  departamentos: "/vistas/departamentos.js?v=0b20b1e6",
+  empresa: "/vistas/empresa.js?v=19607ebc",
+  empresas: "/vistas/empresas.js?v=3a8b1212",
+  expansion: "/vistas/expansion.js?v=2f4f0008",
+  exportacion: "/vistas/exportacion.js?v=f4d23eff",
+  fichas: "/vistas/fichas.js?v=baf5736b",
+  importacion: "/vistas/importacion.js?v=ded0fd9a",
+  logistica: "/vistas/logistica.js?v=90a05285",
+  metodo: "/vistas/metodo.js?v=117b5e4a",
+  precios: "/vistas/precios.js?v=152ca28e",
+  productos: "/vistas/productos.js?v=2c5d2de2",
+  registro: "/vistas/registro.js?v=b4003cef",
+  territorios: "/vistas/territorios.js?v=501a2557"
+};
+(function () {
+  var h = (location.hash || "").replace(/^#/, "").split("?")[0];
+  var v = /^empresa=/.test(h) ? "empresa" : h.split("/")[0];
+  if (v === "estacionalidad") v = "canasta";
+  if (!VISTA_JS[v]) return;
+  var l = document.createElement("link");
+  l.rel = "preload"; l.as = "script"; l.href = VISTA_JS[v];
+  document.head.appendChild(l);
+})();
+</script>
+<script>
 /* El tema se aplica antes de pintar. Si esto viviera en app.js, la página
    aparecería un instante en claro antes de volverse oscura. */
 (function(){try{var t=localStorage.getItem("tema");
@@ -1030,6 +1063,6 @@ function esqVista() {
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=b04c95ca"></script>
 <script src="/formato.js?v=e66eb3ac"></script>
-<script src="/app.js?v=fbbcdcd2"></script>
+<script src="/app.js?v=53d03821"></script>
 </body>
 </html>

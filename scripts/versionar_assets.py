@@ -33,6 +33,8 @@ RAIZ = Path(__file__).resolve().parent.parent / "dashboard"
 # Los assets que el HTML referencia por su nombre. Los datos no entran aquí:
 # cambian por su cuenta, con otro ritmo, y ya tienen su propia política.
 ASSETS = ["app.js", "styles.css", "buscador.js", "buscador.css", "fuentes.css", "tokens.css", "formato.js"]
+# El código de cada vista (carga por vista): index.html los nombra en VISTA_JS.
+ASSETS += sorted("vistas/" + f.name for f in (RAIZ / "vistas").glob("*.js"))
 PAGINAS = ["index.html", "mapa.html"]
 
 

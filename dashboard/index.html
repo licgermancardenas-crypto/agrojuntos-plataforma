@@ -12,8 +12,8 @@
 <link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
-<link rel="stylesheet" href="/tokens.css?v=f9959e2c">
-<link rel="stylesheet" href="/styles.css?v=7827c620">
+<link rel="stylesheet" href="/tokens.css?v=908934d4">
+<link rel="stylesheet" href="/styles.css?v=1477c895">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -293,7 +293,7 @@ function esqVista() {
      siguiente tabulador vuelve al menú, que es de donde se venía huyendo. -->
 <main id="vistas" tabindex="-1">
 <!-- ------------------------------------------------------------ resumen -->
-<section class="view on" id="v-resumen">
+<section class="view on" id="v-resumen" data-grupo="mercado">
   <div class="vcab">
     <span class="eyebrow">Mercado · Resumen</span>
     <p class="hallazgo" id="resHallazgo" data-sk="1" data-sk-alto="56" data-sk-alto-movil="76"></p>
@@ -361,7 +361,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- -------------------------------------------------------- territorios -->
-<section class="view" id="v-territorios">
+<section class="view" id="v-territorios" data-grupo="territorio">
+  <div class="vcab"><span class="eyebrow">Territorio · Territorios</span></div>
   <div class="card">
     <div class="h"><h3>Territorios de venta</h3>
       <span class="eyebrow" id="terMeta" data-sk="1" data-sk-ancho="160"></span></div>
@@ -386,7 +387,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- ------------------------------------------------------------ empresas -->
-<section class="view" id="v-empresas">
+<section class="view" id="v-empresas" data-grupo="empresas">
+  <div class="vcab"><span class="eyebrow">Empresas · Directorio</span></div>
   <div class="card">
     <div class="h"><h3>Directorio de empresas</h3>
       <span class="eyebrow">RUC verificado</span></div>
@@ -444,10 +446,11 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- -------------------------------------------------------- importacion -->
-<section class="view" id="v-importacion">
+<section class="view" id="v-importacion" data-grupo="comercio">
   <div class="tabsg" role="navigation" aria-label="Comercio exterior">
     <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
   </div>
+  <div class="vcab"><span class="eyebrow">Comercio exterior · Importación</span></div>
   <div class="kpis" id="impKpis" data-sk="4" data-sk-movil="2"></div>
 
   <div class="card" style="margin-top:16px">
@@ -494,7 +497,7 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- -------------------------------------------------------- perfil -->
-<section class="view" id="v-empresa">
+<section class="view" id="v-empresa" data-grupo="empresas">
   <div id="empPerfil" data-sk="6"></div>
   <div id="empExpHist"></div>
 
@@ -510,7 +513,8 @@ function esqVista() {
 
 <!-- ----------------------------------------------------------- expansion -->
 <!-- ------------------------------------------------------------ canasta -->
-<section class="view" id="v-canasta">
+<section class="view" id="v-canasta" data-grupo="mercado">
+  <div class="vcab"><span class="eyebrow">Mercado · Canasta</span></div>
   <div class="kpis" id="canKpis" data-sk="4" data-sk-alto="91" data-sk-alto-movil="231"></div>
 
   <div class="card" style="margin-top:16px">
@@ -562,7 +566,8 @@ function esqVista() {
 <!-- La otra mitad de la cuenta del cliente: la canasta dice qué compra y
      cuándo; esto, cuánto vale lo que vende. Precio mayorista de Lima, no de
      chacra, y la vista lo dice antes que nada. -->
-<section class="view" id="v-precios">
+<section class="view" id="v-precios" data-grupo="mercado">
+  <div class="vcab"><span class="eyebrow">Mercado · Precios</span></div>
   <div class="kpis" id="preKpis" data-sk="4" data-sk-movil="2"></div>
 
   <div class="card" style="margin-top:16px">
@@ -603,7 +608,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- ------------------------------------------------------------- fichas -->
-<section class="view" id="v-fichas">
+<section class="view" id="v-fichas" data-grupo="empresas">
+  <div class="vcab"><span class="eyebrow">Empresas · Fichas</span></div>
   <div class="card">
     <div class="h"><h3>La misma molécula, distinto precio</h3>
       <span class="eyebrow" id="fchMeta" data-sk="1" data-sk-movil="2" data-sk-ancho="211"></span></div>
@@ -625,7 +631,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- --------------------------------------------------------- decisiones -->
-<section class="view" id="v-decisiones">
+<section class="view" id="v-decisiones" data-grupo="metodologia">
+  <div class="vcab"><span class="eyebrow">Metodología · Decisiones</span></div>
   <div class="card">
     <div class="h"><h3>Lo que se decidió, y contra qué se decidió</h3>
       <span class="eyebrow" id="decMeta" data-sk="1" data-sk-ancho="132"></span></div>
@@ -640,7 +647,8 @@ function esqVista() {
 </section>
 <script>esqVista()</script>
 
-<section class="view" id="v-expansion">
+<section class="view" id="v-expansion" data-grupo="territorio">
+  <div class="vcab"><span class="eyebrow">Territorio · Expansión</span></div>
   <div class="card" id="redElegida" data-sk="36" data-sk-movil="54"></div>
 
   <div class="card" id="redCanal" style="margin-top:16px" data-sk="96" data-sk-movil="159"></div>
@@ -702,7 +710,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- ------------------------------------------------------ departamentos -->
-<section class="view" id="v-departamentos">
+<section class="view" id="v-departamentos" data-grupo="mercado">
+  <div class="vcab"><span class="eyebrow">Mercado · Departamentos</span></div>
   <div class="card">
     <div class="h"><h3>Ficha por departamento</h3>
       <span class="eyebrow" id="depMeta" data-sk="1" data-sk-ancho="140"></span></div>
@@ -725,10 +734,11 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- ----------------------------------------------------------- comercio -->
-<section class="view" id="v-comercio">
+<section class="view" id="v-comercio" data-grupo="comercio">
   <div class="tabsg" role="navigation" aria-label="Comercio exterior">
     <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
   </div>
+  <div class="vcab"><span class="eyebrow">Comercio exterior · Comercio</span></div>
   <div class="kpis" id="comKpis" data-sk="4" data-sk-movil="2"></div>
 
   <div class="grid2">
@@ -786,10 +796,11 @@ function esqVista() {
 
 <!-- -------------------------------------------------------- exportación -->
 <!-- ----------------------------------------------------------- registro -->
-<section class="view" id="v-registro">
+<section class="view" id="v-registro" data-grupo="empresas">
   <div class="tabsg" role="navigation" aria-label="Comercio exterior">
     <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
   </div>
+  <div class="vcab"><span class="eyebrow">Empresas · Registro</span></div>
   <div class="kpis" id="regKpis" data-sk="4" data-sk-movil="2" data-sk-l="s"></div>
 
   <div class="card" style="margin-top:16px">
@@ -850,7 +861,7 @@ function esqVista() {
 </section>
 <script>esqVista()</script>
 
-<section class="view" id="v-exportacion">
+<section class="view" id="v-exportacion" data-grupo="comercio">
   <div class="tabsg" role="navigation" aria-label="Comercio exterior">
     <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
   </div>
@@ -946,7 +957,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- ---------------------------------------------------------- productos -->
-<section class="view" id="v-productos">
+<section class="view" id="v-productos" data-grupo="mercado">
+  <div class="vcab"><span class="eyebrow">Mercado · Productos</span></div>
   <div class="kpis" id="proKpis" data-sk="4" data-sk-movil="2"></div>
 
   <div class="card" style="margin-top:16px">
@@ -1003,7 +1015,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- ---------------------------------------------------------- logistica -->
-<section class="view" id="v-logistica">
+<section class="view" id="v-logistica" data-grupo="territorio">
+  <div class="vcab"><span class="eyebrow">Territorio · Logística</span></div>
   <div class="card">
     <div class="h"><h3>La cobertura no es un número, es una banda</h3>
       <span class="eyebrow" id="cmEyebrow" data-sk="1" data-sk-ancho="154"></span></div>
@@ -1064,7 +1077,8 @@ function esqVista() {
 <script>esqVista()</script>
 
 <!-- ------------------------------------------------------------- metodo -->
-<section class="view" id="v-metodo">
+<section class="view" id="v-metodo" data-grupo="metodologia">
+  <div class="vcab"><span class="eyebrow">Metodología · Método</span></div>
   <div class="grid2">
     <div class="card">
       <div class="h"><h3>Cómo se calcula el mercado</h3>

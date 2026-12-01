@@ -29,6 +29,10 @@
   --vidrio:rgba(255,255,255,.72); --vidrio-borde:rgba(15,76,63,.12);
   /* Curvas de nivel de fondo (topografia.svg, propia). */
   --topo:rgba(15,76,63,.06);
+  /* Firma de cada grupo del menú (oleada V3): color de su eyebrow, de su
+     glifo y del filete de sus tarjetas. Todos >= 6:1 como texto. */
+  --firma-mercado:#0F4C3F; --firma-territorio:#235E7B; --firma-empresas:#7A5418;
+  --firma-comercio:#3F4DA8; --firma-metodologia:#545C56;
   /* Familias. Mono para cifras, rótulos y eyebrows; sans para leer. */
   --f-mono:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
   --f-sans:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -72,6 +76,8 @@
     --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
     --vidrio:rgba(11,28,24,.62); --vidrio-borde:rgba(79,209,165,.16);
     --topo:rgba(79,209,165,.075);
+    --firma-mercado:#4FD1A5; --firma-territorio:#5CB8D6; --firma-empresas:#D9A94E;
+    --firma-comercio:#9AA8F5; --firma-metodologia:#95ABA3;
   }
 }
 :root[data-theme="dark"]{
@@ -85,6 +91,8 @@
   --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
   --vidrio:rgba(11,28,24,.62); --vidrio-borde:rgba(79,209,165,.16);
   --topo:rgba(79,209,165,.075);
+  --firma-mercado:#4FD1A5; --firma-territorio:#5CB8D6; --firma-empresas:#D9A94E;
+  --firma-comercio:#9AA8F5; --firma-metodologia:#95ABA3;
 }
 
 /* Las barras de desplazamiento las dibuja el navegador, no la página, y sin

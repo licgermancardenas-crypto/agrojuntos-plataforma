@@ -14,7 +14,7 @@
 <link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
-<link rel="stylesheet" href="/tokens.css?v=be4f7fcc">
+<link rel="stylesheet" href="/tokens.css?v=f9959e2c">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <style>
 /* Los tokens comunes vienen de tokens.css. Aquí solo lo del atlas: la tierra
@@ -29,14 +29,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --brass2:#3A2E14;
-    --land:#18211E; --land-line:#2A3531;
+    --land:#0E1F1A; --land-line:#1F3A32;
     --via1:#E0B871; --via2:#A98E5C; --via3:#6E6349;
     --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 30px -16px rgba(0,0,0,.8);
   }
 }
 :root[data-theme="dark"]{
   --brass2:#3A2E14;
-  --land:#18211E; --land-line:#2A3531;
+  --land:#0E1F1A; --land-line:#1F3A32;
   --via1:#E0B871; --via2:#A98E5C; --via3:#6E6349;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 30px -16px rgba(0,0,0,.8);
 }
@@ -446,8 +446,12 @@ html.embed .navmov{display:none}
    antes de pintar para que no haya un salto visible. */
 (function(){try{if(/[?&]e=1/.test(location.search))
   document.documentElement.classList.add("embed");}catch(e){}})();
-(function(){try{var t=localStorage.getItem("tema");
-if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();
+/* Oscuro por defecto. Una elección guardada manda: claro u oscuro fijos, o
+   «auto», que sigue al sistema (prefers-color-scheme). Sin elección guardada
+   —la primera visita— es oscuro, decida lo que decida el sistema. */
+(function(){var t=null;try{t=localStorage.getItem("tema");}catch(e){}
+if(t==="light")document.documentElement.dataset.theme="light";
+else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
 </script>
 
 <!-- El mismo buscador del sitio, montado con el mismo archivo. -->
@@ -2118,8 +2122,8 @@ function aplicarTema(t){
   refresh(); renderLegend(); renderDet(); draw();
 }
 (function(){
-  var g="auto";
-  try{ g=localStorage.getItem("tema")||"auto"; }catch(e){}
+  var g="dark";
+  try{ g=localStorage.getItem("tema")||"dark"; }catch(e){}
   document.querySelectorAll(".tema button").forEach(function(b){
     b.onclick=function(){ aplicarTema(b.dataset.tema); };
     b.setAttribute("aria-pressed", String(b.dataset.tema===g));

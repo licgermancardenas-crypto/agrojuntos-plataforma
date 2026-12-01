@@ -1230,8 +1230,9 @@ function repintarPrevias() {
 })();
 
 (function initTema() {
-  var guardado = "auto";
-  try { guardado = localStorage.getItem("tema") || "auto"; } catch (e) {}
+  /* Sin elección guardada, el <head> puso oscuro: ese es el botón marcado. */
+  var guardado = "dark";
+  try { guardado = localStorage.getItem("tema") || "dark"; } catch (e) {}
   document.querySelectorAll(".tema button").forEach(function (b) {
     b.onclick = function () { aplicarTema(b.dataset.tema); };
     /* Al arrancar solo se marca el botón: el <head> ya aplicó el tema antes

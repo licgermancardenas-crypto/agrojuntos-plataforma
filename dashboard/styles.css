@@ -8,10 +8,10 @@
 
 *{box-sizing:border-box}
 body{margin:0; background:var(--bg); color:var(--ink);
-  font-family:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:var(--f-sans);
   font-size:var(--t-cuerpo); line-height:1.5; -webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Archivo,"Archivo Respaldo",system-ui,sans-serif; margin:0; text-wrap:balance}
-.mono{font-family:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
+h1,h2,h3{font-family:var(--f-titulo); margin:0; text-wrap:balance}
+.mono{font-family:var(--f-mono);
   font-variant-numeric:tabular-nums}
 /* Un enlace dentro de un párrafo no puede distinguirse solo por el color:
    quien no separa el verde del gris no ve que hay un enlace. Subrayado
@@ -24,7 +24,7 @@ a:hover{text-decoration-color:var(--forest)}
    es un enlace más y tiene que verse como tal. */
 nav a,.bitem,.chip,a.tag{text-decoration:none}
 :focus-visible{outline:2px solid var(--forest); outline-offset:2px; border-radius:var(--r-xs)}
-.eyebrow{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta); font-weight:500;
+.eyebrow{font-family:var(--f-mono); font-size:var(--t-etiqueta); font-weight:500;
   letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 
 /* ---------------------------------------------------------------- shell -- */
@@ -57,7 +57,7 @@ select,input[type="search"]{padding-top:9px; padding-bottom:9px}
 .brand{display:flex; flex-direction:column; gap:3px; margin-right:auto}
 .brand h1{font-size:var(--t-titulo); font-weight:700; letter-spacing:-.015em}
 .brand > span{font-size:var(--t-apoyo); color:var(--muted)}
-.upd{font-size:var(--t-menor); color:var(--faint); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace;
+.upd{font-size:var(--t-menor); color:var(--faint); font-family:var(--f-mono);
   /* Se llena cuando llega el resumen, y vacía no ocupaba nada: al llenarse
      empujaba en lateral los controles del encabezado y, en el teléfono, donde
      va en su propia línea, bajaba la página entera 32px. Se le reserva el
@@ -93,7 +93,7 @@ nav{position:sticky; top:14px; display:flex; flex-direction:column; gap:1px;
 #nav{counter-reset:grupo}
 #nav .gt{white-space:nowrap}
 .gt::before{counter-increment:grupo; content:counter(grupo, decimal-leading-zero);
-  margin-right:var(--e-xs); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace;
+  margin-right:var(--e-xs); font-family:var(--f-mono);
   font-weight:500; letter-spacing:0; color:var(--forest)}
 .navmov{display:contents}
 .gbar{display:none}
@@ -438,7 +438,7 @@ input[type="search"]::placeholder{color:var(--faint)}
   color:var(--ink2)}
 .note.brass{border-color:var(--brass)}
 .note b{color:var(--ink)}
-.note .h{display:block; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta);
+.note .h{display:block; font-family:var(--f-mono); font-size:var(--t-etiqueta);
   letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
   margin-bottom:4px}
 
@@ -592,7 +592,7 @@ footer b{color:var(--ink2); font-weight:500}
 
 /* ========================================================== tablas + ==== */
 .sub2{display:block; font-size:var(--t-etiqueta); color:var(--muted); margin-top:1px;
-  font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
+  font-family:var(--f-mono)}
 td.faint{color:var(--muted)}
 .delta{font-variant-numeric:tabular-nums; font-weight:600}
 .delta.mejor{color:var(--forest)}
@@ -647,7 +647,7 @@ td.faint{color:var(--muted)}
 /* Solo en las vistas cuyas cifras dependen del periodo (VISTAS_CON_CIFRAS,
    en index.html). */
 html:not([data-cifras]) .periodo{display:none}
-.periodo .pl{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:var(--t-etiqueta);
+.periodo .pl{font-family:var(--f-mono); font-size:var(--t-etiqueta);
   letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
 .periodo button{border:1px solid var(--line); background:var(--surf);
   color:var(--muted); font:inherit; font-size:var(--t-apoyo); padding:3px 9px;
@@ -701,7 +701,7 @@ html:not([data-cifras]) .periodo{display:none}
 /* La concentracion leida de la etiqueta, pegada al nombre de la molecula.
    Va en monoespaciada porque es una cifra y se lee comparando: "18 g/L"
    contra "36 g/L" tienen que alinearse a la vista. */
-.conc{font-family:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace; font-size:var(--t-menor);
+.conc{font-family:var(--f-mono); font-size:var(--t-menor);
   font-weight:500; color:var(--muted); white-space:nowrap}
 
 /* Precios · el calendario del precio. El índice gira en torno a 100, así que
@@ -778,3 +778,28 @@ nav.migas{position:static; display:block; order:0; z-index:auto; gap:0;
 .migas li[aria-current]{flex:0 1 auto; min-width:0; overflow:hidden;
   text-overflow:ellipsis; color:var(--ink2)}
 .migas li + li::before{content:"›"; margin:0 var(--e-sm); color:var(--faint)}
+
+/* ------------------------------------------------------- identidad (V0) -- */
+/* Relieve de fondo: curvas de nivel propias (topografia.svg, generadas por
+   scripts/generar_topografia.py; no dibujan ningún lugar real). El SVG es una
+   máscara: el color sale de --topo y cambia solo con el tema. Fijo y detrás
+   de todo, sin captar el puntero; el navegador lo compone en su propia capa,
+   así que desplazarse no lo repinta. */
+body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:var(--topo);
+  -webkit-mask:url(/topografia.svg) 0 0 / 640px 640px repeat;
+          mask:url(/topografia.svg) 0 0 / 640px 640px repeat}
+
+/* Vidrio: solo el encabezado y las parrillas de KPI. Donde el navegador no
+   difumina el fondo, la superficie es la tarjeta de siempre: el vidrio es un
+   adorno, la lectura no depende de él. */
+header.top{background:var(--surf); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:var(--e-md) var(--e-lg); margin-top:var(--e-md)}
+.kpis{background:var(--line)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.top{background:var(--vidrio); border-color:var(--vidrio-borde);
+    -webkit-backdrop-filter:blur(12px) saturate(1.15); backdrop-filter:blur(12px) saturate(1.15)}
+  .kpis{background:var(--vidrio-borde); border-color:var(--vidrio-borde);
+    -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15)}
+  .kpis > div,.kpis .sk{background:var(--vidrio)}
+}

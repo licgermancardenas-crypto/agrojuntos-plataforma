@@ -21,6 +21,19 @@
   --sky:#2E6E8E; --danger:#A34A25; --good:#2E7D5B;
   --shadow:0 1px 2px rgba(15,26,22,.05),0 6px 22px -14px rgba(15,26,22,.20);
 
+  /* Identidad (oleada V0). Lima: solo lo clave —el SAM, el pico, la cifra que
+     decide—, nunca decoración. En claro es un oliva que da 6:1 sobre blanco;
+     en oscuro, un lima que da 13:1 sobre la tarjeta. */
+  --lima:#4E6B0B;
+  /* Vidrio: solo encabezado y KPI, sobre la textura de relieve. */
+  --vidrio:rgba(255,255,255,.72); --vidrio-borde:rgba(15,76,63,.12);
+  /* Curvas de nivel de fondo (topografia.svg, propia). */
+  --topo:rgba(15,76,63,.06);
+  /* Familias. Mono para cifras, rótulos y eyebrows; sans para leer. */
+  --f-mono:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
+  --f-sans:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-titulo:"Archivo","Archivo Respaldo","IBM Plex Sans","Plex Sans Respaldo",system-ui,sans-serif;
+
   /* Escala tipográfica. Los nombres dicen para qué sirve cada tamaño, no
      cuántos píxeles mide: así se puede subir la escala entera sin recorrer el
      archivo buscando números sueltos. */
@@ -49,23 +62,29 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0A0F0D; --surf:#121917; --surf2:#172020; --surf3:#1C2523;
-    --ink:#E8EEE8; --ink2:#BDC7BF; --muted:#9BA39D; --faint:#818D85;
-    --sobre-acento:#0A0F0D;
-    --line:#25302B; --line2:#1C2521;
-    --forest:#3FA88B; --forest2:#339A7D; --brass:#D9A94E; --brass2:#332913;
-    --sky:#5CA7C6; --danger:#D97A4E; --good:#3FA88B;
+    --bg:#06120F; --surf:#0B1C18; --surf2:#0F231E; --surf3:#132A24;
+    --ink:#E4EFEA; --ink2:#B6C9C1; --muted:#95ABA3; --faint:#82998F;
+    --sobre-acento:#06120F;
+    --line:#1C3830; --line2:#15302A;
+    --forest:#4FD1A5; --forest2:#3DBB91; --brass:#D9A94E; --brass2:#2E2814;
+    --sky:#5CB8D6; --danger:#E58A5C; --good:#4FD1A5;
+    --lima:#C8F169;
     --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
+    --vidrio:rgba(11,28,24,.62); --vidrio-borde:rgba(79,209,165,.16);
+    --topo:rgba(79,209,165,.075);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A0F0D; --surf:#121917; --surf2:#172020; --surf3:#1C2523;
-  --ink:#E8EEE8; --ink2:#BDC7BF; --muted:#9BA39D; --faint:#818D85;
-  --sobre-acento:#0A0F0D;
-  --line:#25302B; --line2:#1C2521;
-  --forest:#3FA88B; --forest2:#339A7D; --brass:#D9A94E; --brass2:#332913;
-  --sky:#5CA7C6; --danger:#D97A4E; --good:#3FA88B;
+  --bg:#06120F; --surf:#0B1C18; --surf2:#0F231E; --surf3:#132A24;
+  --ink:#E4EFEA; --ink2:#B6C9C1; --muted:#95ABA3; --faint:#82998F;
+  --sobre-acento:#06120F;
+  --line:#1C3830; --line2:#15302A;
+  --forest:#4FD1A5; --forest2:#3DBB91; --brass:#D9A94E; --brass2:#2E2814;
+  --sky:#5CB8D6; --danger:#E58A5C; --good:#4FD1A5;
+  --lima:#C8F169;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
+  --vidrio:rgba(11,28,24,.62); --vidrio-borde:rgba(79,209,165,.16);
+  --topo:rgba(79,209,165,.075);
 }
 
 /* Las barras de desplazamiento las dibuja el navegador, no la página, y sin

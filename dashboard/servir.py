@@ -33,4 +33,15 @@ class Limpio(http.server.SimpleHTTPRequestHandler):
 puerto = int(sys.argv[1]) if len(sys.argv) > 1 else 8899
 h = functools.partial(Limpio, directory=RAIZ)
 print(f"http://127.0.0.1:{puerto}")
-http.server.ThreadingHTTPServer(("127.0.0.1", puerto), h).serve_forever()
+
+
+class Servidor(http.server.ThreadingHTTPServer):
+    """La cola por defecto admite 5 conexiones pendientes y en Windows las que
+    sobran se rechazan (ERR_CONNECTION_REFUSED). Una vista abre una docena a la
+    vez —fuentes, estilos, scripts de la vista, datos, la textura—, y la suite
+    fallaba de vez en cuando por un archivo que el servidor ni atendió."""
+    request_queue_size = 128
+    daemon_threads = True
+
+
+Servidor(("127.0.0.1", puerto), h).serve_forever()

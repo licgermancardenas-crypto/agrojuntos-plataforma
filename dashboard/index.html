@@ -12,8 +12,8 @@
 <link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
-<link rel="stylesheet" href="/tokens.css?v=be4f7fcc">
-<link rel="stylesheet" href="/styles.css?v=34c779ab">
+<link rel="stylesheet" href="/tokens.css?v=f9959e2c">
+<link rel="stylesheet" href="/styles.css?v=e7e9383c">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -52,8 +52,12 @@ var VISTA_JS = {
 <script>
 /* El tema se aplica antes de pintar. Si esto viviera en app.js, la página
    aparecería un instante en claro antes de volverse oscura. */
-(function(){try{var t=localStorage.getItem("tema");
-if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();
+/* Oscuro por defecto. Una elección guardada manda: claro u oscuro fijos, o
+   «auto», que sigue al sistema (prefers-color-scheme). Sin elección guardada
+   —la primera visita— es oscuro, decida lo que decida el sistema. */
+(function(){var t=null;try{t=localStorage.getItem("tema");}catch(e){}
+if(t==="light")document.documentElement.dataset.theme="light";
+else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
 /* La vista del enlace también se decide antes de pintar. El HTML trae el
    resumen visible y app.js —275 KB al pie— recién cambia a la vista pedida
    cuando termina de cargar: quien abría «#productos» veía primero el resumen,
@@ -1063,6 +1067,6 @@ function esqVista() {
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=b04c95ca"></script>
 <script src="/formato.js?v=e66eb3ac"></script>
-<script src="/app.js?v=53d03821"></script>
+<script src="/app.js?v=ef0dd685"></script>
 </body>
 </html>

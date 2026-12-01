@@ -2489,7 +2489,11 @@ with sync_playwright() as pw:
     # Territorio y centro son dos capas distintas y la tabla las une: si la
     # columna de centro llega vacia, la union se perdio en el JSON.
     pg.evaluate("() => location.hash = '#territorios'")
-    pg.wait_for_selector("#tTerritorios tbody tr")
+    # Filas de verdad, no las del esqueleto: desde la carga por vista el
+    # código de la vista llega un momento después que la sección.
+    pg.wait_for_function(
+        "() => { const f = document.querySelectorAll('#tTerritorios tbody tr');"
+        " return f.length > 0 && [...f].every(r => r.children.length > 9); }")
     centros = pg.eval_on_selector_all(
         "#tTerritorios tbody tr", "f => f.map(r => r.children[9].textContent.trim())")
     con = [c for c in centros if c and c != "\u2014"]

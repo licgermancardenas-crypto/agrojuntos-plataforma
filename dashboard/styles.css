@@ -882,3 +882,26 @@ header.top{background:var(--surf); border:1px solid var(--line);
     margin-right:var(--e-sm); font-weight:400}
   #nav .grupo a.on::before{color:var(--forest)}
 }
+
+/* ------------------------------------------------------ movimiento (V2) -- */
+/* Portado de Pulso Energético (MIT, mismo autor): todo es transform y
+   opacity —no mueve el layout, no suma CLS— y todo se apaga con
+   prefers-reduced-motion. Duraciones y curvas, de los tokens. */
+
+/* Las barras crecen desde la izquierda al llegar el dato. */
+@keyframes crece{from{transform:scaleX(0)}}
+.bt i,.ftrack i{transform-origin:left center;
+  animation:crece var(--dur-lenta) var(--curva-entrada) both}
+
+/* Al cambiar de vista, el contenido entra escalonado. No en la primera
+   carga: ahí el contenido tiene que estar a la vista cuanto antes (LCP). */
+@keyframes entra{from{opacity:0; transform:translateY(6px)}}
+.view.entra > *{animation:entra var(--dur-media) var(--curva-entrada) both}
+.view.entra > :nth-child(2){animation-delay:40ms}
+.view.entra > :nth-child(3){animation-delay:80ms}
+.view.entra > :nth-child(4){animation-delay:120ms}
+.view.entra > :nth-child(n+5){animation-delay:160ms}
+
+@media (prefers-reduced-motion:reduce){
+  .bt i,.ftrack i,.view.entra > *{animation:none}
+}

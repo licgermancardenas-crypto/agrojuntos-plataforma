@@ -1534,6 +1534,61 @@ function quitarVistaInicial() {
   if (vi) vi.parentNode.removeChild(vi);
 }
 
+/* ------------------------------------------------------------- conteo -- */
+/* Las cifras de una parrilla de KPI suben desde cero la primera vez que se
+   llenan, desacelerando (portado de Pulso Energético). Solo cambia el número;
+   prefijo, sufijo, decimales y separadores quedan como los escribió el
+   formateador, y al terminar el texto es exactamente el original. Mientras
+   cuenta, `aria-label` lleva la cifra final.
+
+   No cuenta con prefers-reduced-motion, ni en navegadores automatizados
+   (navigator.webdriver): las verificaciones leen cifras y tienen que leer la
+   final, no una a medio camino. */
+var CONTEO_OK = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) &&
+                !navigator.webdriver;
+
+function contar(v) {
+  if (v.childNodes.length !== 1 || v.firstChild.nodeType !== 3) return;
+  var final = v.textContent;
+  var m = /(\d[\d,]*(?:\.\d+)?)/.exec(final);
+  if (!m) return;
+  var num = +m[1].replace(/,/g, "");
+  if (!isFinite(num) || num === 0) return;
+  var dec = (m[1].split(".")[1] || "").length;
+  var antes = final.slice(0, m.index), despues = final.slice(m.index + m[1].length);
+  var dur = parseFloat(css("--dur-cuenta")) || 800, t0 = null;
+  v.setAttribute("aria-label", final);
+  function paso(ahora) {
+    if (t0 === null) t0 = ahora;
+    var s = Math.min(1, (ahora - t0) / dur);
+    if (s < 1) {
+      var x = num * (1 - Math.pow(1 - s, 3));
+      var txt = nf(x, dec);
+      if (m[1].indexOf(",") < 0) txt = txt.replace(/,/g, "");
+      v.textContent = antes + txt + despues;
+      requestAnimationFrame(paso);
+    } else {
+      v.textContent = final;
+      v.removeAttribute("aria-label");
+    }
+  }
+  requestAnimationFrame(paso);
+}
+
+if (CONTEO_OK && window.MutationObserver) {
+  new MutationObserver(function (muts) {
+    muts.forEach(function (mu) {
+      var k = mu.target;
+      if (!k.classList || !k.classList.contains("kpis") || k.dataset.contado) return;
+      if (k.querySelector(".skel, .sk")) return;
+      var sec = k.closest(".view");
+      if (sec && !sec.classList.contains("on")) return;
+      k.dataset.contado = "1";
+      k.querySelectorAll(".v").forEach(contar);
+    });
+  }).observe(document.getElementById("vistas") || document.body, { childList: true, subtree: true });
+}
+
 /* ---------------------------------------------------- carga por vista -- */
 /* El código de cada vista vive en vistas/<vista>.js y se baja la primera vez
    que se abre esa vista. app.js tiene lo común —router, formato, tablas,
@@ -1617,6 +1672,7 @@ function vistaVisible(id) {
   return !!v && v.classList.contains("on");
 }
 
+var YA_ENTRO = false;
 function ir(hash) {
   /* Los filtros viajan tras «?» dentro del hash y no forman parte de la ruta:
      se apartan antes de decidir qué vista se abre. */
@@ -1654,7 +1710,15 @@ function ir(hash) {
   if (id === "estacionalidad") id = "canasta";
   if (!document.getElementById("v-" + id)) id = "resumen";
   document.querySelectorAll(".view").forEach(function (v) {
-    v.classList.toggle("on", v.id === "v-" + id); });
+    var era = v.classList.contains("on");
+    v.classList.toggle("on", v.id === "v-" + id);
+    /* Entrada escalonada al cambiar de vista; no en la primera (ver CSS). */
+    if (v.id === "v-" + id && !era && YA_ENTRO) {
+      v.classList.remove("entra"); void v.offsetWidth; v.classList.add("entra");
+      setTimeout(function () { v.classList.remove("entra"); }, 700);
+    }
+  });
+  YA_ENTRO = true;
   /* La regla que el <head> puso para pintar de entrada la vista del enlace ya
      no hace falta: desde aquí las clases mandan. */
   quitarVistaInicial();

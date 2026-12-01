@@ -492,6 +492,7 @@ var FILTROS = {
   precios: [{ id: "fPreProd", p: "producto", tipo: "select" }],
   productos: [{ id: "fProDep", p: "dep", tipo: "select" }],
   expansion: [{ id: "fUmbral", p: "h", tipo: "chips", attr: "u" }],
+  exportacion: [{ id: "expAnio", p: "anio", tipo: "select" }],
   departamentos: [{ id: "fDeptoOrden", p: "orden", tipo: "chips", attr: "o" }],
   registro: [
     { id: "regQ", p: "q", tipo: "campo" },
@@ -581,6 +582,12 @@ function escribirURL() {
   lista.forEach(function (f) {
     var v = leerFiltro(f);
     if (!v || v === POR_DEFECTO[f.p]) return;
+    /* Un desplegable en la opción que el sitio eligió al llenarlo —la marcada
+       con `selected`— está en su valor por defecto y tampoco se escribe: el
+       año de Exportación cambia cada temporada y no hay que fijarlo aquí. */
+    var el = document.getElementById(f.id);
+    if (f.tipo === "select" && el && el.selectedOptions && el.selectedOptions[0] &&
+        el.selectedOptions[0].defaultSelected) return;
     partes.push(encodeURIComponent(f.p) + "=" + encodeURIComponent(v));
   });
   var nuevo = "#" + act.ruta + (partes.length ? "?" + partes.join("&") : "");
@@ -608,7 +615,8 @@ var LISTA_LA_VISTA = {
   expansion: "#fUmbral .chip",
   departamentos: "#fDeptoOrden .chip",
   canasta: "#fCanDep option",
-  precios: "#fPreProd option"
+  precios: "#fPreProd option",
+  exportacion: "#expAnio option"
 };
 
 function aplicarDesdeURL(vista, params) {
@@ -627,6 +635,39 @@ function aplicarDesdeURL(vista, params) {
   if (señal) cuandoExista(document.body, señal, poner);
   else poner();
 }
+
+/* Vuelve los filtros de una vista a su estado inicial, con la misma lista que
+   usa la dirección: el campo vacío, el desplegable en su opción por defecto
+   y las fichas en la de por defecto. Cada control avisa con su evento, de modo
+   que la vista se repinta como si el lector lo hubiera hecho a mano. */
+function limpiarFiltros(vista) {
+  (FILTROS[vista] || []).forEach(function (f) {
+    var el = document.getElementById(f.id);
+    if (!el) return;
+    if (f.tipo === "campo") {
+      if (!el.value) return;
+      el.value = "";
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (f.tipo === "select") {
+      var def = [].filter.call(el.options, function (o) { return o.defaultSelected; })[0] ||
+                el.options[0];
+      if (!def || el.value === def.value) return;
+      el.value = def.value;
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      var valor = POR_DEFECTO[f.p];
+      var b = valor !== undefined
+        ? el.querySelector("[data-" + f.attr + '="' + valor + '"]')
+        : el.querySelector("button");
+      if (b && b.getAttribute("aria-pressed") !== "true") b.click();
+    }
+  });
+  setTimeout(escribirURL, 0);
+}
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-limpiar]");
+  if (b) limpiarFiltros(b.dataset.limpiar);
+});
 
 /* Un solo oyente en la raíz en vez de uno por control: los chips y las opciones
    de los desplegables se crean después, y un oyente puesto al arrancar no los

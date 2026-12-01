@@ -403,7 +403,8 @@ input[type="search"]{min-width:250px; flex:1}
    42px y llenos 165, y en el teléfono eso mandaba las fichas de al lado a la
    línea siguiente cuando llegaba el dato. Cada uno mide lo que mide lleno. */
 #fDepto{width:161px} #fCanDep,#fProDep{width:164px} #fPreProd{width:286px}
-#fDepto,#fCanDep,#fProDep,#fPreProd{max-width:100%}
+#fReg{width:159px} #fTer{width:318px}
+#fDepto,#fCanDep,#fProDep,#fPreProd,#fReg,#fTer{max-width:100%}
 input[type="search"]::placeholder{color:var(--faint)}
 .count{font-variant-numeric:tabular-nums; font-size:var(--t-apoyo);
   color:var(--muted); margin-left:auto; white-space:nowrap}

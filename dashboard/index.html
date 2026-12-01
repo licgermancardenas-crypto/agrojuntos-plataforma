@@ -13,7 +13,7 @@
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
 <link rel="stylesheet" href="/tokens.css?v=be4f7fcc">
-<link rel="stylesheet" href="/styles.css?v=db9e6710">
+<link rel="stylesheet" href="/styles.css?v=968bc75c">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -340,6 +340,7 @@ function esqVista() {
              autocomplete="off" spellcheck="false">
       <select id="fReg" aria-label="Filtrar por región"><option value="">Todas las regiones</option></select>
       <select id="fTer" aria-label="Filtrar por territorio de venta"><option value="">Todos los territorios</option></select>
+      <button type="button" class="pbtn" data-limpiar="empresas">Limpiar filtros</button>
       <span class="count" id="cCount" role="status" aria-live="polite" data-sk="1" data-sk-ancho="102"></span>
     </div>
     <div class="filters" style="border-top:0">
@@ -1029,6 +1030,6 @@ function esqVista() {
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=4baf5a2c"></script>
 <script src="/formato.js?v=e66eb3ac"></script>
-<script src="/app.js?v=f3875972"></script>
+<script src="/app.js?v=bf15a6c7"></script>
 </body>
 </html>

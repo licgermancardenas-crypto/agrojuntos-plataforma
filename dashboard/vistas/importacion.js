@@ -14,6 +14,8 @@ function vistaImportacion() {
 
 function pintarImportacion(D) {
     var m = D.meta, SEM = m.semanas;
+    /* `hasta` es el último día de la ventana medida de aduanas. */
+    ponerCorte("importacion", m.hasta);
     var conM = D.cats.filter(function (c) { return c.lineas > 0; });
     var mayor = conM.slice().sort(function (a, b) { return b.fob - a.fob; })[0];
 

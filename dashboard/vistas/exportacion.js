@@ -138,6 +138,74 @@ function vistaExportacion() {
     }).catch(fallo);
 }
 
+/* Las tres cifras del puente. La oficial y la que suma los capítulos que la
+   plataforma no cuenta como agro vienen de contrastar a mano contra MIDAGRI
+   (ver docs/oleada-v1.md); la medida sale del archivo. El puente solo
+   muestra cifras que reconcilian entre sí: nada de desglose por capítulo. */
+var PUENTE_EXP = { anio: "2025", oficial: 15013, con_no_agro: 15206 };
+
+/* Tres puntos sobre un eje recortado —no empieza en cero, y lo dice—, con la
+   diferencia entre cada par de puntos seguidos. */
+function pintarPuente(el, medido) {
+  if (!medido) { el.innerHTML = ""; return; }
+  var P = [
+    { n: "Medido aquí", v: medido, c: "var(--forest)" },
+    { n: "Oficial MIDAGRI", v: PUENTE_EXP.oficial, c: "var(--ink2)" },
+    { n: "Con capítulos no agro", v: PUENTE_EXP.con_no_agro, c: "var(--lima)" }
+  ];
+  /* El eje va de 100 por debajo del menor a 100 por encima del mayor, en
+     múltiplos de 100: 14,600 a 15,400 para las cifras de 2025. */
+  /* Se dibuja al ancho real de la caja, sin escalar: en un teléfono el texto
+     mide lo mismo que en escritorio. Los nombres de los extremos van en una
+     segunda fila para no pisarse con el del medio. */
+  var W = Math.max(280, el.clientWidth || 640), izq = 22, der = 22, y = 62;
+  /* Angosto: los tres nombres en tres filas, y el eje sin el margen de 100 a
+     cada lado, para que las cifras no se toquen. */
+  var angosto = W < 520, H = angosto ? 146 : 128, margen = angosto ? 0 : 100;
+  var lo = Math.floor(P[0].v / 100) * 100 - margen;
+  var hi = Math.ceil(P[2].v / 100) * 100 + margen;
+  function X(v) { return izq + (W - izq - der) * (v - lo) / (hi - lo); }
+  /* Una marca cada 100, con rótulo solo donde entra (unos 48px por rótulo). */
+  var paso = 100;
+  while ((W - izq - der) * paso / (hi - lo) < 48) paso += 100;
+  var marcas = "";
+  for (var t = lo; t <= hi; t += 100) {
+    marcas += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (y - 4) + '" y2="' + (y + 4) +
+      '" class="pt-marca"/>' + ((t - lo) % paso === 0
+        ? '<text x="' + X(t) + '" y="' + (y + 20) + '" class="pt-eje">' + nf(t) + "</text>"
+        : "");
+  }
+  var dif = "";
+  for (var i = 1; i < P.length; i++) {
+    var a = X(P[i - 1].v), b = X(P[i].v), d = P[i].v - P[i - 1].v;
+    dif += '<path d="M' + a + " " + (y - 30) + " C" + a + " " + (y - 46) + " " + b + " " +
+      (y - 46) + " " + b + " " + (y - 30) + '" class="pt-arco"/>' +
+      '<text x="' + (a + b) / 2 + '" y="' + (y - 44) + '" class="pt-dif">' +
+      (d >= 0 ? "+" : "−") + nf(Math.abs(d)) + "</text>";
+  }
+  var pts = P.map(function (p, i) {
+    var ancla = i === 0 ? "start" : i === P.length - 1 ? "end" : "middle";
+    var dx = i === 0 ? -6 : i === P.length - 1 ? 6 : 0;
+    return '<circle cx="' + X(p.v) + '" cy="' + y + '" r="6" style="fill:' + p.c + '"/>' +
+      '<text x="' + (X(p.v) + dx) + '" y="' + (y - 14) + '" class="pt-v" style="fill:' + p.c +
+      ';text-anchor:' + ancla + '">' + nf(p.v) + "</text>" +
+      '<text x="' + (X(p.v) + dx) + '" y="' + (y + (i === 1 ? 38 : angosto ? 38 + 18 * (i === 0 ? 1 : 2) : 56)) +
+      '" class="pt-n" style="text-anchor:' +
+      ancla + '">' + esc(p.n) + "</text>";
+  }).join("");
+  el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H +
+    '" role="img" aria-label="' +
+    esc("Agroexportación " + PUENTE_EXP.anio + ", en millones de US$: medido aquí " +
+        nf(P[0].v) + "; oficial de MIDAGRI " + nf(P[1].v) + " (" +
+        (P[1].v >= P[0].v ? "+" : "−") + nf(Math.abs(P[1].v - P[0].v)) +
+        "); sumando los capítulos que esta plataforma no cuenta como agro, " +
+        nf(P[2].v) + " (" + (P[2].v >= P[1].v ? "+" : "−") +
+        nf(Math.abs(P[2].v - P[1].v)) + " sobre el oficial). Eje recortado de " +
+        nf(lo) + " a " + nf(hi) + ".") + '">' +
+    '<line x1="' + izq + '" x2="' + (W - der) + '" y1="' + y + '" y2="' + y + '" class="pt-linea"/>' +
+    marcas + dif + pts + "</svg>";
+}
+
 function pintarExportacion() {
   var y = EXPQ.anio, yoy = EXPM.yoy;
 
@@ -172,22 +240,26 @@ function pintarExportacion() {
   // El total no coincide con el oficial y hay que decirlo donde se lee la
   // cifra, no en una nota al pie: es la diferencia entre publicar una
   // medición y publicarla como si fuera la estadística del país.
-  var _ofi = 15013, _a = "2025";
+  var _a = PUENTE_EXP.anio;
   var _nuestro = EXPM.por_anio[_a] ? EXPM.por_anio[_a].fob / 1e6 : 0;
+  var _ofi = PUENTE_EXP.oficial;
+  ponerCorte("exportacion", EXPM.ultimo_registro);
+  document.getElementById("expHallazgo").innerHTML = _nuestro ?
+    "Esta plataforma mide <b>" + usd(_nuestro * 1e6) + "</b> de agroexportación en " +
+    _a + ", un " + nf(Math.abs(100 * (_nuestro - _ofi) / _ofi), 1) + "% " +
+    (_nuestro < _ofi ? "menos" : "más") + " que los <b>" + usd(_ofi * 1e6) +
+    "</b> que publica MIDAGRI." : "";
+  pintarPuente(document.getElementById("expPuente"), _nuestro);
   document.getElementById("expAviso").innerHTML = _nuestro ?
-    "<span class='h'>Este total no coincide con el oficial, y por cuánto</span>" +
-    "MIDAGRI publica <b>US$ 15,013 MM</b> de agroexportación para " + _a +
-    " y aquí sale <b>" + usd(_nuestro * 1e6) + "</b>, un <b>" +
-    nf(Math.abs(100 * (_nuestro - _ofi) / _ofi), 0) + "% menos</b>. " +
-    "Contrastarlo contra esa cifra destapó que <b>SUNAT republica cada " +
+    "<span class='h'>Por qué no coincide con el oficial</span>" +
+    "Contrastar el total contra MIDAGRI destapó que <b>SUNAT republica cada " +
     "declaración con el valor rectificado</b>: en " + _a + " el 51% del " +
     "valor estaba repetido entre semanas, y sumarlo contaba varias veces el " +
-    "mismo embarque. Lo que resta está medido y es el universo: faltan " +
-    "capítulos que esta plataforma no cuenta como agro —aceites US$ 802 MM, " +
-    "preparaciones de cereales 308, quinua 181, pisco 167, esencias 141—, y " +
-    "con ellos sumaría <b>US$ 15,206 MM</b>, un 1.3% de la cifra oficial. " +
-    "Los dos mayores que quedan fuera —alimento para animales y " +
-    "preparaciones de carne— son harina de pescado y conservas." : "";
+    "mismo embarque. Lo que resta está medido y es el universo: la diferencia " +
+    "son capítulos que esta plataforma no cuenta como agro —aceites, " +
+    "preparaciones de cereales, quinua, pisco, esencias—. Con ellos, el total " +
+    "pasa la cifra oficial por un " +
+    nf(100 * (PUENTE_EXP.con_no_agro - _ofi) / _ofi, 1) + "%." : "";
 
   expSerie(document.getElementById("expSerie"), EXPM.anios_pedidos);
   document.getElementById("expSerieNota").innerHTML =
@@ -246,16 +318,18 @@ function pintarExpAnio() {
   document.getElementById("expAnioPie").textContent = expPie(y);
 
   barras(document.getElementById("expFamilias"),
-    EXPM.familias.slice(0, 12).map(function (r) {
+    EXPM.familias.slice(0, 5).map(function (r) {
       return { n: r.n, v: r.fob, t: usd(r.fob), p: r.pct };
     }));
-  document.getElementById("expFamEt").textContent = "Acumulado " + rango;
+  document.getElementById("expFamEt").textContent =
+    "Top 5 · FOB acumulado " + rango;
 
   barras(document.getElementById("expDestinos"),
-    EXPM.destinos.slice(0, 12).map(function (r) {
+    EXPM.destinos.slice(0, 5).map(function (r) {
       return { n: pais(r.n), v: r.fob, t: usd(r.fob), p: r.pct };
     }));
-  document.getElementById("expDestEt").textContent = "Acumulado " + rango;
+  document.getElementById("expDestEt").textContent =
+    "Top 5 · FOB acumulado " + rango;
 
   var filas = EXPE.filter(function (e) { return (e.a[y] || 0) > 0; });
   document.getElementById("expTopEt").textContent =
@@ -412,3 +486,17 @@ function pintarAcopio() {
     }
   }).catch(fallo);
 }
+
+/* El puente se dibuja al ancho de su caja: al cambiar el ancho de la ventana
+   se vuelve a dibujar, si la vista está a la vista. */
+(function () {
+  var t = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var el = document.getElementById("expPuente");
+      if (!el || !el.clientWidth || !EXPM || !EXPM.por_anio[PUENTE_EXP.anio]) return;
+      pintarPuente(el, EXPM.por_anio[PUENTE_EXP.anio].fob / 1e6);
+    }, 150);
+  });
+})();

@@ -13,7 +13,7 @@
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
 <link rel="stylesheet" href="/tokens.css?v=f9959e2c">
-<link rel="stylesheet" href="/styles.css?v=e7e9383c">
+<link rel="stylesheet" href="/styles.css?v=3b5a331d">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -29,9 +29,9 @@ var VISTA_JS = {
   empresa: "/vistas/empresa.js?v=19607ebc",
   empresas: "/vistas/empresas.js?v=3a8b1212",
   expansion: "/vistas/expansion.js?v=2f4f0008",
-  exportacion: "/vistas/exportacion.js?v=f4d23eff",
+  exportacion: "/vistas/exportacion.js?v=f1dace20",
   fichas: "/vistas/fichas.js?v=baf5736b",
-  importacion: "/vistas/importacion.js?v=ded0fd9a",
+  importacion: "/vistas/importacion.js?v=293f5230",
   logistica: "/vistas/logistica.js?v=90a05285",
   metodo: "/vistas/metodo.js?v=117b5e4a",
   precios: "/vistas/precios.js?v=152ca28e",
@@ -227,7 +227,9 @@ function esqVista() {
     <h1>AgroJuntos<span class="marca-resto"> · Inteligencia de mercado</span></h1>
     <span>Mercado peruano de insumos agrícolas, sobre fuentes oficiales</span>
   </div>
-  <span class="upd" id="upd"></span>
+  <span class="corte" id="corte" title="Fecha del último registro de los datos de esta vista">
+    <span class="eyebrow">Corte de datos</span>
+    <span class="corte-v" id="corteV" data-pendiente>pendiente</span></span>
   <div class="periodo" id="fPeriodo" role="group"
        aria-label="Periodo de las cifras de comercio exterior">
     <span class="pl">Cifras</span>
@@ -292,7 +294,23 @@ function esqVista() {
 <main id="vistas" tabindex="-1">
 <!-- ------------------------------------------------------------ resumen -->
 <section class="view on" id="v-resumen">
-  <div class="kpis jer" id="kpis" data-sk="6"></div>
+  <div class="vcab">
+    <span class="eyebrow">Mercado · Resumen</span>
+    <p class="hallazgo" id="resHallazgo" data-sk="1" data-sk-alto="56" data-sk-alto-movil="76"></p>
+  </div>
+  <div class="res-top">
+    <div class="kpis jer" id="kpis" data-sk="6"></div>
+    <div class="card res-mapa">
+      <div class="h"><h3>El SAM sobre el mapa</h3>
+        <span class="eyebrow">Por departamento</span></div>
+      <div class="b pendiente-mapa" role="note">
+        <p><b>Mapa pendiente.</b> Las burbujas del SAM por departamento llegan
+        con la capa nueva del atlas. Mientras tanto, las cifras por
+        departamento están en la tabla de abajo y el mapa completo en
+        <a class="vermapa" href="/mapa#peru">el atlas</a>.</p>
+      </div>
+    </div>
+  </div>
 
   <div class="grid2">
     <div class="card">
@@ -427,6 +445,9 @@ function esqVista() {
 
 <!-- -------------------------------------------------------- importacion -->
 <section class="view" id="v-importacion">
+  <div class="tabsg" role="navigation" aria-label="Comercio exterior">
+    <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
+  </div>
   <div class="kpis" id="impKpis" data-sk="4" data-sk-movil="2"></div>
 
   <div class="card" style="margin-top:16px">
@@ -705,6 +726,9 @@ function esqVista() {
 
 <!-- ----------------------------------------------------------- comercio -->
 <section class="view" id="v-comercio">
+  <div class="tabsg" role="navigation" aria-label="Comercio exterior">
+    <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
+  </div>
   <div class="kpis" id="comKpis" data-sk="4" data-sk-movil="2"></div>
 
   <div class="grid2">
@@ -763,6 +787,9 @@ function esqVista() {
 <!-- -------------------------------------------------------- exportación -->
 <!-- ----------------------------------------------------------- registro -->
 <section class="view" id="v-registro">
+  <div class="tabsg" role="navigation" aria-label="Comercio exterior">
+    <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
+  </div>
   <div class="kpis" id="regKpis" data-sk="4" data-sk-movil="2" data-sk-l="s"></div>
 
   <div class="card" style="margin-top:16px">
@@ -824,8 +851,23 @@ function esqVista() {
 <script>esqVista()</script>
 
 <section class="view" id="v-exportacion">
+  <div class="tabsg" role="navigation" aria-label="Comercio exterior">
+    <a href="#comercio">Comercio</a><a href="#importacion">Importación</a><a href="#exportacion">Exportación</a><a href="#registro">Registro</a>
+  </div>
+  <div class="vcab">
+    <span class="eyebrow">Comercio exterior · Exportación</span>
+    <p class="hallazgo" id="expHallazgo" data-sk="1" data-sk-alto="60" data-sk-alto-movil="105"></p>
+  </div>
   <div class="kpis" id="expKpis" data-sk="4" data-sk-movil="2" data-sk-l="2"></div>
-  <div class="note warn" id="expAviso" data-sk="5" data-sk-movil="16"></div>
+  <div class="card puente-card" style="margin-top:16px">
+    <div class="h"><h3>Del total medido al oficial</h3>
+      <span class="eyebrow">Agroexportación 2025 · US$ millones</span></div>
+    <div class="b">
+      <div class="puente" id="expPuente"></div>
+      <p class="pt-nota">Eje recortado: no empieza en cero. Cifras en millones de US$ FOB.</p>
+      <div class="note warn" id="expAviso" data-sk="5" data-sk-alto="139" data-sk-alto-movil="255"></div>
+    </div>
+  </div>
 
   <div class="card">
     <div class="h"><h3>Cinco años de embarques, medidos</h3>
@@ -846,12 +888,12 @@ function esqVista() {
     <div class="card">
       <div class="h"><h3>Qué sale</h3>
         <span class="eyebrow" id="expFamEt">Por familia de producto</span></div>
-      <div class="b"><div class="barras" id="expFamilias" data-sk="12"></div></div>
+      <div class="b"><div class="barras" id="expFamilias" data-sk="5"></div></div>
     </div>
     <div class="card">
       <div class="h"><h3>A dónde va</h3>
         <span class="eyebrow" id="expDestEt">País de destino</span></div>
-      <div class="b"><div class="barras" id="expDestinos" data-sk="12"></div></div>
+      <div class="b"><div class="barras" id="expDestinos" data-sk="5"></div></div>
     </div>
   </div>
 
@@ -1067,6 +1109,6 @@ function esqVista() {
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=b04c95ca"></script>
 <script src="/formato.js?v=e66eb3ac"></script>
-<script src="/app.js?v=ef0dd685"></script>
+<script src="/app.js?v=b2252ab6"></script>
 </body>
 </html>

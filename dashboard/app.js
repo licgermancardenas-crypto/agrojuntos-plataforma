@@ -353,8 +353,6 @@ function tabla(el, cols, filas, opts) {
 function vistaResumen() {
   cargar("resumen").then(function (D) {
     var k = D.kpi;
-    document.getElementById("upd").textContent =
-      nf(k.clientes) + " clientes · " + nf(k.territorios) + " territorios";
 
     document.getElementById("kpis").innerHTML = [
       { v: usd(k.tam), l: "TAM", s: "mercado nacional de insumos" },
@@ -364,7 +362,10 @@ function vistaResumen() {
       { v: nf(k.ha_cosechada / 1e6, 2) + " M", l: "Hectáreas", s: "cosechadas en 2023" },
       { v: nf(k.territorios), l: "Territorios", s: k.territorios_dia + " de un día" }
     ].map(function (x) {
-      return '<div><span class="v">' + x.v + '</span><span class="l">' + x.l +
+      /* El SAM es la cifra que decide: lleva borde y el lima, el único
+         acento de la portada que no es menta. */
+      return '<div' + (x.l === "SAM" ? ' class="clave"' : "") + '><span class="v">' + x.v +
+             '</span><span class="l">' + x.l +
              '</span><span class="s">' + x.s + "</span></div>";
     }).join("");
 
@@ -382,10 +383,16 @@ function vistaResumen() {
     var pico = D.curva.reduce(function (a, b) { return b.pct > a.pct ? b : a; });
     var top4 = D.curva.slice().sort(function (a, b) { return b.pct - a.pct; })
                  .slice(0, 4);
+    var conc = top4.reduce(function (s, x) { return s + x.pct; }, 0);
     document.getElementById("curvaNota").textContent =
       "El pico es " + pico.m + " con " + pct(pico.pct) + " de la demanda anual. " +
-      "Cuatro meses concentran " +
-      pct(top4.reduce(function (s, x) { return s + x.pct; }, 0), 0) + ".";
+      "Cuatro meses concentran " + pct(conc, 0) + ".";
+    /* La frase de hallazgo de la portada sale de los mismos datos que la
+       curva: qué meses concentran la demanda y cuál es el pico. */
+    document.getElementById("resHallazgo").textContent =
+      "La demanda de insumos se concentra " + mesesTexto(D.curva, top4) +
+      ": " + pct(conc, 0) + " del año, con el pico en " + MES_LARGO[pico.m] +
+      " (" + pct(pico.pct) + ").";
 
     tabla(document.getElementById("tRegiones"), [
       { k: "rank", t: "#", f: function (r) { return r.rank; } },
@@ -405,6 +412,46 @@ function vistaResumen() {
     ], D.regiones, { sort: "rank", asc: true });
 
   }).catch(fallo);
+}
+
+/* Mezcla dos colores #RRGGBB: `t` del primero. El canvas no entiende
+   color-mix(), y el teal apagado de las barras sale del acento y la tarjeta
+   del tema, no de un tercer color suelto. */
+function mezclar(a, b, t) {
+  function rgb(h) {
+    h = String(h).trim().replace("#", "");
+    if (h.length === 3) h = h.replace(/./g, "$&$&");
+    return [0, 2, 4].map(function (i) { return parseInt(h.slice(i, i + 2), 16); });
+  }
+  var x = rgb(a), y = rgb(b);
+  return "rgb(" + x.map(function (v, i) {
+    return Math.round(v * t + y[i] * (1 - t)); }).join(",") + ")";
+}
+
+var MES_LARGO = { Ene: "enero", Feb: "febrero", Mar: "marzo", Abr: "abril",
+  May: "mayo", Jun: "junio", Jul: "julio", Ago: "agosto", Set: "setiembre",
+  Sep: "setiembre", Oct: "octubre", Nov: "noviembre", Dic: "diciembre" };
+
+/* «de setiembre a diciembre» si los meses elegidos son seguidos (también
+   cruzando el año: «de noviembre a febrero»); si no, «en marzo, mayo y
+   julio», en orden del calendario. */
+function mesesTexto(curva, elegidos) {
+  var orden = curva.map(function (x) { return x.m; });
+  var idx = elegidos.map(function (x) { return orden.indexOf(x.m); })
+                    .sort(function (a, b) { return a - b; });
+  var n = orden.length, k = idx.length;
+  for (var ini = 0; ini < k; ini++) {
+    var seguidos = true;
+    for (var j = 1; j < k; j++) {
+      if (idx[(ini + j) % k] !== (idx[ini] + j) % n) { seguidos = false; break; }
+    }
+    if (seguidos) {
+      return "de " + MES_LARGO[orden[idx[ini]]] + " a " +
+             MES_LARGO[orden[(idx[ini] + k - 1) % n]];
+    }
+  }
+  var nombres = idx.map(function (i) { return MES_LARGO[orden[i]]; });
+  return "en " + nombres.slice(0, -1).join(", ") + " y " + nombres[nombres.length - 1];
 }
 
 /* Un canvas no se entera de nada. Si se dibuja mientras su sección está oculta,
@@ -440,17 +487,30 @@ function dibujarCurva(curva) {
     ". El pico es " + picoC.m + ", con " + pct(picoC.pct) + ".");
 
   var mx = Math.max.apply(null, curva.map(function (x) { return x.v; }));
-  var pad = 22, bw = (w - pad) / curva.length;
+  /* Arriba queda lugar para el valor de cada barra. */
+  var pad = 22, arriba = 16, bw = (w - pad) / curva.length;
   var orden = curva.slice().sort(function (a, b) { return b.v - a.v; })
                 .slice(0, 4).map(function (x) { return x.m; });
+  /* El pico en lima, los otros meses fuertes en menta, el resto en un teal
+     apagado: el ojo va primero al pico y después a la temporada. */
+  var cLima = css("--lima"), cMenta = css("--forest"),
+      cResto = mezclar(cMenta, css("--surf"), 0.22);
+  var mono = "'IBM Plex Mono','Plex Mono Respaldo',monospace";
 
   curva.forEach(function (x, i) {
-    var bh = (h - pad - 6) * x.v / mx;
-    c.fillStyle = orden.indexOf(x.m) >= 0 ? css("--forest") : css("--line");
-    c.fillRect(pad / 2 + i * bw + 2, h - pad - bh, bw - 4, bh);
+    var bh = (h - pad - arriba - 6) * x.v / mx;
+    var esPico = x.m === picoC.m, fuerte = orden.indexOf(x.m) >= 0;
+    c.fillStyle = esPico ? cLima : fuerte ? cMenta : cResto;
+    var x0 = pad / 2 + i * bw + 2;
+    c.fillRect(x0, h - pad - bh, bw - 4, bh);
+    c.textAlign = "center";
+    /* El valor sobre la barra, en el color de la barra si es de temporada:
+       la unidad (% del año) está en el rótulo de la tarjeta. */
+    c.fillStyle = esPico ? cLima : fuerte ? cMenta : css("--muted");
+    c.font = (bw < 30 ? "9px " : "10px ") + mono;
+    c.fillText(nf(x.pct, 1), x0 + (bw - 4) / 2, h - pad - bh - 5);
     c.fillStyle = css("--muted");
     c.font = "9px 'IBM Plex Sans','Plex Sans Respaldo',sans-serif";
-    c.textAlign = "center";
     c.fillText(x.m, pad / 2 + i * bw + bw / 2, h - 7);
   });
 }
@@ -1529,6 +1589,29 @@ function vistaDeEnlace(href) {
   }, { passive: true });
 });
 
+/* El chip «Corte de datos» del encabezado dice hasta qué fecha llegan los
+   datos de la vista abierta. Solo cuando el archivo trae esa fecha (el último
+   registro de aduanas, por ejemplo); si no, dice «pendiente» —no se inventa
+   una fecha ni se usa la de procesamiento, que no es un corte—. */
+var CORTE = {};
+function ponerCorte(vista, fecha) {
+  CORTE[vista] = fecha;
+  if (vistaVisible(vista)) mostrarCorte(vista);
+}
+function mostrarCorte(vista) {
+  var el = document.getElementById("corteV");
+  if (!el) return;
+  var f = CORTE[vista];
+  if (f) {
+    var p = String(f).slice(0, 10).split("-");
+    el.textContent = p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : f;
+    el.removeAttribute("data-pendiente");
+  } else {
+    el.textContent = "pendiente";
+    el.setAttribute("data-pendiente", "");
+  }
+}
+
 function vistaVisible(id) {
   var v = document.getElementById("v-" + id);
   return !!v && v.classList.contains("on");
@@ -1551,6 +1634,7 @@ function ir(hash) {
       v.classList.toggle("on", v.id === "v-empresa"); });
     quitarVistaInicial();
     marcarCifras("empresa");
+    mostrarCorte("empresa");
     document.querySelectorAll("nav a").forEach(function (a) {
       var act = a.getAttribute("href") === "#empresas";
       a.classList.toggle("on", act);
@@ -1575,7 +1659,9 @@ function ir(hash) {
      no hace falta: desde aquí las clases mandan. */
   quitarVistaInicial();
   marcarCifras(id);
-  document.querySelectorAll("nav a").forEach(function (a) {
+  mostrarCorte(id);
+  /* Menú lateral y pestañas de grupo (Comercio exterior) marcan lo mismo. */
+  document.querySelectorAll("nav a, .tabsg a").forEach(function (a) {
     var activa = a.getAttribute("href") === "#" + id;
     a.classList.toggle("on", activa);
     /* `aria-current` y no solo una clase: el color dice cuál es la vista

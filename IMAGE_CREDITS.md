@@ -28,6 +28,7 @@ del repositorio oficial `google/fonts` y viajan junto a los archivos.
 | `dashboard/portada-relieve.webp` | Relieve del hero de /portada | Versión reducida (520 px, escala de grises) de `data/relieve.jpg`: teselas Terrarium (Tilezen); SRTM y GMTED2010 (USGS), ETOPO1 (NOAA). | Igual que `relieve.jpg`; atribución en el pie de /portada. |
 | `dashboard/og-portada.png` | Imagen Open Graph de /portada | Propia: `scripts/build_og_portada.py` desde `docs/figuras/fig_hero.png` (figura del reporte) y `data/resumen.json`, con Archivo e IBM Plex (OFL). | Obra del proyecto. |
 | Red vial | Capa del atlas | OpenStreetMap, © colaboradores de OpenStreetMap | ODbL 1.0 — la atribución aparece en el pie del atlas. |
+| Mapa base del atlas | Fondo de `/mapa` (MapLibre) | OpenFreeMap: teselas vectoriales OpenMapTiles sobre datos de OpenStreetMap; glifos Noto Sans | Uso libre, también comercial; atribución obligatoria «OpenFreeMap © OpenMapTiles Data from OpenStreetMap» en el control del mapa y en el pie. Datos OSM bajo ODbL 1.0; Noto Sans bajo OFL 1.1. |
 
 ## Herramientas de medición
 
@@ -64,3 +65,28 @@ Descargadas de sus fichas originales el 02/12/2026; todas disponibles, ninguna s
 | Método (/#metodo) | `dashboard/img/modulos/metodo-480.webp`<br>`dashboard/img/modulos/metodo-800.webp` | SHVETS production | [ficha](https://www.pexels.com/photo/a-magnifying-glass-on-a-graphing-paper-and-green-pen-9743042/) | Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria | Lupa y lápiz sobre un cuaderno cuadriculado. | — |
 | Decisiones (/#decisiones) | `dashboard/img/modulos/decisiones-480.webp`<br>`dashboard/img/modulos/decisiones-800.webp` | Mikael Blomkvist | [ficha](https://www.pexels.com/photo/a-group-of-people-with-graphs-and-pie-charts-on-table-6476258/) | Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria | Equipo revisando gráficos y computadoras sobre una mesa. | — |
 <!-- imagenes:fin -->
+
+<!-- puertos:inicio -->
+## Fotos de puertos (atlas)
+
+Las arma `scripts/build_fotos_puertos.py` desde Wikimedia Commons; se muestran en la ficha de cada puerto del atlas con autor, licencia y enlace. Las CC BY-SA se recortaron a 16:10 y reescalaron a 640 px; esa adaptación se publica con la misma licencia.
+
+| Puerto | Archivo | Autor | Licencia | Ficha |
+|---|---|---|---|---|
+| Callao | `dashboard/img/puertos/callao.webp` | GORE Callao | Public domain | https://commons.wikimedia.org/wiki/File:LLEGADA_DEL_BUQUE_MAS_GRANDE_AL_PUERTO_DEL_CALLAO_-_53986264115.jpg |
+| Paita | `dashboard/img/puertos/paita.webp` | U.S. Navy photo by Mass Communication Specialist 2nd Class Eric C. Tretter | Public domain | https://commons.wikimedia.org/wiki/File:US_Navy_110430-N-NY820-273_The_Military_Sealift_Command_hospital_ship_USNS_Comfort_(T-AH_20)_is_anchored_off_Paita,_Peru_during_a_Continuing_Promis.jpg |
+| Salaverry | `dashboard/img/puertos/salaverry.webp` | Spanchrash | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Salaverry.JPG |
+| Matarani | `dashboard/img/puertos/matarani.webp` | Dttejada | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Panoramica_de_Pueblo_Viejo_de_Islay.jpg |
+| Pisco (Gral. San Martín) | `dashboard/img/puertos/pisco.webp` | Diego Delso | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Puerto_de_Paracas,_Per%C3%BA,_2015-07-29,_DD_07.JPG |
+| Chancay | `dashboard/img/puertos/chancay.webp` | Lamder | CC0 | https://commons.wikimedia.org/wiki/File:Juan_Brignardello_Vela_en_el_Puerto_de_Chancay_Al_Culminar_las_Obras-cut.jpg |
+| Chimbote | `dashboard/img/puertos/chimbote.webp` | Stephlu04 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Puerto_Pesquero_de_Chimbote.jpg |
+| Ilo | `dashboard/img/puertos/ilo.webp` | Ciudades | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Malecon_del_Puerto_de_Ilo_en_el_Per%C3%BA_2.jpg |
+| Supe | `dashboard/img/puertos/supe.webp` | Ministerio de la Producción | Public domain | https://commons.wikimedia.org/wiki/File:Supe_Puerto_en_2025.jpg |
+| Huacho | `dashboard/img/puertos/huacho.webp` | Ditafel | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Playa_Chorrillos_de_Huacho.jpg |
+| Talara | `dashboard/img/puertos/talara.webp` | The West Coast Leader, Ltd. | Public domain | https://commons.wikimedia.org/wiki/File:(CCC_No._43,_1929)_-_Nuevo_Muelle_petrolero_de_Talara.png |
+| Eten | `dashboard/img/puertos/eten.webp` | Aleks Clark | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Muelle_de_Puerto_Et%C3%A9n_-_Et%C3%A9n_Puerto_Pier.jpg |
+| Iquitos | `dashboard/img/puertos/iquitos.webp` | M M from Switzerland | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Amazonas,_Iquitos_-_Leticia,_Kolumbien_(11472332073).jpg |
+| Yurimaguas | `dashboard/img/puertos/yurimaguas.webp` | Maurice Chédel | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Cargo-Passenger-Ship_Eduardo_VIII.jpg |
+| Pucallpa | `dashboard/img/puertos/pucallpa.webp` | Nicol Yurimico | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Frontis_del_puerto_N%C2%B0_1_de_Pucallpa.jpg |
+| Puerto Maldonado | `dashboard/img/puertos/puerto-maldonado.webp` | Alet123 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Puerto_Maldonado_Madre_de_Dios_river.jpg |
+<!-- puertos:fin -->

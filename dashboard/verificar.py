@@ -2665,18 +2665,32 @@ with sync_playwright() as pw:
         return _np.asarray(Image.open(_io.BytesIO(
             pg.locator("#map").screenshot())).convert("L"), dtype=float)
 
-    con = _lienzo()
-    pg.click("#tRelieve")
-    pg.wait_for_timeout(900)
-    sin = _lienzo()
-    dif = _np.abs(con - sin)
+    # Con el mapa completo (MapLibre) el lienzo queda oculto: ahí se comprueba
+    # que el interruptor prenda y apague la capa de relieve del mapa. Si el
+    # atlas cayó al lienzo de respaldo, se comparan sus píxeles como antes.
     print(f"\nrelieve")
-    print(f"  aporta sombra en el {100*(dif>2).mean():.0f}% del lienzo")
-    if dif.max() < 5:
-        print("  EL RELIEVE NO LLEGA AL LIENZO")
-        ok = False
-    pg.click("#tRelieve")
-    pg.wait_for_timeout(600)
+    if pg.evaluate("() => !!window.ATLAS_GL"):
+        _v = "() => ATLAS_GL.map.getLayoutProperty('aj-relieve','visibility') || 'visible'"
+        antes = pg.evaluate(_v)
+        pg.click("#tRelieve"); pg.wait_for_timeout(400)
+        despues = pg.evaluate(_v)
+        print(f"  mapa completo: relieve {antes} -> {despues}")
+        if antes != "visible" or despues != "none":
+            print("  EL INTERRUPTOR NO PRENDE Y APAGA EL RELIEVE")
+            ok = False
+        pg.click("#tRelieve"); pg.wait_for_timeout(400)
+    else:
+        con = _lienzo()
+        pg.click("#tRelieve")
+        pg.wait_for_timeout(900)
+        sin = _lienzo()
+        dif = _np.abs(con - sin)
+        print(f"  aporta sombra en el {100*(dif>2).mean():.0f}% del lienzo")
+        if dif.max() < 5:
+            print("  EL RELIEVE NO LLEGA AL LIENZO")
+            ok = False
+        pg.click("#tRelieve")
+        pg.wait_for_timeout(600)
 
     # Cada unidad tiene su propio mapa y su propia direccion. Se comprueba que
     # el enlace recorte de verdad —no que abra el mapa nacional— y que elegir

@@ -323,8 +323,9 @@ for grupo, cont in sorted(perfiles.items()):
 #
 # Los departamentos son la unión de las provincias de geoBoundaries
 # (CC BY 3.0 IGO), igual que en el atlas: ver limites.py. Hasta el 01/12/2026
-# salían de `peru_departamental_simple.geojson`, cuya licencia no se pudo
-# verificar.
+# salían de `peru_departamental_simple.geojson` (juaneladio/peru-geojson,
+# MPL-2.0 declarada, sin procedencia de los polígonos); el proyecto pasó a una
+# sola fuente de límites.
 import limites                                        # noqa: E402
 
 dep_min = limites.departamentos()

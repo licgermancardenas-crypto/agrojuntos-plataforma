@@ -97,7 +97,7 @@ y `datosabiertos.gob.pe` devolvía 418; ambos se sortearon por el CDN de gob.pe.
 
 | Repositorio | Resultado |
 |---|---|
-| `juaneladio/peru-geojson` | 4 GeoJSON: UBIGEO nacional de departamentos, provincias y distritos |
+| `juaneladio/peru-geojson` (MPL-2.0) | 4 GeoJSON: UBIGEO nacional de departamentos, provincias y distritos. El departamental ya no se descarga ni se usa: el proyecto toma sus límites de geoBoundaries (`scripts/limites.py`) |
 | `omarbenites/cropdatape` | solo `cropdatape.rda`, serialización binaria de R. **Requiere R para leerse**; el anuario del MIDAGRI cubre lo mismo con 145 cultivos en vez de 6 |
 | `joseluisq/peru-geojson-datasets` | solo Lima y Callao, pese al nombre. Sin cobertura nacional |
 | `PaulESantos/geoperu` | solo `peru.rda`, misma limitación de formato |

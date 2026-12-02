@@ -4,8 +4,10 @@ geoBoundaries (CC BY 3.0 IGO).
 Antes:
   - el atlas (`mapa.html`, DATA.deps) dibujaba el contorno del WFS del IGN;
   - las vistas previas y el localizador de empresas (`data/geo_min.json`)
-    usaban `peru_departamental_simple.geojson`, un geojson publicado en GitHub.
-Ninguna de las dos licencias se pudo verificar (docs/mapa-fuentes.md).
+    usaban `peru_departamental_simple.geojson` (juaneladio/peru-geojson).
+La licencia del IGN no se pudo verificar; el geojson declara MPL-2.0 pero no
+dice de dónde salen sus polígonos. El proyecto pasó a una sola fuente de
+límites (docs/mapa-fuentes.md).
 
 Ahora los dos salen de las provincias de geoBoundaries PER ADM2 que el atlas
 ya usa (`data/mapa_capas.json` → provs, con su departamento), unidas por

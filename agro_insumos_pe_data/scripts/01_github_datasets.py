@@ -38,6 +38,11 @@ REPOS = [
 ]
 
 
+# El contorno departamental de juaneladio no se usa: el proyecto toma sus
+# límites de geoBoundaries (scripts/limites.py, docs/mapa-fuentes.md).
+EXCLUIDOS = {"peru_departamental_simple.geojson"}
+
+
 def log(msg):
     print(msg, flush=True)
 
@@ -78,7 +83,7 @@ def recorrer(repo, ruta, exts, base, prof=0):
     for item in listar(repo, ruta):
         if item["type"] == "dir" and prof < 2:
             n += recorrer(repo, item["path"], exts, base, prof + 1)
-        elif item["type"] == "file" and item["name"].lower().endswith(exts):
+        elif item["type"] == "file" and item["name"].lower().endswith(exts)                 and item["name"] not in EXCLUIDOS:
             destino = os.path.join(base, item["path"])
             if bajar(item, destino):
                 n += 1

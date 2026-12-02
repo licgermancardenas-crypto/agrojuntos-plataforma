@@ -4,8 +4,9 @@ Una sola fuente para todo el pipeline: las provincias de geoBoundaries PER
 ADM2 (fuente declarada Instituto Geográfico Nacional y OCHA ROLAC, licencia
 CC BY 3.0 IGO, verificada en la API de geoBoundaries el 01/12/2026). Los
 departamentos son la unión de sus provincias. Hasta esa fecha el contorno
-departamental salía del WFS del IGN y las vistas previas de un geojson
-publicado en GitHub; ninguna de las dos licencias se pudo verificar
+departamental salía del WFS del IGN (licencia no verificada) y las vistas
+previas de `juaneladio/peru-geojson` (MPL-2.0 declarada, sin procedencia de
+los polígonos); se decidió una sola fuente con procedencia declarada
 (docs/mapa-fuentes.md).
 
 Lo usan build_mapa_geo.py (atlas) y build_perfiles.py (vistas previas y

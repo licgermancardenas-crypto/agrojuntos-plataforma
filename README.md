@@ -631,7 +631,7 @@ diferencias respecto del vértice anterior, los números pasan de `-80.1234` a
 pesaban los círculos. La capa se decodifica una vez al recibirla, no en cada
 cuadro.
 
-**Actualización (01/12/2026): el contorno departamental ya no sale del IGN.** No se pudo verificar la licencia de su WFS ni la del geojson publicado que usaban las vistas previas, y la regla del sitio es no usar geometría sin licencia verificada. Desde entonces el atlas (`DATA.deps`) y `data/geo_min.json` dibujan la unión por departamento de las provincias de geoBoundaries (CC BY 3.0 IGO, fuente declarada IGN y OCHA ROLAC), con `scripts/contorno_geoboundaries.py`. Ver `docs/mapa-fuentes.md`. Lo que sigue describe cómo era antes.
+**Actualización (01/12/2026): el contorno departamental ya no sale del IGN.** No se pudo verificar la licencia de su WFS; el geojson que usaban las vistas previas (`juaneladio/peru-geojson`) declara MPL-2.0 pero no dice de dónde salen sus polígonos, y el proyecto pasó a una sola fuente de límites con procedencia declarada. Desde entonces el atlas (`DATA.deps`) y `data/geo_min.json` dibujan la unión por departamento de las provincias de geoBoundaries (CC BY 3.0 IGO, fuente declarada IGN y OCHA ROLAC), desde `scripts/limites.py`, que usan también las figuras y láminas impresas. Ver `docs/mapa-fuentes.md`. Lo que sigue describe cómo era antes.
 
 **Los límites vienen del IGN y no del geojson publicado.** El archivo que se
 usaba antes ya venía generalizado por su editor —de ahí el «simple» de su

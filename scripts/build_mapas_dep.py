@@ -11,6 +11,10 @@ import re
 import unicodedata
 
 import geopandas as gpd
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import limites  # noqa: E402  límites de geoBoundaries, ver limites.py
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
@@ -47,9 +51,12 @@ sec = pd.read_csv("out/modelo_v2_sector.csv", encoding="utf-8-sig")
 sec["k"] = sec["dep"].map(key)
 perfil = pd.read_pickle("out/perfil_dep.pkl")
 
-dep_g = gpd.read_file("data/peru_departamental_simple.geojson").to_crs(4326)
+# Límites de geoBoundaries (CC BY 3.0 IGO), ver limites.py.
+
+
+dep_g = limites.departamentos()
 dep_g["k"] = dep_g["NOMBDEP"].map(key)
-prov_g = gpd.read_file("data/peru_provincial_simple.geojson").to_crs(4326)
+prov_g = limites.provincias()
 prov_g["k"] = prov_g["FIRST_NOMB"].map(key)
 
 ASPECT = 1 / np.cos(np.radians(9.2))

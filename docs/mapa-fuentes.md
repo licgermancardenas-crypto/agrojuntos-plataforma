@@ -43,18 +43,38 @@ PMTiles.
 ## Atlas y vistas previas (cambiado el 01/12/2026)
 
 El atlas (`/mapa`, `DATA.deps`) dibujaba el contorno departamental del WFS del
-IGN, y las vistas previas y el localizador de empresas (`data/geo_min.json`)
-usaban `peru_departamental_simple.geojson`, publicado en GitHub. Ninguna de
-las dos licencias se pudo verificar. Desde esta fecha los dos salen de la
-unión por departamento de las provincias de geoBoundaries (CC BY 3.0 IGO),
-con `scripts/contorno_geoboundaries.py`: la misma fuente que el mapa
-multicapa.
+IGN, cuya licencia no se pudo verificar. Las vistas previas y el localizador
+de empresas (`data/geo_min.json`) usaban `peru_departamental_simple.geojson`
+de `juaneladio/peru-geojson`. **Corrección:** ese repositorio sí declara
+licencia —Mozilla Public License 2.0— y una versión anterior de este documento
+decía, sin haberlo consultado, que no se había podido verificar. Su README no
+dice de dónde salen los polígonos (por sus campos, del INEI o del IGN), así
+que no está claro que su autor pudiera licenciarlos.
+
+Por decisión del dueño del proyecto (01/12/2026), todo el proyecto usa una
+sola fuente de límites: las provincias de geoBoundaries (CC BY 3.0 IGO,
+procedencia declarada IGN y OCHA ROLAC) y su unión por departamento, en
+`scripts/limites.py`. `peru_departamental_simple.geojson` se sacó del
+repositorio (`datos/geo/` y la copia cruda de `agro_insumos_pe_data/`) y
+`publicar.py` ya no lo publica.
 
 - Atlas: 21,777 vértices (antes 22,868), misma tolerancia de 222 m; nombres,
   claves y cajas de encuadre recalculadas.
 - `geo_min.json`: 25 departamentos, 42.7 KB, tolerancia de ~2 km.
 - Diferencia visible: el lago Titicaca ya no se pinta como tierra de Puno
   (las provincias de geoBoundaries no lo incluyen).
+- Lo usan también las figuras y láminas impresas: `build_mapas_pdf.py`,
+  `build_laminas_dep.py`, `build_mapas_dep.py`, `build_multiples.py`,
+  `build_figs_nuevas.py`, `build_mapdata.py` y `build_relieve.py` dibujan
+  departamentos (y las tres que lo hacen, provincias) desde `limites.py`.
+- Siguen en `juaneladio/peru-geojson` (MPL-2.0): los **distritos**, porque
+  geoBoundaries no publica ese nivel para Perú (las láminas departamentales
+  los dibujan, y `build_ccpp`, `build_comercio`, `build_empresas` y
+  `build_hubs` los usan para ubicar por Ubigeo), y las provincias que
+  `build_logistica.py` y `build_ruteo.py` usan para asignar puntos: cambiar
+  esa geometría movería cifras publicadas. `limites.py` también lee los
+  nombres del archivo provincial para ubicar cada provincia de geoBoundaries
+  en su departamento; su geometría no se publica.
 - El pipeline ya lo produce así: `build_mapa_geo.py` y `build_perfiles.py`
   toman los límites de `scripts/limites.py` (geoBoundaries + cruce espacial
   para recuperar el departamento; del archivo publicado «simple» solo se

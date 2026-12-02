@@ -32,6 +32,10 @@ import re
 import unicodedata
 
 import geopandas as gpd
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import limites  # noqa: E402  límites de geoBoundaries, ver limites.py
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
@@ -98,9 +102,12 @@ terr = pd.read_csv("out/clusters_territorio.csv", encoding="utf-8-sig")
 v3 = pd.read_csv("out/modelo_v3_departamento.csv", encoding="utf-8-sig")
 DEP_OK = {key(d): d for d in v3["dep"]}
 
-dep_g = gpd.read_file("data/peru_departamental_simple.geojson").to_crs(4326)
+# Límites de geoBoundaries (CC BY 3.0 IGO), ver limites.py.
+
+
+dep_g = limites.departamentos()
 dep_g["k"] = dep_g["NOMBDEP"].map(key)
-prov_g = gpd.read_file("data/peru_provincial_simple.geojson").to_crs(4326)
+prov_g = limites.provincias()
 prov_g["k"] = prov_g["FIRST_NOMB"].map(key)
 prov_g["kp"] = prov_g["NOMBPROV"].map(key)
 prov_g["geometry"] = prov_g.geometry.simplify(0.006, preserve_topology=True)

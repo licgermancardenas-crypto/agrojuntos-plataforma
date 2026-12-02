@@ -15,6 +15,10 @@ import re
 import unicodedata
 
 import geopandas as gpd
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import limites  # noqa: E402  límites de geoBoundaries, ver limites.py
 import pandas as pd
 
 DEC = 3          # ~110 m, plenty for a national overview
@@ -82,7 +86,8 @@ for _, r in mod.iterrows():
     })
 
 # --- department outlines ---------------------------------------------------
-g = gpd.read_file("data/peru_departamental_simple.geojson").to_crs(4326)
+# Límites de geoBoundaries (CC BY 3.0 IGO), ver limites.py.
+g = limites.departamentos()
 g["k"] = g["NOMBDEP"].map(key)
 g["geometry"] = g.geometry.buffer(0).simplify(0.012, preserve_topology=True)
 g = g[g["k"].isin(dep_idx)]

@@ -396,6 +396,12 @@ function vistaResumen() {
 
     prepararMapaResumen(D.regiones);
 
+    /* Lo de arriba (cifras, frase, embudo, curva) ya está pintado. La tabla
+       de 24 regiones va en una tarea aparte: pintarla junto con lo demás
+       hacía una sola tarea de ~240 ms con CPU de teléfono, y un toque en ese
+       momento esperaba a que terminara. Cediendo el turno, el navegador pinta
+       lo de arriba y atiende al lector entre una cosa y la otra. */
+    ceder().then(function () {
     tabla(document.getElementById("tRegiones"), [
       { k: "rank", t: "#", f: function (r) { return r.rank; } },
       { k: "n", t: "Región", l: true, f: function (r) { return esc(r.n); } },
@@ -412,8 +418,17 @@ function vistaResumen() {
           return nf(r.score, 0) + '<span class="mini"><i style="width:' +
                  r.score.toFixed(0) + '%"></i></span>'; } }
     ], D.regiones, { sort: "rank", asc: true });
+    });
 
   }).catch(fallo);
+}
+
+/* Devuelve el turno al navegador: pinta lo pendiente y atiende la entrada
+   antes de seguir. `scheduler.yield` donde existe (mantiene la prioridad de
+   la tarea), un `setTimeout` de 0 donde no. */
+function ceder() {
+  if (window.scheduler && scheduler.yield) return scheduler.yield();
+  return new Promise(function (ok) { setTimeout(ok, 0); });
 }
 
 /* Mezcla dos colores #RRGGBB: `t` del primero. El canvas no entiende
@@ -541,7 +556,13 @@ function dibujarCurva(curva) {
   /* La caja manda en los dos sentidos: el ancho de la tarjeta y el alto que
      le sobra en su fila, nunca menos de 150px. */
   var caja = cv.parentNode;
-  var w = caja.clientWidth, h = Math.max(150, caja.clientHeight);
+  /* El tamaño lo trae el ResizeObserver (TAM_CURVA) y no se mide aquí: leer
+     clientWidth mientras la página se arma obliga a calcular la geometría de
+     toda la página, y en el perfil del teléfono eso era casi todo el costo
+     de la portada (~700 ms de CPU con 4x). Solo si el observador todavía no
+     habló se mide una vez. */
+  var t = TAM_CURVA || { w: caja.clientWidth, h: caja.clientHeight };
+  var w = t.w, h = Math.max(150, t.h);
   if (w <= 0) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = w * dpr; cv.height = h * dpr;
@@ -566,7 +587,9 @@ function dibujarCurva(curva) {
                 .slice(0, 4).map(function (x) { return x.m; });
   /* El pico en lima, los otros meses fuertes en menta, el resto en un teal
      apagado: el ojo va primero al pico y después a la temporada. */
-  var cLima = css("--lima"), cMenta = css("--forest"),
+  /* Los colores se leen una vez: getComputedStyle dentro del bucle forzaba
+     un recálculo de estilos por barra. */
+  var cLima = css("--lima"), cMenta = css("--forest"), cMuted = css("--muted"),
       cResto = mezclar(cMenta, css("--surf"), 0.22);
   var mono = "'IBM Plex Mono','Plex Mono Respaldo',monospace";
 
@@ -579,10 +602,10 @@ function dibujarCurva(curva) {
     c.textAlign = "center";
     /* El valor sobre la barra, en el color de la barra si es de temporada:
        la unidad (% del año) está en el rótulo de la tarjeta. */
-    c.fillStyle = esPico ? cLima : fuerte ? cMenta : css("--muted");
+    c.fillStyle = esPico ? cLima : fuerte ? cMenta : cMuted;
     c.font = (bw < 30 ? "9px " : "10px ") + mono;
     c.fillText(nf(x.pct, 1), x0 + (bw - 4) / 2, h - pad - bh - 5);
-    c.fillStyle = css("--muted");
+    c.fillStyle = cMuted;
     c.font = "9px 'IBM Plex Sans','Plex Sans Respaldo',sans-serif";
     c.fillText(x.m, pad / 2 + i * bw + bw / 2, h - 7);
   });
@@ -952,13 +975,15 @@ function repintarVista(id) {
    —la vista que pasa de oculta a visible, y la barra lateral o el zoom que
    mueven el ancho sin mover la ventana—, y recuerda el último ancho pintado
    para no entrar en bucle consigo mismo. */
-var ANCHO_CURVA = 0;
+var ANCHO_CURVA = 0, TAM_CURVA = null;
 function repintarCurva(forzar) {
   var cv = document.getElementById("curva");
   if (!cv || !cache.resumen) return;
   /* Ancho y alto: la caja de la curva crece con su fila, y un cambio solo de
-     alto también pide repintar. */
-  var w = cv.parentNode.clientWidth, medida = w + "x" + cv.parentNode.clientHeight;
+     alto también pide repintar. Del observador si ya midió; si no, una
+     medición. */
+  var t = TAM_CURVA || { w: cv.parentNode.clientWidth, h: cv.parentNode.clientHeight };
+  var w = t.w, medida = w + "x" + t.h;
   if (!w) return;
   if (!forzar && medida === ANCHO_CURVA) return;
   ANCHO_CURVA = medida;
@@ -969,7 +994,11 @@ alMostrar("resumen", function () { repintarCurva(false); });
 (function observarCurva() {
   var cv = document.getElementById("curva");
   if (!cv || !window.ResizeObserver) return;
-  new ResizeObserver(function () { repintarCurva(false); }).observe(cv.parentNode);
+  new ResizeObserver(function (e) {
+    var r = e[e.length - 1].contentRect;
+    TAM_CURVA = { w: Math.round(r.width), h: Math.round(r.height) };
+    repintarCurva(false);
+  }).observe(cv.parentNode);
 })();
 
 /* Cada unidad del mapa tiene su propia direccion: el mapa de un departamento,

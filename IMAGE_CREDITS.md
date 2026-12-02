@@ -25,6 +25,8 @@ del repositorio oficial `google/fonts` y viajan junto a los archivos.
 | `dashboard/tiles/peru.pmtiles` | Mapa multicapa del Resumen | Provincias y departamentos: geoBoundaries PER ADM2 (IGN, OCHA ROLAC); red vial: OpenStreetMap; SAM y grilla: propios. Detalle en `docs/mapa-fuentes.md`. | CC BY 3.0 IGO (límites) y ODbL 1.0 (vías); atribución en el control (i) del mapa. |
 | Contorno departamental del atlas y de las vistas previas | `DATA.deps` en `mapa.html` y `data/geo_min.json` | Unión por departamento de geoBoundaries PER ADM2 (IGN, OCHA ROLAC), con `scripts/contorno_geoboundaries.py`. | CC BY 3.0 IGO. |
 | Distritos (`peru_distrital_simple.geojson`) | Láminas departamentales impresas y ubicación por Ubigeo en el pipeline | `juaneladio/peru-geojson` en GitHub; geoBoundaries no publica distritos de Perú | Mozilla Public License 2.0 (declarada por el repositorio; no indica de dónde salen los polígonos) |
+| `dashboard/portada-relieve.webp` | Relieve del hero de /portada | Versión reducida (520 px, escala de grises) de `data/relieve.jpg`: teselas Terrarium (Tilezen); SRTM y GMTED2010 (USGS), ETOPO1 (NOAA). | Igual que `relieve.jpg`; atribución en el pie de /portada. |
+| `dashboard/og-portada.png` | Imagen Open Graph de /portada | Propia: `scripts/build_og_portada.py` desde `docs/figuras/fig_hero.png` (figura del reporte) y `data/resumen.json`, con Archivo e IBM Plex (OFL). | Obra del proyecto. |
 | Red vial | Capa del atlas | OpenStreetMap, © colaboradores de OpenStreetMap | ODbL 1.0 — la atribución aparece en el pie del atlas. |
 
 ## Herramientas de medición

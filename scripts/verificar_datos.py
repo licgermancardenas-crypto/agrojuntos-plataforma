@@ -242,7 +242,7 @@ def huellas_de_assets():
     print("\nhuella de los assets")
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         "dashboard")
-    for pagina in ("index.html", "mapa.html", "landing.html"):
+    for pagina in ("index.html", "mapa.html", "landing.html", "portada.html"):
         ruta = os.path.join(base, pagina)
         if not os.path.exists(ruta):
             continue

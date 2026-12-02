@@ -8,7 +8,7 @@
       ]
     },
     {
-      "source": "/(app.js|styles.css|buscador.js|buscador.css|fuentes.css|tokens.css|formato.js|mapa-capas.js|vistas/.*)",
+      "source": "/(app.js|styles.css|buscador.js|buscador.css|fuentes.css|tokens.css|formato.js|mapa-capas.js|portada.css|portada.js|vistas/.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

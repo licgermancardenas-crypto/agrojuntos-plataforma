@@ -1,0 +1,127 @@
+/* Portada (oleada P). Usa los tokens del sitio (tokens.css) y las fuentes
+   propias (fuentes.css); no carga styles.css: es otra página, más liviana. */
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-sans);
+  font-size:var(--t-cuerpo); line-height:1.5; -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:var(--topo);
+  -webkit-mask:url(/topografia.svg) 0 0 / 640px 640px repeat;
+          mask:url(/topografia.svg) 0 0 / 640px 640px repeat}
+a{color:var(--forest)}
+:focus-visible{outline:2px solid var(--forest); outline-offset:2px; border-radius:var(--r-xs)}
+.saltar{position:absolute; left:-9999px; top:8px; z-index:20; background:var(--surf);
+  padding:8px 12px; border:1px solid var(--line); border-radius:var(--r-sm)}
+.saltar:focus{left:12px}
+
+.pt-cab{display:flex; align-items:center; justify-content:space-between; gap:16px;
+  max-width:1200px; margin:0 auto; padding:18px 24px}
+.pt-marca{font-family:var(--f-titulo); font-weight:700; font-size:var(--t-titulo);
+  color:var(--ink); text-decoration:none}
+
+.pt-btn{display:inline-flex; align-items:center; min-height:44px; padding:0 20px;
+  border-radius:var(--r-pill); background:var(--forest); color:var(--sobre-acento);
+  font-weight:600; text-decoration:none; border:1px solid var(--forest);
+  transition:background var(--dur-rapida) var(--curva-estandar)}
+.pt-btn:hover{background:var(--forest2)}
+.pt-btn-sec{background:transparent; color:var(--ink); border-color:var(--line)}
+.pt-btn-sec:hover{background:var(--surf2)}
+
+/* ---------------------------------------------------------------- hero -- */
+.pt-hero{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:32px;
+  align-items:center; max-width:1200px; margin:0 auto; padding:24px 24px 56px}
+.pt-eyebrow,.pt-num{font-family:var(--f-mono); font-size:var(--t-etiqueta);
+  letter-spacing:.16em; text-transform:uppercase; color:var(--forest)}
+.pt-hero h1{font-family:var(--f-titulo); font-size:clamp(30px, 2.2rem + 1.2vw, 50px);
+  line-height:1.08; letter-spacing:-.02em; margin:12px 0 16px; text-wrap:balance}
+.pt-sub{font-size:18px; color:var(--ink2); max-width:52ch; margin:0 0 28px}
+
+/* Las cuatro cifras: ancho y alto fijos desde el HTML (en mono la cifra
+   ocupa lo mismo antes y después de llegar), así que nada salta. */
+/* Dos por fila: «US$ 1,734 MM» en mono no entra en un cuarto de la columna. */
+.pt-cifras{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin:0 0 28px;
+  max-width:560px;
+  background:var(--vidrio-borde); border:1px solid var(--vidrio-borde); border-radius:var(--r-lg);
+  overflow:hidden}
+.pt-cifras > div{background:var(--vidrio); padding:14px 14px 12px; min-width:0}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .pt-cifras{-webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+}
+.pt-cifras dt{font-family:var(--f-mono); font-size:var(--t-etiqueta); letter-spacing:.12em;
+  color:var(--muted)}
+.pt-cifras dd{margin:0}
+.pt-cifra{font-family:var(--f-mono); font-weight:600; font-size:clamp(20px, 1.1rem + .8vw, 28px);
+  color:var(--forest); white-space:nowrap; line-height:1.3; letter-spacing:-.02em}
+.pt-cifras .clave{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--lima) 70%, transparent)}
+.pt-cifras .clave .pt-cifra{color:var(--lima)}
+.pt-nota{font-size:var(--t-menor); color:var(--faint); line-height:1.35}
+.pt-acciones{display:flex; flex-wrap:wrap; gap:12px}
+
+.pt-hero-mapa{margin:0; aspect-ratio:420 / 600; max-height:78vh; justify-self:center; width:100%}
+.pt-hero-mapa svg{width:100%; height:100%; display:block}
+.h-tierra{fill:var(--surf3)}
+/* El relieve aclara la tierra donde hay montaña: sobre el fondo oscuro se
+   lee como luz rasante. En claro, al revés, oscurece. */
+.h-relieve{mix-blend-mode:screen; opacity:.55}
+:root[data-theme="light"] .h-relieve{mix-blend-mode:multiply; opacity:.5}
+.h-dep{fill:none; stroke:color-mix(in srgb, var(--forest) 45%, transparent); stroke-width:.7}
+
+/* ------------------------------------------------------- historia fija -- */
+.pt-historia{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px;
+  max-width:1200px; margin:0 auto; padding:0 24px 80px}
+.pt-figura{position:sticky; top:8vh; height:84vh; order:2}
+.pt-figura svg{width:100%; height:100%; display:block}
+.pt-pasos{order:1}
+.pt-paso{min-height:85vh; display:flex; flex-direction:column; justify-content:center;
+  max-width:46ch; opacity:.35; transition:opacity var(--dur-media) var(--curva-estandar)}
+.pt-paso.activo{opacity:1}
+.pt-paso h2{font-family:var(--f-titulo); font-size:clamp(24px, 1.4rem + .8vw, 34px);
+  line-height:1.15; margin:10px 0 12px; text-wrap:balance}
+.pt-paso p{color:var(--ink2); font-size:17px; margin:0 0 20px}
+.pt-paso .pt-btn{display:inline-flex}
+
+/* Capas de la figura: cada paso muestra la suya. */
+.f-dep{fill:var(--surf3); stroke:var(--line); stroke-width:.8;
+  transition:fill var(--dur-lenta) var(--curva-estandar)}
+.f-burbujas,.f-top,.f-curva{opacity:0; transition:opacity var(--dur-lenta) var(--curva-estandar)}
+.f-bur{fill:color-mix(in srgb, var(--forest) 45%, transparent); stroke:var(--forest); stroke-width:1}
+.f-bur.mayor{fill:color-mix(in srgb, var(--lima) 45%, transparent); stroke:var(--lima)}
+.f-rk{fill:var(--lima)}
+.f-rkt{fill:var(--sobre-acento); font:700 12px var(--f-mono); text-anchor:middle}
+.f-panel{fill:var(--surf); stroke:var(--line)}
+.f-bar{fill:color-mix(in srgb, var(--forest) 22%, var(--surf))}
+.f-bar.fuerte{fill:var(--forest)}
+.f-bar.pico{fill:var(--lima)}
+.f-val{fill:var(--muted); font:11px var(--f-mono); text-anchor:middle}
+.f-val.fuerte{fill:var(--forest)} .f-val.pico{fill:var(--lima)}
+.f-mes{fill:var(--faint); font:11px var(--f-sans); text-anchor:middle}
+
+#ptFig[data-paso="1"] .f-dep{fill:color-mix(in srgb, var(--forest) 30%, var(--surf3))}
+#ptFig[data-paso="2"] .f-burbujas{opacity:1}
+#ptFig[data-paso="3"] .f-curva{opacity:1}
+#ptFig[data-paso="3"] .f-mapa{opacity:.25}
+#ptFig[data-paso="4"] .f-top{opacity:1}
+#ptFig[data-paso="4"] .f-dep.top{fill:color-mix(in srgb, var(--lima) 30%, var(--surf3))}
+
+.pt-pie{max-width:1200px; margin:0 auto; padding:24px; border-top:1px solid var(--line);
+  color:var(--faint); font-size:var(--t-menor)}
+.pt-pie p{margin:0 0 8px; max-width:110ch}
+
+/* Sin datos: las cifras quedan en «—» y se avisa. */
+.sin-datos .pt-sub::after{content:" (Las cifras no se pudieron cargar.)"; color:var(--danger)}
+
+/* ------------------------------------------------------------ teléfono -- */
+@media (max-width:860px){
+  .pt-hero{grid-template-columns:1fr; padding-bottom:32px}
+  .pt-hero-mapa{max-height:46vh}
+  .pt-cifra{font-size:18px}
+  /* La figura queda arriba, fija, y los pasos pasan por debajo sobre una
+     tarjeta: el texto nunca queda encima del mapa sin fondo. */
+  .pt-historia{grid-template-columns:1fr; gap:0}
+  .pt-figura{order:0; top:0; height:48vh; z-index:0; background:var(--bg)}
+  .pt-pasos{order:1; position:relative; z-index:1}
+  .pt-paso{min-height:100vh; justify-content:flex-start; padding-top:4vh; opacity:1}
+  .pt-tarjeta{background:var(--surf); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:16px; box-shadow:var(--shadow)}
+  .pt-tarjeta p:last-child{margin-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }

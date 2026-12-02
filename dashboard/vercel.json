@@ -8,7 +8,7 @@
       ]
     },
     {
-      "source": "/(app.js|styles.css|buscador.js|buscador.css|fuentes.css|tokens.css|formato.js|mapa-capas.js|vistas/.*)",
+      "source": "/(app.js|styles.css|buscador.js|buscador.css|fuentes.css|tokens.css|formato.js|mapa-capas.js|landing.css|vistas/.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/(.*).(jpg|png|svg|woff2)",
+      "source": "/(.*).(jpg|png|svg|woff2|webp)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
       ]

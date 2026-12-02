@@ -1,0 +1,291 @@
+[
+ {
+  "id": "portada",
+  "grupo": null,
+  "modulo": "Portada",
+  "ruta": "/landing",
+  "archivos": [
+   "img/landing/portada-768.webp",
+   "img/landing/portada-1280.webp",
+   "img/landing/portada-1920.webp"
+  ],
+  "autor": "Matthew Mayer",
+  "ficha": "https://www.pexels.com/photo/stunning-landscape-in-arequipa-peru-at-dawn-29756103/",
+  "descarga": "https://images.pexels.com/photos/29756103/pexels-photo-29756103.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Andenes y campos de cultivo de Arequipa al amanecer, con montañas al fondo.",
+  "nota": ""
+ },
+ {
+  "id": "resumen",
+  "grupo": "Mercado",
+  "modulo": "Resumen",
+  "ruta": "/#resumen",
+  "archivos": [
+   "img/modulos/resumen-480.webp",
+   "img/modulos/resumen-800.webp"
+  ],
+  "autor": "Sam McCool",
+  "ficha": "https://www.pexels.com/photo/aerial-view-of-vast-green-farmland-at-sunset-33786597/",
+  "descarga": "https://images.pexels.com/photos/33786597/pexels-photo-33786597.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Vista aérea de campos de cultivo al atardecer.",
+  "nota": ""
+ },
+ {
+  "id": "canasta",
+  "grupo": "Mercado",
+  "modulo": "Canasta",
+  "ruta": "/#canasta",
+  "archivos": [
+   "img/modulos/canasta-480.webp",
+   "img/modulos/canasta-800.webp"
+  ],
+  "autor": "Mariam Antadze",
+  "ficha": "https://www.pexels.com/photo/assorted-beans-placed-in-rows-on-white-fabric-5913170/",
+  "descarga": "https://images.pexels.com/photos/5913170/pexels-photo-5913170.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Granos de distintas variedades ordenados en filas sobre una tela blanca.",
+  "nota": ""
+ },
+ {
+  "id": "precios",
+  "grupo": "Mercado",
+  "modulo": "Precios",
+  "ruta": "/#precios",
+  "archivos": [
+   "img/modulos/precios-480.webp",
+   "img/modulos/precios-800.webp"
+  ],
+  "autor": "Bia Limova",
+  "ficha": "https://www.pexels.com/photo/financial-analysis-with-calculator-and-documents-33175651/",
+  "descarga": "https://images.pexels.com/photos/33175651/pexels-photo-33175651.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Persona revisando documentos con cifras junto a una calculadora.",
+  "nota": ""
+ },
+ {
+  "id": "productos",
+  "grupo": "Mercado",
+  "modulo": "Productos",
+  "ruta": "/#productos",
+  "archivos": [
+   "img/modulos/productos-480.webp",
+   "img/modulos/productos-800.webp"
+  ],
+  "autor": "fabersam (Pixabay)",
+  "ficha": "https://pixabay.com/photos/fertilizer-white-balls-pearls-5201380/",
+  "descarga": "https://cdn.pixabay.com/photo/2020/05/21/15/38/fertilizer-5201380_1280.jpg",
+  "licencia": "Pixabay Content License (pixabay.com/service/license-summary): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Primer plano de gránulos blancos de fertilizante.",
+  "nota": ""
+ },
+ {
+  "id": "departamentos",
+  "grupo": "Mercado",
+  "modulo": "Departamentos",
+  "ruta": "/#departamentos",
+  "archivos": [
+   "img/modulos/departamentos-480.webp",
+   "img/modulos/departamentos-800.webp"
+  ],
+  "autor": "Alexis Eco",
+  "ficha": "https://commons.wikimedia.org/wiki/File:Departamentos_del_Per%C3%BA.svg",
+  "descarga": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Departamentos_del_Per%C3%BA.svg/1280px-Departamentos_del_Per%C3%BA.svg.png",
+  "licencia": "CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0): atribución obligatoria; la adaptación se comparte con la misma licencia",
+  "alt": "Mapa de los departamentos del Perú con sus capitales.",
+  "nota": "Adaptación: rasterizado a PNG por Wikimedia, compuesto sobre fondo claro, recortado a 16:10 y convertido a WebP."
+ },
+ {
+  "id": "territorios",
+  "grupo": "Territorio",
+  "modulo": "Territorios",
+  "ruta": "/#territorios",
+  "archivos": [
+   "img/modulos/territorios-480.webp",
+   "img/modulos/territorios-800.webp"
+  ],
+  "autor": "Viajes con Astro Cartografía",
+  "ficha": "https://unsplash.com/photos/a-river-running-through-a-lush-green-valley-GeIMAtqkFhM",
+  "descarga": "https://images.unsplash.com/photo-1724355198514-6628d3f7b87a?fm=jpg&q=85&w=2000&auto=format&fit=crop",
+  "licencia": "Unsplash License (unsplash.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Río que atraviesa un valle verde entre cerros áridos, en el valle de Supe (Lima).",
+  "nota": "Ubicada por la ficha en Caral, valle de Supe."
+ },
+ {
+  "id": "mapa",
+  "grupo": "Territorio",
+  "modulo": "Mapa",
+  "ruta": "/mapa",
+  "archivos": [
+   "img/modulos/mapa-480.webp",
+   "img/modulos/mapa-800.webp"
+  ],
+  "autor": "Maulucioni (derivada de «South America satellite»)",
+  "ficha": "https://commons.wikimedia.org/wiki/File:Imagen_satelital_de_Per%C3%BA.jpg",
+  "descarga": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Imagen_satelital_de_Per%C3%BA.jpg/1280px-Imagen_satelital_de_Per%C3%BA.jpg",
+  "licencia": "CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0): atribución obligatoria; la adaptación se comparte con la misma licencia",
+  "alt": "Imagen satelital del Perú con el relieve de los Andes y el fondo marino.",
+  "nota": "Adaptación: recortada a 16:10 y convertida a WebP."
+ },
+ {
+  "id": "logistica",
+  "grupo": "Territorio",
+  "modulo": "Logística",
+  "ruta": "/#logistica",
+  "archivos": [
+   "img/modulos/logistica-480.webp",
+   "img/modulos/logistica-800.webp"
+  ],
+  "autor": "Marek Piwnicki",
+  "ficha": "https://www.pexels.com/photo/rural-road-in-rainy-peruvian-countryside-33461179/",
+  "descarga": "https://images.pexels.com/photos/33461179/pexels-photo-33461179.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Camino de tierra en un paisaje rural lluvioso del Perú.",
+  "nota": ""
+ },
+ {
+  "id": "expansion",
+  "grupo": "Territorio",
+  "modulo": "Expansión",
+  "ruta": "/#expansion",
+  "archivos": [
+   "img/modulos/expansion-480.webp",
+   "img/modulos/expansion-800.webp"
+  ],
+  "autor": "Hyukman Kwon",
+  "ficha": "https://www.pexels.com/photo/man-and-woman-talking-and-looking-on-a-field-13212978/",
+  "descarga": "https://images.pexels.com/photos/13212978/pexels-photo-13212978.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Dos personas conversan mientras observan un campo de cultivo.",
+  "nota": ""
+ },
+ {
+  "id": "empresas",
+  "grupo": "Empresas",
+  "modulo": "Directorio",
+  "ruta": "/#empresas",
+  "archivos": [
+   "img/modulos/empresas-480.webp",
+   "img/modulos/empresas-800.webp"
+  ],
+  "autor": "Centre for Ageing Better",
+  "ficha": "https://www.pexels.com/photo/employees-looking-at-the-clipboard-while-standing-near-metal-shelves-13804490/",
+  "descarga": "https://images.pexels.com/photos/13804490/pexels-photo-13804490.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Dos trabajadoras revisan un inventario en un almacén.",
+  "nota": ""
+ },
+ {
+  "id": "fichas",
+  "grupo": "Empresas",
+  "modulo": "Fichas",
+  "ruta": "/#fichas",
+  "archivos": [
+   "img/modulos/fichas-480.webp",
+   "img/modulos/fichas-800.webp"
+  ],
+  "autor": "Miguel González",
+  "ficha": "https://www.pexels.com/photo/a-woman-is-standing-behind-a-counter-in-a-store-28153646/",
+  "descarga": "https://images.pexels.com/photos/28153646/pexels-photo-28153646.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Comerciante detrás del mostrador de una tienda.",
+  "nota": "Tomada en una tienda de Lerma de Villada (México), según la ficha."
+ },
+ {
+  "id": "registro",
+  "grupo": "Empresas",
+  "modulo": "Registro",
+  "ruta": "/#registro",
+  "archivos": [
+   "img/modulos/registro-480.webp",
+   "img/modulos/registro-800.webp"
+  ],
+  "autor": "MART PRODUCTION",
+  "ficha": "https://www.pexels.com/photo/a-businessman-signing-documents-on-a-clipboard-7643734/",
+  "descarga": "https://images.pexels.com/photos/7643734/pexels-photo-7643734.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Persona firmando documentos en un escritorio.",
+  "nota": ""
+ },
+ {
+  "id": "comercio",
+  "grupo": "Comercio exterior",
+  "modulo": "Comercio",
+  "ruta": "/#comercio",
+  "archivos": [
+   "img/modulos/comercio-480.webp",
+   "img/modulos/comercio-800.webp"
+  ],
+  "autor": "Daniel Reynaga",
+  "ficha": "https://www.pexels.com/photo/the-big-port-27744456/",
+  "descarga": "https://images.pexels.com/photos/27744456/pexels-photo-27744456.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Puerto del Callao con grúas y contenedores.",
+  "nota": ""
+ },
+ {
+  "id": "importacion",
+  "grupo": "Comercio exterior",
+  "modulo": "Importación",
+  "ruta": "/#importacion",
+  "archivos": [
+   "img/modulos/importacion-480.webp",
+   "img/modulos/importacion-800.webp"
+  ],
+  "autor": "Jubair Hosen Junet",
+  "ficha": "https://www.pexels.com/photo/workers-loading-sacks-onto-a-truck-outside-warehouse-29948458/",
+  "descarga": "https://images.pexels.com/photos/29948458/pexels-photo-29948458.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Trabajadores cargando sacos en un camión frente a un almacén.",
+  "nota": ""
+ },
+ {
+  "id": "exportacion",
+  "grupo": "Comercio exterior",
+  "modulo": "Exportación",
+  "ruta": "/#exportacion",
+  "archivos": [
+   "img/modulos/exportacion-480.webp",
+   "img/modulos/exportacion-800.webp"
+  ],
+  "autor": "Mark Stebnicki",
+  "ficha": "https://www.pexels.com/photo/top-view-of-containers-with-blueberries-2478276/",
+  "descarga": "https://images.pexels.com/photos/2478276/pexels-photo-2478276.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Cajas apiladas con arándanos, vistas desde arriba.",
+  "nota": ""
+ },
+ {
+  "id": "metodo",
+  "grupo": "Metodología",
+  "modulo": "Método",
+  "ruta": "/#metodo",
+  "archivos": [
+   "img/modulos/metodo-480.webp",
+   "img/modulos/metodo-800.webp"
+  ],
+  "autor": "SHVETS production",
+  "ficha": "https://www.pexels.com/photo/a-magnifying-glass-on-a-graphing-paper-and-green-pen-9743042/",
+  "descarga": "https://images.pexels.com/photos/9743042/pexels-photo-9743042.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Lupa y lápiz sobre un cuaderno cuadriculado.",
+  "nota": ""
+ },
+ {
+  "id": "decisiones",
+  "grupo": "Metodología",
+  "modulo": "Decisiones",
+  "ruta": "/#decisiones",
+  "archivos": [
+   "img/modulos/decisiones-480.webp",
+   "img/modulos/decisiones-800.webp"
+  ],
+  "autor": "Mikael Blomkvist",
+  "ficha": "https://www.pexels.com/photo/a-group-of-people-with-graphs-and-pie-charts-on-table-6476258/",
+  "descarga": "https://images.pexels.com/photos/6476258/pexels-photo-6476258.jpeg?auto=compress&cs=tinysrgb&w=2000",
+  "licencia": "Pexels License (pexels.com/license): uso libre, también comercial; atribución no obligatoria",
+  "alt": "Equipo revisando gráficos y computadoras sobre una mesa.",
+  "nota": ""
+ }
+]

@@ -11,6 +11,10 @@ Ahora los dos salen de las provincias de geoBoundaries PER ADM2 que el atlas
 ya usa (`data/mapa_capas.json` → provs, con su departamento), unidas por
 departamento: la misma fuente que el mapa multicapa (`build_teselas.py`).
 
+El pipeline completo ya produce esto mismo (build_mapa_geo.py y
+build_perfiles.py usan limites.py); este script sirve para rehacerlo desde lo
+ya publicado, sin la carpeta de trabajo del pipeline.
+
 Se conserva el formato de cada archivo —nombre, clave, una lista de anillos
 que se rellenan por separado, y la caja `bb` del atlas— para que ningún
 consumidor cambie. Se guardan solo anillos exteriores (el atlas rellena cada

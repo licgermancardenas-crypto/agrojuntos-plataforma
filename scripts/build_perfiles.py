@@ -320,22 +320,19 @@ for grupo, cont in sorted(perfiles.items()):
 # departamento. Va simplificado a mano gruesa: es un mapa de 300 px donde un
 # vertice cada dos kilometros no se distingue de uno cada doscientos metros, y
 # la diferencia entre uno y otro es todo el peso del archivo.
-import geopandas as gpd
+#
+# Los departamentos son la unión de las provincias de geoBoundaries
+# (CC BY 3.0 IGO), igual que en el atlas: ver limites.py. Hasta el 01/12/2026
+# salían de `peru_departamental_simple.geojson`, cuya licencia no se pudo
+# verificar.
+import limites                                        # noqa: E402
 
-dep_min = gpd.read_file("data/peru_departamental_simple.geojson").to_crs(4326)
-dep_min["geometry"] = dep_min.geometry.buffer(0).simplify(
-    0.02, preserve_topology=True)
+dep_min = limites.departamentos()
+dep_min["geometry"] = dep_min.geometry.simplify(0.02, preserve_topology=True)
 
 
 def anillos_min(g):
-    out = []
-    for poly in (g.geoms if g.geom_type == "MultiPolygon" else [g]):
-        if poly.is_empty:
-            continue
-        c = [[round(x, 2), round(y, 2)] for x, y in poly.exterior.coords]
-        if len(c) >= 4:
-            out.append(c)
-    return out
+    return limites.exteriores(g, 2)
 
 
 geo = [{"n": r["NOMBDEP"], "k": sinac(r["NOMBDEP"]),

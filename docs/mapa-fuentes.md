@@ -55,6 +55,10 @@ multicapa.
 - `geo_min.json`: 25 departamentos, 42.7 KB, tolerancia de ~2 km.
 - Diferencia visible: el lago Titicaca ya no se pinta como tierra de Puno
   (las provincias de geoBoundaries no lo incluyen).
-- `build_mapa_geo.py`, `build_perfiles.py` y `build_atlas_html.py` todavía
-  escriben el contorno viejo cuando se corren: hay que correr
-  `contorno_geoboundaries.py` después.
+- El pipeline ya lo produce así: `build_mapa_geo.py` y `build_perfiles.py`
+  toman los límites de `scripts/limites.py` (geoBoundaries + cruce espacial
+  para recuperar el departamento; del archivo publicado «simple» solo se
+  usan los nombres). `build_atlas_html.py` no toca el contorno. Probado con
+  una carpeta de trabajo de ensayo: la salida coincide anillo por anillo con
+  lo publicado. `contorno_geoboundaries.py` queda para rehacerlo desde lo ya
+  publicado, sin la carpeta de trabajo.

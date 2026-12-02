@@ -156,9 +156,10 @@ build_cartera.py          cruza el padrón con territorios y centros
 build_vial_mapa.py        simplifica la red vial principal para dibujarla
 build_mapa_geo.py         empaqueta las capas para el atlas web
 build_atlas_html.py       compone plantilla + datos en un HTML autónomo
-contorno_geoboundaries.py reemplaza el contorno departamental por geoBoundaries
-                          (correr después de build_mapa_geo, build_perfiles y
-                          build_atlas_html: ellos escriben el contorno viejo)
+limites.py                provincias y departamentos de geoBoundaries (lo usan
+                          build_mapa_geo y build_perfiles)
+contorno_geoboundaries.py rehace el contorno del atlas y geo_min.json desde lo ya
+                          publicado, sin la carpeta de trabajo del pipeline
 build_teselas.py          arma tiles/peru.pmtiles, el mapa multicapa del Resumen
 build_cultivos.py         qué se siembra en cada región, y qué mercado implica
 build_agroexport.py       qué se exporta y por qué aduana sale, desde el manifiesto

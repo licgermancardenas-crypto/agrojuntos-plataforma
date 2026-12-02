@@ -82,3 +82,22 @@ repositorio (`datos/geo/` y la copia cruda de `agro_insumos_pe_data/`) y
   una carpeta de trabajo de ensayo: la salida coincide anillo por anillo con
   lo publicado. `contorno_geoboundaries.py` queda para rehacerlo desde lo ya
   publicado, sin la carpeta de trabajo.
+
+## Atlas sobre MapLibre (02/12/2026)
+
+El atlas (`/mapa`) se dibuja sobre un mapa base completo, como el de Pulso
+Energético, con las capas de AgroJuntos encima. El lienzo anterior queda como
+respaldo: si el navegador no tiene WebGL o MapLibre no carga, el atlas sigue
+igual que antes (también se fuerza con `?nogl`).
+
+| Capa | Fuente | Licencia y atribución |
+|---|---|---|
+| Mapa base (agua, rutas, países, relieve sombreado de fondo) | OpenFreeMap, estilos `dark` y `positron` (teselas vectoriales OpenMapTiles sobre datos de OpenStreetMap) | Uso libre, también comercial, sin clave ni límite de pedidos y sin garantía de servicio (openfreemap.org). Atribución obligatoria «OpenFreeMap © OpenMapTiles Data from OpenStreetMap»: la pone MapLibre en el control de atribución y figura en el pie del atlas. Datos OSM bajo ODbL 1.0. |
+| Relieve (sombreado y 3D) | Teselas Terrarium de AWS (`elevation-tiles-prod`) | Igual que `relieve.jpg`: SRTM y GMTED2010 (USGS), ETOPO1 (NOAA); atribución en el control y en el pie. |
+| Tipografía de rótulos | Noto Sans (glifos servidos por OpenFreeMap) | SIL Open Font License 1.1. |
+| Fotos de puertos | Wikimedia Commons, una por puerto, con `scripts/build_fotos_puertos.py` | Dominio público, CC0, CC BY y CC BY-SA; autor, licencia y enlace en la ficha del puerto y en `IMAGE_CREDITS.md`. |
+
+Del mapa base se ocultan los rótulos de departamentos, ciudades y poblados: las
+ciudades las rotula AgroJuntos (ordenadas por mercado) y las de la base salían
+repetidas al lado. Las vistas «Ir a» (Costa norte, Lima e Ica, Sierra central,
+Sur andino, Selva) son cajas aproximadas de cada zona; no son datos.

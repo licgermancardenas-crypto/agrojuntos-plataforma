@@ -445,6 +445,44 @@ html.embed .navmov{display:none}
 /* Íconos del menú (Lucide, ISC): los mismos que en el panel. */
 .ico{width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:2;
   stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px; margin-right:7px}
+/* ------------------------------------------- mapa completo (MapLibre) -- */
+#mapgl{position:absolute; inset:0; z-index:0}
+.mapwrap.gl #map{display:none}
+.solo-gl{display:none !important}
+.mapwrap.gl .solo-gl{display:flex !important}
+.mapwrap.gl button.solo-gl{display:inline-block !important}
+.mapwrap .tools,.mapwrap .zoom,.mapwrap .legend,.mapwrap .tip{z-index:2}
+#mapgl .maplibregl-ctrl-group{background:var(--surf); border:1px solid var(--line); box-shadow:none}
+:root[data-theme="dark"] #mapgl .maplibregl-ctrl-icon{filter:invert(1) hue-rotate(180deg)}
+#mapgl .maplibregl-ctrl-scale{background:color-mix(in srgb, var(--surf) 80%, transparent);
+  color:var(--ink2); border-color:var(--muted)}
+#mapgl .maplibregl-ctrl-attrib{background:color-mix(in srgb, var(--surf) 85%, transparent);
+  color:var(--muted); font-size:10px}
+#mapgl .maplibregl-ctrl-attrib a{color:var(--muted)}
+/* Marcador que late (portado de Pulso Energético): puertos principales y el
+   punto que pide un módulo. Se apaga con prefers-reduced-motion. */
+.aj-latido{position:relative; width:14px; height:14px; pointer-events:none}
+.aj-latido .aj-centro{position:absolute; inset:3px; border-radius:50%; background:var(--brass);
+  box-shadow:0 0 0 1.5px var(--ink)}
+.aj-latido .aj-anillo{position:absolute; inset:0; border-radius:50%; border:2px solid var(--brass);
+  animation:aj-late 2.4s cubic-bezier(.2,.6,.35,1) infinite}
+.aj-punto .aj-centro{background:var(--lima, #C8F169)}
+.aj-punto .aj-anillo{border-color:var(--lima, #C8F169)}
+@keyframes aj-late{from{transform:scale(.6); opacity:1} to{transform:scale(3.2); opacity:0}}
+@media (prefers-reduced-motion:reduce){ .aj-latido .aj-anillo{animation:none; transform:scale(1.6); opacity:.5} }
+/* Globo con la foto del puerto */
+.aj-globo .maplibregl-popup-content{background:var(--surf); color:var(--ink); border:1px solid var(--line);
+  border-radius:10px; padding:0; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.aj-globo .maplibregl-popup-tip{border-top-color:var(--surf); border-bottom-color:var(--surf)}
+.aj-globo .maplibregl-popup-close-button{color:#fff; font-size:20px; width:28px; height:28px;
+  text-shadow:0 1px 3px rgba(0,0,0,.8); right:2px; top:2px}
+.aj-pfoto img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:var(--line)}
+.aj-ptxt{padding:10px 12px 11px; font-size:13px}
+.aj-ptxt .m{color:var(--muted); font-size:12px; margin-top:2px}
+.aj-cred{margin-top:7px; font-size:10.5px; color:var(--muted); line-height:1.4}
+.aj-cred a{color:var(--muted); text-decoration:underline}
+@media (max-width:700px){ .aj-pfoto img{aspect-ratio:16/8} .aj-ptxt{padding:8px 10px 9px}
+  .mapwrap.con-globo .legend{display:none} }
 </style>
 <script>
 /* El tema se fija antes de pintar: al final del documento, la página aparecería
@@ -631,6 +669,9 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
   </div>
 
   <div class="panel mapwrap" id="mapwrap">
+    <!-- El mapa completo (MapLibre sobre OpenFreeMap). Nace oculto: el lienzo
+         pinta de entrada y este lo reemplaza cuando llega su código. -->
+    <div id="mapgl" role="region" aria-label="Mapa del Perú con el mercado de insumos agrícolas, ciudades, puertos y relieve. La lista de zonas, junto al mapa, tiene los mismos datos ordenados por mercado anual." style="visibility:hidden"></div>
     <canvas id="map" role="img" aria-label="Mapa del Perú con el mercado de insumos agrícolas por zona. La lista de zonas, junto al mapa, tiene los mismos datos ordenados por mercado anual."></canvas>
     <!-- Los controles, agrupados y con nombre. Eran cuatro filas de botones
          iguales encima del mapa, sin decir cuál manda sobre qué: «Mercado» y
@@ -673,6 +714,18 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
             <button id="tRelieve" aria-pressed="true">Relieve</button>
             <button id="tCiudades" aria-pressed="true">Ciudades</button>
             <button id="tPuertos" aria-pressed="true">Puertos</button>
+            <button id="t3d" class="solo-gl" aria-pressed="false" title="Relieve en 3D">3D</button>
+          </div>
+        </div>
+        <div class="cgrp solo-gl">
+          <span class="ct">Ir a</span>
+          <div class="seg" id="vuelos" role="group" aria-label="Vistas predefinidas">
+            <button data-vuelo="peru" aria-pressed="true">Perú</button>
+            <button data-vuelo="norte">Costa norte</button>
+            <button data-vuelo="lima">Lima e Ica</button>
+            <button data-vuelo="centro">Sierra central</button>
+            <button data-vuelo="sur">Sur andino</button>
+            <button data-vuelo="selva">Selva</button>
           </div>
         </div>
       </details>
@@ -716,7 +769,9 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
   <b>Créditos.</b> Límites departamentales y provinciales: geoBoundaries (IGN,
   OCHA ROLAC), CC BY 3.0 IGO. Red vial © colaboradores de OpenStreetMap (ODbL). Relieve:
   teselas de elevación Terrarium (Tilezen); SRTM y GMTED2010 por cortesía del
-  U.S. Geological Survey, ETOPO1 de la NOAA.
+  U.S. Geological Survey, ETOPO1 de la NOAA. Mapa base: OpenFreeMap, © OpenMapTiles,
+  datos © colaboradores de OpenStreetMap (ODbL). Fotos de puertos: Wikimedia
+  Commons; autor y licencia en la ficha de cada puerto.
 </footer>
 </div>
 
@@ -956,6 +1011,7 @@ DEPS.forEach(function(d){ d.r.forEach(function(a){ a.forEach(function(p){
 });});});
 
 function encuadrar(bb){
+  if(GL && GL.activo){ GL.encuadrar(bb); return; }
   /* bb en lon/lat -> ajusta escala y traslación para que quepa con margen */
   var pad=26;
   var x0=px(bb[0]), y0=py(bb[3]), x1=px(bb[2]), y1=py(bb[1]);
@@ -1134,7 +1190,7 @@ function enfocar(tipo, valor, escribirHash){
     if(p){ st.prov=valor; bb=p.bb;
            document.getElementById("fProv").value=String(valor); }
   }
-  if(bb) encuadrar(bb); else view={k:1,tx:0,ty:0};
+  if(bb) encuadrar(bb); else vistaNacional();
   if(escribirHash!==false) escribirUnidad(tipo, valor);
   aplicarFiltros();
 }
@@ -1155,7 +1211,7 @@ function leerUnidad(){
   if(/^#(peru|todo)$/.test(location.hash||"")){
     st.dep=-1; st.ter=-1; st.prov=-1; st.sel=-1;
     reflejarUnidad();
-    view={k:1,tx:0,ty:0};
+    vistaNacional();
     aplicarFiltros();
     return true;
   }
@@ -1569,6 +1625,8 @@ function dibujarCalor(){
 }
 
 function draw(){
+  /* Con el mapa completo (MapLibre) a cargo, dibujar es sincronizarlo. */
+  if(GL && GL.activo){ GL.sync(); return; }
   ctx.clearRect(0,0,W,H);
   var land=tok("--land"), ll=tok("--land-line"), ink=tok("--ink"),
       brass=tok("--brass"), forest=tok("--forest");
@@ -1772,6 +1830,7 @@ cv.addEventListener("wheel",function(e){
   zoomAt(e.clientX-rc.left,e.clientY-rc.top,Math.exp(-e.deltaY*0.0016));
 },{passive:false});
 function zoomAt(mx,my,f){
+  if(GL && GL.activo){ GL.zoom(f); return; }
   var k2=Math.max(1,Math.min(view.k*f,50)); f=k2/view.k;
   view.tx=mx-(mx-view.tx)*f; view.ty=my-(my-view.ty)*f; view.k=k2;
   if(view.k===1){ view.tx=0; view.ty=0; }
@@ -1780,11 +1839,21 @@ function zoomAt(mx,my,f){
 document.getElementById("zin").onclick=function(){ zoomAt(W/2,H/2,1.5); };
 document.getElementById("zout").onclick=function(){ zoomAt(W/2,H/2,1/1.5); };
 document.getElementById("zreset").onclick=function(){
-  view={k:1,tx:0,ty:0}; st.sel=-1; renderDet(); draw(); };
+  vistaNacional(); st.sel=-1; renderDet(); draw(); };
+/* Vuelve a ver el país entero, en el lienzo o en el mapa completo. */
+function vistaNacional(){
+  view={k:1,tx:0,ty:0};
+  if(GL && GL.activo) GL.peru();
+}
 
 /* clic en el mapa: en un hexágono filtra su departamento; con Alt vuelve */
 cv.addEventListener("click",function(e){
   if(drag&&drag.moved) return;
+  clicZona();
+});
+/* Clic en una celda o provincia: aísla su departamento; otro clic, vuelve. Lo
+   usan el lienzo y el mapa completo (que pone st.hov/st.hovP antes). */
+function clicZona(){
   if(st.capa==="territorios"||st.capa==="hubs") return;
   if(st.vista==="pts"||st.vista==="calor"||st.vista==="area") return;
   if(st.vista==="prov"){
@@ -1805,7 +1874,7 @@ cv.addEventListener("click",function(e){
   document.getElementById("fDep").value=String(st.dep);
   encuadrar(DEPS[st.dep].bb);
   aplicarFiltros();
-});
+}
 
 function dentro(pts,x,y){
   var d=false;
@@ -1842,11 +1911,7 @@ function pick(mx,my,cx,cy){
     var ip=pickProv(mx,my);
     if(ip!==st.hovP){ st.hovP=ip; }
     if(ip<0){ hideTip(); return; }
-    var p=PROVS[ip];
-    tip.innerHTML="<b>"+p.n+"</b><div class='m'>"+p.d+"</div><dl>"+
-      "<dt>Mercado anual</dt><dd>"+(p.sam?usd(p.sam):"sin registro")+"</dd>"+
-      "<dt>Clientes</dt><dd>"+nf(p.cli)+"</dd>"+
-      "<dt>Ha cosechadas</dt><dd>"+nf(p.ha)+"</dd></dl>";
+    tip.innerHTML=fichaProv(PROVS[ip]);
     tip.classList.add("on");
     situarTip(cx,cy);
     return;
@@ -1861,8 +1926,21 @@ function pick(mx,my,cx,cy){
   }
   if(found!==st.hov){ st.hov=found; draw(); }
   if(found<0){ hideTip(); return; }
-  var h=HEX[found];
-  tip.innerHTML="<b>"+h[PROV]+"</b><div class='m'>"+h[DEP]+" · "+
+  tip.innerHTML=fichaHex(HEX[found]);
+  tip.classList.add("on");
+  situarTip(cx,cy);
+}
+
+/* Las fichas de una celda y de una provincia: las usan el lienzo y el mapa
+   completo, así que viven aparte. */
+function fichaProv(p){
+  return "<b>"+p.n+"</b><div class='m'>"+p.d+"</div><dl>"+
+    "<dt>Mercado anual</dt><dd>"+(p.sam?usd(p.sam):"sin registro")+"</dd>"+
+    "<dt>Clientes</dt><dd>"+nf(p.cli)+"</dd>"+
+    "<dt>Ha cosechadas</dt><dd>"+nf(p.ha)+"</dd></dl>";
+}
+function fichaHex(h){
+  return "<b>"+h[PROV]+"</b><div class='m'>"+h[DEP]+" · "+
     REG[h[IREG]].charAt(0)+REG[h[IREG]].slice(1).toLowerCase()+"</div><dl>"+
     "<dt>Mercado anual</dt><dd>"+usd(h[SAM]*1000)+"</dd>"+
     "<dt>Clientes</dt><dd>"+nf(h[CLI])+"</dd>"+
@@ -1871,8 +1949,6 @@ function pick(mx,my,cx,cy){
     "<dt>Empresas</dt><dd>"+nf(h[EMP])+"</dd>"+
     "<dt>Agroexportadores</dt><dd>"+nf(h[EXP])+"</dd></dl>"+
     "<div class='m' style='margin:6px 0 0'>Clic para aislar "+h[DEP]+"</div>";
-  tip.classList.add("on");
-  situarTip(cx,cy);
 }
 
 /* La ficha se coloca junto al cursor y se repliega al otro lado cuando no
@@ -2164,7 +2240,9 @@ function aplicarTema(t){
   try{ localStorage.setItem("tema",t); }catch(e){}
   document.querySelectorAll(".tema button").forEach(function(b){
     b.setAttribute("aria-pressed", String(b.dataset.tema===t)); });
-  refresh(); renderLegend(); renderDet(); draw();
+  refresh(); renderLegend(); renderDet();
+  if(GL && GL.activo) GL.tema();
+  draw();
 }
 (function(){
   var g="dark";
@@ -2208,10 +2286,534 @@ function marcarFiltros(){
   if(window.ResizeObserver) new ResizeObserver(marca).observe(L);
 })();
 
+/* ============================================== motor MapLibre (atlas GL) ==
+   El atlas se dibuja sobre un mapa base completo —OpenFreeMap: teselas
+   vectoriales de OpenStreetMap con agua, relieve, rutas y nombres a todos los
+   niveles— con las capas de AgroJuntos encima, como el mapa de Pulso
+   Energético. La lógica no cambia: estado (`st`), filtros (`visible`,
+   `visibleSect`…), colores (`colorHex`, RAMPA, BANDA), lista, detalle,
+   leyenda y direcciones siguen siendo las de siempre; lo único que cambia es
+   quién dibuja.
+
+   El lienzo de siempre queda como respaldo: si el navegador no tiene WebGL o
+   MapLibre no llega, el atlas sigue en canvas y nada se rompe. Si todo llega,
+   el lienzo se oculta y `draw()` pasa a sincronizar este mapa.
+
+   Fuentes y licencias (docs/mapa-fuentes.md): base © OpenMapTiles, datos ©
+   colaboradores de OpenStreetMap (ODbL), servida por OpenFreeMap; relieve,
+   teselas Terrarium (SRTM/GMTED2010 del USGS, ETOPO1 de la NOAA). MapLibre
+   agrega la atribución de la base. */
+var GL = { activo:false };
+(function(){
+  if(/[?&]nogl\b/.test(location.search)) return;           // para comparar
+  try{ var _c=document.createElement("canvas");
+       if(!(_c.getContext("webgl2")||_c.getContext("webgl"))) return; }catch(e){ return; }
+
+  var BASE = { dark:"https://tiles.openfreemap.org/styles/dark",
+               light:"https://tiles.openfreemap.org/styles/positron" };
+  var DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+  var reducido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var map=null, listo=false, firma="", temaCargado="", marcadores=[], punto=null;
+  var hovHex=-1, hovProv=-1;
+
+  /* Vistas predefinidas (como los «vuelos» de Pulso): una zona del país con su
+     inclinación. Las cajas son lon/lat aproximadas de cada región. */
+  var VUELOS = {
+    peru:   { t:"Perú" },
+    norte:  { t:"Costa norte", b:[[-81.4,-9.4],[-77.6,-3.4]], pitch:0 },
+    lima:   { t:"Lima e Ica",  b:[[-77.9,-15.4],[-74.9,-10.3]], pitch:0 },
+    centro: { t:"Sierra central", b:[[-77.6,-13.3],[-73.6,-8.6]], pitch:50, bearing:-15 },
+    sur:    { t:"Sur andino",  b:[[-75.6,-18.4],[-68.6,-13.0]], pitch:45, bearing:10 },
+    selva:  { t:"Selva",       b:[[-78.6,-10.6],[-70.5,-3.0]], pitch:0 }
+  };
+
+  function oscuro(){
+    var t=document.documentElement.dataset.theme;
+    return t ? t==="dark" : !(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+  }
+  function fc(f){ return {type:"FeatureCollection", features:f}; }
+  function bounds(bb){ return [[bb[0],bb[1]],[bb[2],bb[3]]]; }
+  function bbPeru(){
+    var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    DEPS.forEach(function(d){ d.r.forEach(function(a){ a.forEach(function(p){
+      if(p[0]<x0)x0=p[0]; if(p[0]>x1)x1=p[0]; if(p[1]<y0)y0=p[1]; if(p[1]>y1)y1=p[1]; }); }); });
+    return [x0,y0,x1,y1];
+  }
+  function anillo(a){ var r=a.slice(); var p=r[0], q=r[r.length-1];
+    if(p[0]!==q[0]||p[1]!==q[1]) r.push(p); return r; }
+  function anilloPlano(f){ var r=[]; for(var i=0;i<f.length;i+=2) r.push([f[i],f[i+1]]);
+    if(r.length && (r[0][0]!==r[r.length-1][0]||r[0][1]!==r[r.length-1][1])) r.push(r[0]); return r; }
+
+  /* ---------- geometrías fijas, armadas una vez ---------- */
+  var G = {};
+  function geomFijas(){
+    G.deps = fc(DEPS.map(function(d,i){ return {type:"Feature", properties:{i:i, n:d.n},
+      geometry:{type:"MultiPolygon", coordinates:d.r.map(function(a){ return [anillo(a)]; })}}; }));
+    G.hexGeom = HEX.map(function(h){ return {type:"Polygon", coordinates:[anillo(h[VS])]}; });
+    var vias=[];
+    ["1","2","3"].forEach(function(n){ (VIAL.niveles[n]||[]).forEach(function(t){
+      vias.push({type:"Feature", properties:{n:+n}, geometry:{type:"LineString", coordinates:t.map(function(p){ return [p[0],p[1]]; })}}); }); });
+    G.vias = fc(vias);
+    /* Ciudades por importancia: CIU ya viene ordenada. El nivel decide desde
+       qué zoom entra cada una (14, 40, 90 y el resto, como el lienzo). */
+    G.ciu = fc(CIU.map(function(c,o){ return {type:"Feature",
+      properties:{n:c.n, k:c.k, o:o, nivel: o<14?0:(o<40?1:(o<90?2:3))},
+      geometry:{type:"Point", coordinates:[c.lon,c.lat]}}; }));
+    G.pue = fc(PUE.map(function(p){ return {type:"Feature",
+      properties:{n:p.n, tipo:p.tipo, alta:p.rel==="alta"?1:0},
+      geometry:{type:"Point", coordinates:[p.lon,p.lat]}}; }));
+    G.ter = []; G.terLab = [];
+    TER.forEach(function(t,i){
+      t.pts.forEach(function(p){ G.ter.push({i:i, rank:t.rank, c:[p[0],p[1]]}); });
+      G.terLab.push({rank:t.rank, c:[t.lon,t.lat]});
+    });
+  }
+  function geomSect(){
+    if(G.sectGeom || !SPOLY) return;
+    G.sectGeom = SPOLY.map(function(s){ return {type:"MultiPolygon",
+      coordinates:s.r.map(function(f){ return [anilloPlano(f)]; })}; });
+  }
+  function geomProv(){
+    if(G.provGeom || !PROVS) return;
+    G.provGeom = PROVS.map(function(p){ return {type:"MultiPolygon",
+      coordinates:p.r.map(function(a){ return [anillo(a)]; })}; });
+  }
+
+  /* ---------- estilo: base + capas de AgroJuntos ---------- */
+  function primeraEtiqueta(){
+    var ls=map.getStyle().layers;
+    for(var i=0;i<ls.length;i++) if(ls[i].type==="symbol") return ls[i].id;
+    return undefined;
+  }
+  function vacio(){ return fc([]); }
+  /* Rótulos de la base que estorban: departamentos (los dice el selector y
+     se encimaban con los datos) y ciudades y poblados (las ciudades las pone
+     AgroJuntos, ordenadas por mercado; las de la base salían repetidas al
+     lado, «Chiclayo · CHICLAYO»). Quedan países, agua y rutas. */
+  var BASE_OCULTAS=["place_state","place_other","place_suburb","place_village",
+                    "place_town","place_city","place_city_large",
+                    "label_state","label_other","label_village","label_town",
+                    "label_city","label_city_capital"];
+  function capas(){
+    BASE_OCULTAS.forEach(function(id){ if(map.getLayer(id)) map.setLayoutProperty(id,"visibility","none"); });
+    var antes=primeraEtiqueta(), T=function(n){ return tok(n); };
+    var fuente=function(id, data){ map.addSource(id, {type:"geojson", data:data||vacio()}); };
+    map.addSource("aj-dem", {type:"raster-dem", tiles:[DEM], tileSize:256, encoding:"terrarium", maxzoom:12,
+      attribution:"Relieve: Terrarium (SRTM/GMTED2010 USGS, ETOPO1 NOAA)"});
+    map.addLayer({id:"aj-relieve", type:"hillshade", source:"aj-dem",
+      paint:{"hillshade-exaggeration": oscuro()?0.35:0.45,
+             "hillshade-shadow-color": oscuro()?"#000000":"#3d4a40",
+             "hillshade-highlight-color": oscuro()?"#7a8f86":"#ffffff",
+             "hillshade-accent-color": oscuro()?"#0b1612":"#5b6b5f"}}, antes);
+    fuente("aj-deps", G.deps);
+    /* Fuera del departamento elegido, un velo del color del fondo. */
+    map.addLayer({id:"aj-deps-velo", type:"fill", source:"aj-deps",
+      paint:{"fill-color":T("--bg"), "fill-opacity":0}}, antes);
+    ["aj-hex","aj-sect","aj-prov"].forEach(function(id){ fuente(id); });
+    map.addLayer({id:"aj-sect-fill", type:"fill", source:"aj-sect",
+      paint:{"fill-color":["get","c"], "fill-opacity":["get","a"]}}, antes);
+    map.addLayer({id:"aj-sect-line", type:"line", source:"aj-sect", minzoom:7,
+      paint:{"line-color":T("--land-line"), "line-width":0.4, "line-opacity":["*",["get","a"],0.7]}}, antes);
+    map.addLayer({id:"aj-hex-fill", type:"fill", source:"aj-hex",
+      paint:{"fill-color":["get","c"], "fill-opacity":["get","a"]}}, antes);
+    map.addLayer({id:"aj-hex-line", type:"line", source:"aj-hex", minzoom:7,
+      paint:{"line-color":T("--surf"), "line-width":0.4, "line-opacity":0.3}}, antes);
+    map.addLayer({id:"aj-prov-fill", type:"fill", source:"aj-prov",
+      paint:{"fill-color":["get","c"], "fill-opacity":["get","a"]}}, antes);
+    map.addLayer({id:"aj-prov-line", type:"line", source:"aj-prov",
+      paint:{"line-color":T("--land-line"), "line-width":0.6, "line-opacity":["*",["get","a"],0.7]}}, antes);
+    fuente("aj-pts");
+    map.addLayer({id:"aj-pts", type:"circle", source:"aj-pts",
+      paint:{"circle-color":["get","c"], "circle-opacity":["get","a"],
+             "circle-radius":["interpolate",["linear"],["zoom"],
+               4,["get","r"], 8,["*",["get","r"],2.2], 11,["*",["get","r"],3.2]]}}, antes);
+    fuente("aj-calor");
+    map.addLayer({id:"aj-calor", type:"heatmap", source:"aj-calor",
+      paint:{"heatmap-weight":["get","w"],
+             "heatmap-intensity":["interpolate",["linear"],["zoom"],4,0.8,9,2.2],
+             "heatmap-radius":["interpolate",["linear"],["zoom"],4,10,7,22,10,40],
+             "heatmap-opacity":0.85,
+             "heatmap-color":["interpolate",["linear"],["heatmap-density"],
+               0,"rgba(0,0,0,0)", 0.08,RAMPA[0], 0.25,RAMPA[1], 0.45,RAMPA[2],
+               0.65,RAMPA[3], 0.82,RAMPA[4], 1,RAMPA[5]]}}, antes);
+    fuente("aj-cob");
+    map.addLayer({id:"aj-cob", type:"circle", source:"aj-cob",
+      paint:{"circle-color":["get","c"], "circle-opacity":["get","a"],
+             "circle-radius":["interpolate",["linear"],["zoom"],4,1.8,8,4.5,11,8]}}, antes);
+    fuente("aj-ter");
+    map.addLayer({id:"aj-ter", type:"circle", source:"aj-ter",
+      paint:{"circle-color":["get","c"], "circle-opacity":["get","a"],
+             "circle-radius":["interpolate",["linear"],["zoom"],4,1.6,8,4,11,7]}}, antes);
+    fuente("aj-vias", G.vias);
+    [[3,"--via3",0.6,0.9],[2,"--via2",0.8,1.3],[1,"--via1",0.95,1.9]].forEach(function(v){
+      map.addLayer({id:"aj-vias-"+v[0], type:"line", source:"aj-vias", filter:["==",["get","n"],v[0]],
+        layout:{"line-cap":"round","line-join":"round"},
+        paint:{"line-color":T(v[1]), "line-opacity":v[2],
+               "line-width":["interpolate",["linear"],["zoom"],4,v[3],8,v[3]*2,12,v[3]*3.4]}}, antes);
+    });
+    map.addLayer({id:"aj-deps-line", type:"line", source:"aj-deps",
+      paint:{"line-color":T("--land-line"), "line-width":0.8, "line-opacity":0.9}}, antes);
+    map.addLayer({id:"aj-hex-hov", type:"line", source:"aj-hex", filter:["==",["get","i"],-1],
+      paint:{"line-color":T("--ink"), "line-width":2}});
+    map.addLayer({id:"aj-prov-hov", type:"line", source:"aj-prov", filter:["==",["get","i"],-1],
+      paint:{"line-color":T("--ink"), "line-width":2}});
+
+    /* Centros y su nombre, territorios y su número: encima de la base. */
+    fuente("aj-hubs");
+    map.addLayer({id:"aj-hubs", type:"circle", source:"aj-hubs",
+      paint:{"circle-color":["case",["==",["get","on"],1],T("--brass"),T("--surf")],
+             "circle-radius":["case",["==",["get","on"],1],7,4.5],
+             "circle-stroke-color":T("--ink"), "circle-stroke-width":["case",["==",["get","on"],1],1.6,1]}});
+    map.addLayer({id:"aj-hubs-lab", type:"symbol", source:"aj-hubs", filter:["==",["get","on"],1],
+      layout:{"text-field":["get","n"], "text-font":["Noto Sans Bold"], "text-size":11,
+              "text-offset":[0,-1.3], "text-anchor":"bottom"},
+      paint:{"text-color":T("--ink"), "text-halo-color":T("--surf"), "text-halo-width":1.6}});
+    fuente("aj-terlab");
+    map.addLayer({id:"aj-terlab", type:"symbol", source:"aj-terlab",
+      layout:{"text-field":["to-string",["get","rank"]], "text-font":["Noto Sans Bold"], "text-size":11,
+              "text-allow-overlap":false},
+      paint:{"text-color":T("--ink"), "text-halo-color":T("--surf"), "text-halo-width":1.6}});
+
+    /* Ciudades: la colisión de etiquetas la resuelve MapLibre; las más
+       importantes entran primero y el resto aparece al acercarse. */
+    fuente("aj-ciu", G.ciu);
+    [[0,0],[1,5.6],[2,6.6],[3,7.6]].forEach(function(n){
+      map.addLayer({id:"aj-ciu-"+n[0], type:"circle", source:"aj-ciu", minzoom:n[1],
+        filter:["==",["get","nivel"],n[0]],
+        paint:{"circle-color":T("--surf"), "circle-radius":2.8,
+               "circle-stroke-color":T("--ink"), "circle-stroke-width":1}});
+      map.addLayer({id:"aj-ciu-lab-"+n[0], type:"symbol", source:"aj-ciu", minzoom:n[1],
+        filter:["==",["get","nivel"],n[0]],
+        layout:{"text-field":["get","n"], "text-font":["Noto Sans Bold"],
+                "text-size":["interpolate",["linear"],["zoom"],5,10.5,9,13],
+                "text-variable-anchor":["left","right","top","bottom"], "text-radial-offset":0.6,
+                "text-justify":"auto", "symbol-sort-key":["get","o"]},
+        paint:{"text-color":T("--ink"), "text-halo-color":T("--surf"), "text-halo-width":1.8}});
+    });
+    /* Puertos: con nombre; los de relevancia alta, además, laten (HTML). */
+    fuente("aj-pue", G.pue);
+    map.addLayer({id:"aj-pue", type:"circle", source:"aj-pue",
+      paint:{"circle-color":["case",["==",["get","tipo"],"fluvial"],T("--sky"),
+                             ["==",["get","alta"],1],T("--brass"),T("--surf")],
+             "circle-radius":["case",["==",["get","alta"],1],5.5,3.6],
+             "circle-stroke-color":T("--ink"), "circle-stroke-width":1}});
+    /* Los principales con nombre desde el país entero; el resto, al acercarse. */
+    [["aj-pue-lab",1,4.5],["aj-pue-lab-2",0,6.5]].forEach(function(l){
+      map.addLayer({id:l[0], type:"symbol", source:"aj-pue", minzoom:l[2],
+        filter:["==",["get","alta"],l[1]],
+        layout:{"text-field":["get","n"], "text-font":["Noto Sans Italic"],
+                "text-size":10.5, "text-variable-anchor":["right","left","top"], "text-radial-offset":0.9},
+        paint:{"text-color":T("--brass"), "text-halo-color":T("--surf"), "text-halo-width":1.6}});
+    });
+
+    firma=""; sincronizar();
+  }
+
+  /* ---------- datos según el estado ---------- */
+  function representacion(){
+    if(st.capa==="hubs") return "hubs";
+    if(st.capa==="territorios") return "ter";
+    if(SPOLY && st.vista==="area") return "area";
+    if(SECT && st.vista==="pts") return "pts";
+    if(PROVS && st.vista==="prov") return "prov";
+    if(SECT && st.vista==="calor") return "calor";
+    return "hex";
+  }
+  function datos(rep){
+    var filtrando = st.dep>=0 || st.reg>=0 || !!st.q || st.ter>=0 || st.prov>=0;
+    var sub=hexFiltrados(); recalcMax(sub);
+    var src=function(id,f){ map.getSource(id).setData(fc(f)); };
+    var vacios={hex:1,area:1,prov:1,pts:1,calor:1,hubs:1,ter:1};
+    delete vacios[rep];
+    if(vacios.hex) src("aj-hex",[]); if(vacios.area) src("aj-sect",[]); if(vacios.prov) src("aj-prov",[]);
+    if(vacios.pts) src("aj-pts",[]); if(vacios.calor) src("aj-calor",[]);
+    if(vacios.hubs){ src("aj-cob",[]); src("aj-hubs",[]); }
+    if(vacios.ter){ src("aj-ter",[]); src("aj-terlab",[]); }
+
+    if(rep==="hex"){
+      var f=[];
+      HEX.forEach(function(h,i){
+        var c=colorHex(h); if(!c) return;
+        var v=visible(h);
+        if(!v && !filtrando) return;
+        f.push({type:"Feature", properties:{i:i, c:c, a:v?0.85:0.1}, geometry:G.hexGeom[i]});
+      });
+      src("aj-hex",f);
+    } else if(rep==="area"){
+      geomSect();
+      var mx=1; SPOLY.forEach(function(s){ if(s.at[PA_SAM]>mx) mx=s.at[PA_SAM]; });
+      var vac=tok("--land"), f2=[];
+      SPOLY.forEach(function(s,i){
+        var v=s.at[PA_SAM], t=v?Math.pow(v/mx,0.25):0;
+        var c=v?RAMPA[Math.min(RAMPA.length-1,Math.floor(t*RAMPA.length))]:vac;
+        f2.push({type:"Feature", properties:{i:i, c:c, a:visibleSectPoly(s)?0.7:0.08}, geometry:G.sectGeom[i]});
+      });
+      src("aj-sect",f2);
+    } else if(rep==="pts"){
+      var m=1; SECT.forEach(function(s){ if(s[2]>m) m=s[2]; });
+      var f3=[];
+      SECT.forEach(function(s){
+        var v=visibleSect(s); if(!v && !filtrando) return;
+        var t=Math.pow(s[2]/m,0.25);
+        f3.push({type:"Feature", properties:{c:RAMPA[Math.min(RAMPA.length-1,Math.floor(t*RAMPA.length))],
+          r:1.1+t*5.2, a:v?0.82:0.09}, geometry:{type:"Point", coordinates:[s[0],s[1]]}});
+      });
+      src("aj-pts",f3);
+    } else if(rep==="prov"){
+      geomProv();
+      var mp=1; PROVS.forEach(function(p){ if(p.sam>mp) mp=p.sam; });
+      src("aj-prov", PROVS.map(function(p,i){
+        var fuera=(st.dep>=0 && p.i!==st.dep) || (st.q && norm(p.n+" "+p.d).indexOf(st.q)<0);
+        var t=p.sam?Math.pow(p.sam/mp,0.25):0;
+        var c=p.sam?RAMPA[Math.min(RAMPA.length-1,Math.floor(t*RAMPA.length))]:tok("--land");
+        return {type:"Feature", properties:{i:i, c:c, a:fuera?0.12:0.88}, geometry:G.provGeom[i]};
+      }));
+    } else if(rep==="calor"){
+      var mc=1; SECT.forEach(function(s){ if(s[2]>mc) mc=s[2]; });
+      var f4=[];
+      SECT.forEach(function(s){ if(!visibleSect(s)) return;
+        f4.push({type:"Feature", properties:{w:Math.pow(s[2]/mc,0.6)}, geometry:{type:"Point", coordinates:[s[0],s[1]]}}); });
+      src("aj-calor",f4);
+    } else if(rep==="hubs"){
+      var lim=+st.umbral, faint=tok("--faint");
+      src("aj-cob", COB.map(function(c){
+        var hrs=c[3], dentroLim=hrs!==null&&hrs<=lim;
+        return {type:"Feature", properties:{c:hrs===null?faint:BANDA(hrs), a:dentroLim?0.72:0.14},
+                geometry:{type:"Point", coordinates:[c[0],c[1]]}};
+      }));
+      src("aj-hubs", (HUBS[st.umbral]||[]).map(function(h,i){
+        return {type:"Feature", properties:{n:h.hub, on:i<6?1:0}, geometry:{type:"Point", coordinates:[h.lon,h.lat]}};
+      }));
+    } else if(rep==="ter"){
+      src("aj-ter", G.ter.map(function(p){
+        var dim=st.sel>=0 && st.sel!==p.rank;
+        return {type:"Feature", properties:{c:PALETA[p.i%PALETA.length], a:dim?0.12:0.7},
+                geometry:{type:"Point", coordinates:p.c}};
+      }));
+      src("aj-terlab", G.terLab.filter(function(t){ return t.rank<=12 && !(st.sel>=0 && st.sel!==t.rank); })
+        .map(function(t){ return {type:"Feature", properties:{rank:t.rank}, geometry:{type:"Point", coordinates:t.c}}; }));
+    }
+  }
+
+  function vis(id, on){ if(map.getLayer(id)) map.setLayoutProperty(id,"visibility",on?"visible":"none"); }
+  function sincronizar(){
+    if(!listo) return;
+    var rep=representacion();
+    var f=[rep, st.capa, st.vista, st.dep, st.ter, st.prov, st.reg, st.q, st.umbral, st.sel,
+           !!SPOLY, !!PROVS, temaCargado].join("|");
+    if(f!==firma){ firma=f; datos(rep); }
+    vis("aj-relieve", !!st.relieve);
+    [1,2,3].forEach(function(n){ vis("aj-vias-"+n, !!st.vial && n<=st.vial); });
+    [0,1,2,3].forEach(function(n){ vis("aj-ciu-"+n, st.ciudades); vis("aj-ciu-lab-"+n, st.ciudades); });
+    vis("aj-pue", st.puertos); vis("aj-pue-lab", st.puertos); vis("aj-pue-lab-2", st.puertos);
+    marcadores.forEach(function(m){ m.getElement().style.display = st.puertos ? "" : "none"; });
+    var filtroCiu = st.dep>=0 ? ["==",["get","k"],st.dep] : null;
+    [0,1,2,3].forEach(function(n){
+      var base=["==",["get","nivel"],n];
+      var fl = filtroCiu ? ["all", base, filtroCiu] : base;
+      map.setFilter("aj-ciu-"+n, fl); map.setFilter("aj-ciu-lab-"+n, fl);
+    });
+    /* Departamento elegido: su borde en el acento y el resto velado. */
+    map.setPaintProperty("aj-deps-line","line-color",
+      st.dep>=0 ? ["case",["==",["get","i"],st.dep],tok("--forest"),tok("--land-line")] : tok("--land-line"));
+    map.setPaintProperty("aj-deps-line","line-width",
+      st.dep>=0 ? ["case",["==",["get","i"],st.dep],2,0.8] : 0.8);
+    map.setPaintProperty("aj-deps-velo","fill-opacity",
+      st.dep>=0 ? ["case",["==",["get","i"],st.dep],0,0.45] : 0);
+    map.setFilter("aj-hex-hov", ["==",["get","i"], rep==="hex" && st.hov>=0 ? st.hov : -1]);
+    map.setFilter("aj-prov-hov", ["==",["get","i"], rep==="prov" && st.hovP>=0 ? st.hovP : -1]);
+    /* El punto que pide el módulo que incrusta el mapa, latiendo. */
+    if(PUNTO && !punto){
+      punto = new maplibregl.Marker({element:latido("aj-latido aj-punto","Ubicación pedida")})
+        .setLngLat([PUNTO.lon,PUNTO.lat]).addTo(map);
+    }
+  }
+
+  function latido(cls, nombre){
+    var el=document.createElement("div");
+    el.className=cls; el.setAttribute("role","img"); el.setAttribute("aria-label",nombre);
+    el.innerHTML='<span class="aj-anillo"></span><span class="aj-centro"></span>';
+    return el;
+  }
+
+  /* ---------- interacción: ficha, clic, encuadre ---------- */
+  function enCapa(e, capa){
+    if(!map.getLayer(capa)) return null;
+    var f=map.queryRenderedFeatures(e.point,{layers:[capa]});
+    return f.length ? f[0] : null;
+  }
+  function moverPuntero(e){
+    var rep=representacion(), cx=e.originalEvent.clientX, cy=e.originalEvent.clientY;
+    if(st.puertos && enCapa(e,"aj-pue") && rep!=="hubs" && rep!=="ter"){ rep="·"; }
+    if(rep==="hex"){
+      var f=enCapa(e,"aj-hex-fill"), i=f && f.properties.a>0.5 ? f.properties.i : -1;
+      if(i!==st.hov){ st.hov=i; map.setFilter("aj-hex-hov",["==",["get","i"],i]); }
+      map.getCanvas().style.cursor = i>=0 ? "pointer" : "";
+      if(i<0){ hideTip(); return; }
+      tip.innerHTML=fichaHex(HEX[i]); tip.classList.add("on"); situarTip(cx,cy);
+    } else if(rep==="prov"){
+      var g=enCapa(e,"aj-prov-fill"), j=g ? g.properties.i : -1;
+      if(j!==st.hovP){ st.hovP=j; map.setFilter("aj-prov-hov",["==",["get","i"],j]); }
+      map.getCanvas().style.cursor = j>=0 ? "pointer" : "";
+      if(j<0){ hideTip(); return; }
+      tip.innerHTML=fichaProv(PROVS[j]); tip.classList.add("on"); situarTip(cx,cy);
+    } else {
+      var p=st.puertos && enCapa(e,"aj-pue");
+      if(p){ tip.innerHTML="<b>"+p.properties.n+"</b><div class='m'>Puerto "+
+               (p.properties.tipo==="fluvial"?"fluvial":"marítimo")+
+               (p.properties.alta?" · agroexportador principal":"")+"</div>"+
+               (FOTOS[p.properties.n]?"<div class='m' style='margin:6px 0 0'>Clic para ver la foto</div>":"");
+             map.getCanvas().style.cursor="pointer";
+             tip.classList.add("on"); situarTip(cx,cy); return; }
+      map.getCanvas().style.cursor="";
+      hideTip();
+    }
+  }
+
+  /* Foto de cada puerto (Wikimedia Commons, licencias libres; las arma
+     scripts/build_fotos_puertos.py). Clic en el puerto: globo con foto y crédito. */
+  var FOTOS={}, globo=null;
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function fichaPuerto(f){
+    var n=f.properties.n, c=FOTOS[n];
+    var h="<div class='aj-pfoto'>";
+    if(c) h+="<img src='/"+esc(c.archivo)+"' alt='"+esc(c.alt)+"' width='320' height='200' loading='lazy'>";
+    h+="<div class='aj-ptxt'><b>"+esc(n)+"</b><div class='m'>Puerto "+
+       (f.properties.tipo==="fluvial"?"fluvial":"marítimo")+
+       (f.properties.alta?" · agroexportador principal":"")+"</div>";
+    if(c){
+      if(c.nota) h+="<div class='m'>"+esc(c.nota)+"</div>";
+      h+="<div class='aj-cred'>Foto: <a href='"+esc(c.ficha)+"' target='_blank' rel='noopener'>"+esc(c.autor)+
+         "</a> · "+(c.licencia_url?"<a href='"+esc(c.licencia_url)+"' target='_blank' rel='noopener'>"+esc(c.licencia)+"</a>":esc(c.licencia))+
+         (c.adaptacion?" · "+esc(c.adaptacion):"")+" · Wikimedia Commons</div>";
+    }
+    return h+"</div></div>";
+  }
+  function abrirPuerto(f){
+    hideTip();
+    if(globo) globo.remove();
+    var chico=map.getContainer().clientWidth<520;
+    /* En pantallas chicas la barra de controles tapa el pie del mapa: el
+       puerto baja a dos tercios del alto y el globo se abre encima. */
+    if(chico) map.easeTo({center:f.geometry.coordinates, offset:[0, map.getContainer().clientHeight*0.18],
+                          duration:reducido?0:400});
+    globo=new maplibregl.Popup({closeButton:true, maxWidth:chico?"250px":"340px", offset:12,
+                                anchor:chico?"bottom":undefined, className:"aj-globo"})
+      .setLngLat(f.geometry.coordinates).setHTML(fichaPuerto(f)).addTo(map);
+    wrap.classList.add("con-globo");
+    var este=globo;
+    globo.on("close", function(){ if(globo===este) wrap.classList.remove("con-globo"); });
+  }
+
+  GL.encuadrar=function(bb){
+    if(!map) return;
+    map.fitBounds(bounds(bb),{padding:30, duration:reducido?0:700, pitch:map.getPitch()});
+  };
+  GL.peru=function(){
+    if(!map) return;
+    map.fitBounds(bounds(bbPeru()),{padding:24, duration:reducido?0:700, pitch:0, bearing:0});
+  };
+  GL.zoom=function(f){ if(map) map.easeTo({zoom:map.getZoom()+Math.log2(f), duration:reducido?0:300}); };
+  GL.sync=sincronizar;
+  GL.tema=function(){
+    if(!map) return;
+    var t=oscuro()?"dark":"light";
+    if(t===temaCargado) { firma=""; sincronizar(); return; }
+    temaCargado=t; listo=false;
+    map.setStyle(BASE[t]);
+    map.once("style.load", function(){ listo=true; capas(); });
+  };
+
+  function vuelo(clave){
+    var v=VUELOS[clave];
+    document.querySelectorAll("#vuelos [data-vuelo]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.vuelo===clave)); });
+    if(clave==="peru"){ GL.peru(); return; }
+    map.fitBounds(v.b,{padding:30, pitch:v.pitch||0, bearing:v.bearing||0,
+                       duration:reducido?0:1600, essential:false});
+  }
+
+  function crear(){
+    var cont=document.getElementById("mapgl");
+    temaCargado = oscuro()?"dark":"light";
+    map = new maplibregl.Map({
+      container:cont, style:BASE[temaCargado], bounds:bounds(bbPeru()),
+      fitBoundsOptions:{padding:24}, minZoom:3.5, maxZoom:14, maxPitch:65,
+      attributionControl:{compact:true}, dragRotate:true, cooperativeGestures:false,
+      locale:{"NavigationControl.ZoomIn":"Acercar","NavigationControl.ZoomOut":"Alejar",
+              "NavigationControl.ResetBearing":"Volver al norte"}
+    });
+    map.addControl(new maplibregl.ScaleControl({unit:"metric"}), "bottom-right");
+    /* Una tesela de la base o del relieve que no llega (red, corte del
+       servidor de terceros, pedido cancelado al mover el mapa) deja ese
+       cuadro sin dibujar: no rompe nada. Se avisa una vez en vez de llenar la
+       consola; cualquier otro error del mapa sale como error. */
+    var avisado=false;
+    map.on("error", function(e){
+      var err=e && e.error, msg=String(err && err.message || err || "");
+      if(e.sourceId || e.tile || /Failed to fetch|AJAXError|aborted/i.test(msg)){
+        if(!avisado){ avisado=true; console.warn("atlas GL: hay teselas que no llegaron;", msg); }
+        return;
+      }
+      console.error("atlas GL:", err || e);
+    });
+    map.addControl(new maplibregl.NavigationControl({showZoom:false, visualizePitch:true}), "top-right");
+    /* El estilo pide íconos que su sprite no trae: uno vacío en su lugar. */
+    map.on("styleimagemissing", function(e){
+      if(!map.hasImage(e.id)) map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)}); });
+    map.once("style.load", function(){
+      geomFijas();
+      listo=true; capas();
+      PUE.forEach(function(p){
+        if(p.rel!=="alta") return;
+        marcadores.push(new maplibregl.Marker({element:latido("aj-latido","Puerto "+p.n)})
+          .setLngLat([p.lon,p.lat]).addTo(map));
+      });
+      GL.activo=true;
+      cv.style.display="none"; cont.style.visibility="visible";
+      wrap.classList.add("gl");
+      if(st.dep>=0) GL.encuadrar(DEPS[st.dep].bb);
+      else if(st.ter>=0){ var t=TER.filter(function(x){ return x.rank===st.ter; })[0]; if(t) GL.encuadrar(t.bb); }
+      else if(st.prov>=0 && PROVS) GL.encuadrar(PROVS[st.prov].bb);
+      window.ATLAS_GL = { map:map, sync:sincronizar };
+    });
+    fetch("/img/puertos/creditos.json").then(function(r){ return r.ok?r.json():[]; })
+      .then(function(l){ l.forEach(function(c){ FOTOS[c.puerto]=c; }); }).catch(function(){});
+    map.on("mousemove", moverPuntero);
+    map.on("mouseout", function(){ st.hov=-1; st.hovP=-1; hideTip(); sincronizar(); });
+    map.on("click", function(e){
+      var pu=st.puertos && enCapa(e,"aj-pue");
+      if(pu){ abrirPuerto(pu); return; }
+      var rep=representacion();
+      if(rep==="hex"){ var f=enCapa(e,"aj-hex-fill"); st.hov = f && f.properties.a>0.5 ? f.properties.i : -1; }
+      else if(rep==="prov"){ var g=enCapa(e,"aj-prov-fill"); st.hovP = g ? g.properties.i : -1; }
+      clicZona();
+    });
+    document.querySelectorAll("#vuelos [data-vuelo]").forEach(function(b){
+      b.onclick=function(){ vuelo(b.dataset.vuelo); }; });
+    var b3=document.getElementById("t3d");
+    if(b3) b3.onclick=function(){
+      var on=b3.getAttribute("aria-pressed")!=="true";
+      b3.setAttribute("aria-pressed",String(on));
+      map.setTerrain(on ? {source:"aj-dem", exaggeration:1.4} : null);
+      map.easeTo({pitch:on?55:0, duration:reducido?0:900});
+    };
+  }
+
+  /* MapLibre se baja aparte: el lienzo pinta de entrada y el mapa completo lo
+     reemplaza cuando llega. */
+  var css=document.createElement("link"); css.rel="stylesheet"; css.href="/vendor/maplibre-gl.css";
+  document.head.appendChild(css);
+  var s=document.createElement("script"); s.src="/vendor/maplibre-gl.js";
+  s.onload=function(){ try{ crear(); }catch(e){ console.warn("atlas GL:", e); } };
+  s.onerror=function(){ console.warn("atlas GL: MapLibre no llegó; sigue el lienzo"); };
+  document.head.appendChild(s);
+})();
+
 /* ---------------- arranque ---------------- */
 var mq=window.matchMedia("(prefers-color-scheme: dark)");
 (mq.addEventListener?mq.addEventListener.bind(mq,"change"):mq.addListener.bind(mq))(
-  function(){ refresh(); renderLegend(); draw(); });
+  function(){ refresh(); renderLegend(); if(GL && GL.activo) GL.tema(); draw(); });
 new ResizeObserver(resize).observe(wrap);
 bbVias();
 /* La vista por defecto es la del sector real y su capa es diferida, asi que

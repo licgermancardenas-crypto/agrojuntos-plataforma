@@ -29,6 +29,7 @@ del repositorio oficial `google/fonts` y viajan junto a los archivos.
 | `dashboard/og-portada.png` | Imagen Open Graph de /portada | Propia: `scripts/build_og_portada.py` desde `docs/figuras/fig_hero.png` (figura del reporte) y `data/resumen.json`, con Archivo e IBM Plex (OFL). | Obra del proyecto. |
 | Red vial | Capa del atlas | OpenStreetMap, © colaboradores de OpenStreetMap | ODbL 1.0 — la atribución aparece en el pie del atlas. |
 | Mapa base del atlas | Fondo de `/mapa` (MapLibre) | OpenFreeMap: teselas vectoriales OpenMapTiles sobre datos de OpenStreetMap; glifos Noto Sans | Uso libre, también comercial; atribución obligatoria «OpenFreeMap © OpenMapTiles Data from OpenStreetMap» en el control del mapa y en el pie. Datos OSM bajo ODbL 1.0; Noto Sans bajo OFL 1.1. |
+| Imagen satelital de los puertos | Vista «Satélite 3D» del atlas | Sentinel-2 cloudless 2016, EOX IT Services GmbH (contiene datos Copernicus Sentinel modificados, 2016) | CC BY 4.0; atribución en la vista (control del mapa y panel lateral). Solo la capa 2016: las posteriores son no comerciales. |
 
 ## Herramientas de medición
 

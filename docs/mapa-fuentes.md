@@ -101,3 +101,21 @@ Del mapa base se ocultan los rótulos de departamentos, ciudades y poblados: las
 ciudades las rotula AgroJuntos (ordenadas por mercado) y las de la base salían
 repetidas al lado. Las vistas «Ir a» (Costa norte, Lima e Ica, Sierra central,
 Sur andino, Selva) son cajas aproximadas de cada zona; no son datos.
+
+### Puertos: galería y satélite 3D (02/12/2026)
+
+Debajo del atlas, una galería con los 16 puertos (foto, «Ver en el mapa» y
+«Satélite 3D»). La vista satelital 3D, como la de refinerías de Pulso, pone
+la imagen sobre el relieve con la cámara inclinada, levanta los edificios de
+OpenStreetMap en volumen y gira despacio (no gira con prefers-reduced-motion).
+
+| Capa | Fuente | Licencia |
+|---|---|---|
+| Imagen satelital | Sentinel-2 cloudless **2016** de EOX (`tiles.maps.eox.at`, capa `s2cloudless_3857`) | CC BY 4.0, según el propio servicio (WMTSCapabilities): «Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)». Las capas 2017–2025 son CC BY-NC-SA (no comerciales): **no se usan**. Esri World Imagery se descartó porque sus términos para uso comercial sin cuenta no se pudieron confirmar. |
+| Relieve 3D | Terrarium (igual que el atlas) | SRTM/GMTED2010 (USGS), ETOPO1 (NOAA). |
+| Edificios y nombres | OpenFreeMap (`planet`, capas `building`, `place`, `water_name`) | ODbL 1.0 (OSM), atribución OpenFreeMap © OpenMapTiles. |
+
+Límites que la vista declara: la imagen es de 2016 y de 10 m por píxel (se
+ven muelles, rompeolas y patios; no barcos ni grúas). Chancay se inauguró en
+2024 y en esa imagen todavía no está; la ficha lo dice. Los edificios en
+volumen son los que OSM tiene cargados, con su altura si la tiene (si no, 6 m).

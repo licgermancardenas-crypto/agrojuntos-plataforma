@@ -40,9 +40,21 @@ PMTiles.
 | `dashboard/vendor/maplibre-gl.js`, `.css` | MapLibre GL JS 5.24.1 | BSD-3-Clause — `vendor/LICENSE-maplibre-gl.txt` |
 | `dashboard/vendor/pmtiles.js` | PMTiles 4.5.0 (Protomaps) | BSD-3-Clause — `vendor/LICENSE-pmtiles.txt`; la especificación es CC0 |
 
-## Pendiente de decidir (atlas en producción)
+## Atlas y vistas previas (cambiado el 01/12/2026)
 
-El atlas `/mapa` dibuja el contorno departamental del IGN y las provincias de
-geoBoundaries. La segunda licencia está verificada; la primera no. Opciones:
-(a) obtener la licencia del IGN; (b) reemplazar el contorno del atlas por la
-disolución de geoBoundaries, como en la capa nueva.
+El atlas (`/mapa`, `DATA.deps`) dibujaba el contorno departamental del WFS del
+IGN, y las vistas previas y el localizador de empresas (`data/geo_min.json`)
+usaban `peru_departamental_simple.geojson`, publicado en GitHub. Ninguna de
+las dos licencias se pudo verificar. Desde esta fecha los dos salen de la
+unión por departamento de las provincias de geoBoundaries (CC BY 3.0 IGO),
+con `scripts/contorno_geoboundaries.py`: la misma fuente que el mapa
+multicapa.
+
+- Atlas: 21,777 vértices (antes 22,868), misma tolerancia de 222 m; nombres,
+  claves y cajas de encuadre recalculadas.
+- `geo_min.json`: 25 departamentos, 42.7 KB, tolerancia de ~2 km.
+- Diferencia visible: el lago Titicaca ya no se pinta como tierra de Puno
+  (las provincias de geoBoundaries no lo incluyen).
+- `build_mapa_geo.py`, `build_perfiles.py` y `build_atlas_html.py` todavía
+  escriben el contorno viejo cuando se corren: hay que correr
+  `contorno_geoboundaries.py` después.

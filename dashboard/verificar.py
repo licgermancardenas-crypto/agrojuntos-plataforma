@@ -2808,6 +2808,46 @@ with sync_playwright() as pw:
         print("  LA VISTA SALTA AL ABRIR (CLS >= 0.1): " + "; ".join(saltan))
         ok = False
 
+    # La portada (/portada) es otra página: no carga app.js, y cada cifra
+    # que muestra tiene que ser la de resumen.json escrita con formato.js.
+    print("\nportada")
+    _R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     "data", "resumen.json"), encoding="utf-8"))["kpi"]
+    for ancho, alto in ((1440, 900), (390, 844)):
+        cx = b.new_context(viewport={"width": ancho, "height": alto})
+        cx.add_init_script(_CLS)
+        px = cx.new_page()
+        pedidos_pt = []
+        px.on("request", lambda r: pedidos_pt.append(r.url))
+        px.on("console", lambda m: errores.append("portada: " + m.text) if m.type == "error" else None)
+        px.on("pageerror", lambda e: errores.append("portada: " + str(e)))
+        px.goto(BASE + "/portada", wait_until="networkidle")
+        px.wait_for_timeout(1500)
+        if any("/app.js" in u for u in pedidos_pt):
+            print("  LA PORTADA CARGA app.js")
+            ok = False
+        cifras = px.evaluate("() => [...document.querySelectorAll('.pt-cifra')].map(e => e.textContent)")
+        esperadas = px.evaluate(
+            "k => [usd(k.tam), usd(k.sam), nf(k.clientes), nf(k.territorios)]", _R)
+        if cifras != esperadas:
+            print(f"  CIFRAS DE LA PORTADA {cifras} != resumen.json {esperadas}")
+            ok = False
+        desborda = px.evaluate("() => [...document.querySelectorAll('.pt-cifra')]"
+                               ".filter(e => e.scrollWidth > e.clientWidth + 1).length")
+        if desborda:
+            print(f"  {desborda} CIFRAS DESBORDAN SU CELDA a {ancho}px")
+            ok = False
+        boton = px.evaluate("() => document.querySelector('.pt-acciones .pt-btn').getAttribute('href')")
+        if boton != "/#resumen":
+            print(f"  EL BOTÓN LLEVA A {boton}")
+            ok = False
+        cls = px.evaluate("window.__cls")
+        if cls >= 0.1:
+            print(f"  LA PORTADA SALTA AL ABRIR a {ancho}px: {cls:.3f}")
+            ok = False
+        print(f"  {ancho}px: {' · '.join(cifras)} · sin app.js · CLS {cls:.3f}")
+        cx.close()
+
     b.close()
 
 # El favicon lo pide el navegador solo; su ausencia no es un fallo del sitio.

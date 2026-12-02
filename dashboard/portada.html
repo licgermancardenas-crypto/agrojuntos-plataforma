@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroJuntos · Inteligencia de mercado del agro peruano</title>
+<meta name="description" content="Dónde está el mercado de insumos agrícolas del Perú, cuánto vale y cuándo se compra, medido sobre fuentes oficiales.">
+<!-- Open Graph: la imagen la arma scripts/build_og_portada.py desde
+     docs/figuras/ y resumen.json; ninguna cifra está escrita a mano. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AgroJuntos · Inteligencia de mercado del agro peruano">
+<meta property="og:description" content="Dónde está el mercado de insumos agrícolas del Perú, cuánto vale y cuándo se compra, medido sobre fuentes oficiales.">
+<meta property="og:image" content="https://agrojuntos.vercel.app/og-portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://agrojuntos.vercel.app/portada">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+<link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fuentes.css?v=dc245000">
+<link rel="stylesheet" href="/tokens.css?v=908934d4">
+<link rel="stylesheet" href="/portada.css?v=2af5c813">
+<script>
+/* Mismo criterio de tema que la plataforma: oscuro salvo elección guardada. */
+(function(){var t=null;try{t=localStorage.getItem("tema");}catch(e){}
+if(t==="light")document.documentElement.dataset.theme="light";
+else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
+</script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="pt-cab">
+  <a class="pt-marca" href="/portada">AgroJuntos</a>
+  <a class="pt-btn pt-btn-sec" href="/#resumen">Entrar a la plataforma</a>
+</header>
+
+<main id="principal">
+  <section class="pt-hero" aria-labelledby="ptTitulo">
+    <div class="pt-hero-txt">
+      <span class="pt-eyebrow">Inteligencia de mercado · Perú</span>
+      <h1 id="ptTitulo">Dónde está el mercado de insumos agrícolas del Perú, cuánto vale y cuándo se compra.</h1>
+      <p class="pt-sub">Medido sobre fuentes oficiales —MIDAGRI, INEI y SUNAT—, departamento por departamento y mes a mes.</p>
+      <dl class="pt-cifras" aria-live="off">
+        <div><dt>TAM</dt><dd id="ptTam" class="pt-cifra">—</dd><dd class="pt-nota">mercado nacional al año</dd></div>
+        <div class="clave"><dt>SAM</dt><dd id="ptSam" class="pt-cifra">—</dd><dd class="pt-nota" id="ptSamNota">atendible hoy</dd></div>
+        <div><dt>Clientes</dt><dd id="ptCli" class="pt-cifra">—</dd><dd class="pt-nota">ya compran insumos</dd></div>
+        <div><dt>Territorios</dt><dd id="ptTer" class="pt-cifra">—</dd><dd class="pt-nota" id="ptTerNota">de venta</dd></div>
+      </dl>
+      <div class="pt-acciones">
+        <a class="pt-btn" href="/#resumen">Entrar a la plataforma</a>
+        <a class="pt-btn pt-btn-sec" href="/mapa">Ver el atlas</a>
+      </div>
+    </div>
+    <figure class="pt-hero-mapa">
+      <svg id="ptHeroMapa" role="img" aria-label="Mapa del Perú con su relieve"></svg>
+    </figure>
+  </section>
+
+  <section class="pt-historia" aria-label="El mercado en cuatro pasos">
+    <div class="pt-figura" aria-hidden="true">
+      <svg id="ptFig" data-paso="1"></svg>
+    </div>
+    <div class="pt-pasos">
+      <article class="pt-paso" data-paso="1">
+        <div class="pt-tarjeta">
+          <span class="pt-num">01 · El mercado</span>
+          <h2 id="p1t">—</h2>
+          <p id="p1p">—</p>
+        </div>
+      </article>
+      <article class="pt-paso" data-paso="2">
+        <div class="pt-tarjeta">
+          <span class="pt-num">02 · Lo atendible</span>
+          <h2 id="p2t">—</h2>
+          <p id="p2p">—</p>
+        </div>
+      </article>
+      <article class="pt-paso" data-paso="3">
+        <div class="pt-tarjeta">
+          <span class="pt-num">03 · La temporada</span>
+          <h2 id="p3t">—</h2>
+          <p id="p3p">—</p>
+        </div>
+      </article>
+      <article class="pt-paso" data-paso="4">
+        <div class="pt-tarjeta">
+          <span class="pt-num">04 · Dónde empezar</span>
+          <h2 id="p4t">—</h2>
+          <p id="p4p">—</p>
+          <a class="pt-btn" href="/#resumen">Entrar a la plataforma</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="pt-pie">
+  <p><b>Fuentes.</b> MIDAGRI (anuario agrícola), INEI (IV Censo Nacional Agropecuario 2012, costos de producción ENA 2018), SUNAT (padrón RUC y manifiestos de aduanas). Las cifras de mercado son estimaciones del modelo v3 de AgroJuntos sobre esas fuentes; la metodología está en la <a href="/#metodo">plataforma</a>.</p>
+  <p><b>Créditos.</b> Límites: geoBoundaries (IGN, OCHA ROLAC), CC BY 3.0 IGO. Relieve: teselas de elevación Terrarium (Tilezen); SRTM y GMTED2010 por cortesía del U.S. Geological Survey, ETOPO1 de la NOAA.</p>
+</footer>
+
+<script src="/formato.js?v=e66eb3ac"></script>
+<script src="/portada.js?v=7607a234"></script>
+</body>
+</html>

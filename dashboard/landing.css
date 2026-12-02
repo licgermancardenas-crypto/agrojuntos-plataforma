@@ -85,6 +85,35 @@ a{color:var(--forest)}
 .ld-card-txt strong{font-family:var(--f-titulo); font-size:18px; color:var(--ink)}
 .ld-card-txt span{font-size:var(--t-apoyo); color:var(--ink2); line-height:1.45}
 
+/* -------------------------------------------------------------- íconos -- */
+.ico{width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px}
+.ld-card-txt strong{display:flex; align-items:center; gap:8px}
+.ld-card-txt strong .ico{width:18px; height:18px; color:var(--firma)}
+
+/* ------------------------------------------------- en cifras (figuras) -- */
+/* Tres figuras chicas con los datos de la plataforma, en SVG estático:
+   colores del tema, sin JavaScript. */
+.ld-cifras-sec{max-width:1200px; margin:0 auto; padding:8px 24px 40px}
+.ld-cifras-sec h2{font-family:var(--f-titulo); font-size:clamp(24px, 1.3rem + .9vw, 34px);
+  line-height:1.15; margin:10px 0 20px}
+.ld-figs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.ld-fig{margin:0; background:var(--surf); border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:16px; display:flex; flex-direction:column; gap:12px}
+.ld-fig-t{display:flex; align-items:center; gap:8px; font-family:var(--f-titulo);
+  font-weight:700; font-size:17px; color:var(--ink)}
+.ld-fig-t .ico{width:20px; height:20px; color:var(--forest)}
+.ld-fig svg{width:100%; height:auto; aspect-ratio:300 / 130; display:block}
+.ld-fig p{margin:0; font-size:var(--t-apoyo); color:var(--ink2)}
+.ld-fig a{white-space:nowrap}
+.fb{fill:color-mix(in srgb, var(--forest) 22%, var(--surf))}
+.fb.fuerte{fill:var(--forest)}
+.fb.pico{fill:var(--lima)}
+.ft{fill:var(--muted); font:10px var(--f-mono); text-anchor:middle}
+.ft.fl{text-anchor:start; font-family:var(--f-sans); font-size:11px}
+.ld-fuente{font-size:var(--t-menor); color:var(--faint); margin:12px 0 0}
+@media (max-width:900px){ .ld-figs{grid-template-columns:1fr} }
+
 /* ---------------------------------------------------------------- pie -- */
 .ld-pie{max-width:1200px; margin:0 auto; padding:24px 24px 48px; border-top:1px solid var(--line);
   color:var(--muted); font-size:var(--t-menor)}

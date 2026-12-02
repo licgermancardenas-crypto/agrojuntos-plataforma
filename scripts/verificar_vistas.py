@@ -35,8 +35,13 @@ def limpiar(js: str) -> str:
     """Quita comentarios, cadenas y plantillas: lo que queda son nombres."""
     patron = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|`(?:\\.|[^`\\])*`',
                         re.S)
-    return patron.sub(lambda m: " " * len(m.group(0)) if "\n" not in m.group(0)
-                      else "\n" * m.group(0).count("\n"), js)
+    js = patron.sub(lambda m: " " * len(m.group(0)) if "\n" not in m.group(0)
+                    else "\n" * m.group(0).count("\n"), js)
+    # Expresiones regulares literales (/peso/i en ICONO_KPI): su texto no son
+    # nombres. Se reconocen por lo que las precede —[ ( , = : ! & | ? return—,
+    # que es donde una / no puede ser una división.
+    regex = re.compile(r'((?:[\[(,=:!&|?]|\breturn)\s*)/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/[gimsuy]*')
+    return regex.sub(lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), js)
 
 
 def declaraciones(js: str):

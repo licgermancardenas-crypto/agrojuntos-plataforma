@@ -13,7 +13,7 @@
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
 <link rel="stylesheet" href="/tokens.css?v=908934d4">
-<link rel="stylesheet" href="/landing.css?v=022491a8">
+<link rel="stylesheet" href="/landing.css?v=b93a6cf0">
 <script>
 /* Mismo criterio de tema que el panel: oscuro salvo elección guardada. */
 (function(){var t=null;try{t=localStorage.getItem("tema");}catch(e){}
@@ -22,6 +22,41 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
 </script>
 </head>
 <body>
+<!-- iconos:inicio -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></symbol>
+<symbol id="i-container" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" /> <path d="M10 21.9V14L2.1 9.1" /> <path d="m10 14 11.9-6.9" /> <path d="M14 19.8v-8.1" /> <path d="M18 17.5V9.4" /></symbol>
+<symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol>
+<symbol id="i-file-check" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol>
+<symbol id="i-map-pinned" viewBox="0 0 24 24"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 01-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0112 0" /> <path d="M4.474 15h-.197a1 1 0 00-.969.753l-1.097 4.35a1.5 1.5 0 001.444 1.898L20.344 22a1.5 1.5 0 001.446-1.897l-1.098-4.35a1 1 0 00-.969-.753h-.197" /> <circle cx="12" cy="8" r="2" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2z" /></symbol>
+<symbol id="i-package-open" viewBox="0 0 24 24"><path d="M12 22v-9" /> <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" /> <path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" /> <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z" /></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M12 9.189V13" /> <path d="M19 12V6a2 2 0 00-2-2H7a2 2 0 00-2 2v6" /> <path d="M19.38 19A11.6 11.6 0 0021 13l-8.188-3.639a2 2 0 00-1.624 0L3 13.001a11.6 11.6 0 002.81 7.76" /> <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></symbol>
+<symbol id="i-shopping-basket" viewBox="0 0 24 24"><path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" /></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-tags" viewBox="0 0 24 24"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z" /> <path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193" /> <circle cx="10.5" cy="6.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /> <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /> <path d="M6 13h12" /> <path d="M6 17h12" /></symbol>
+<symbol id="i-weight" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" /> <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" /></symbol>
+<symbol id="i-wheat" viewBox="0 0 24 24"><path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /></symbol>
+</svg>
+<!-- iconos:fin -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
 
 <header class="ld-hero">
@@ -67,6 +102,29 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
     </figure>
   </section>
 
+  <section class="ld-cifras-sec" aria-labelledby="ld-cifras-t">
+    <span class="ld-eyebrow">En cifras</span>
+    <h2 id="ld-cifras-t">Lo que muestran los datos</h2>
+    <div class="ld-figs">
+      <figure class="ld-fig">
+        <figcaption><span class="ld-fig-t"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Demanda mes a mes</span></figcaption>
+        <svg viewBox="0 0 300 130" role="img" aria-label="Demanda de insumos por mes, en % del año: enero 8.5%, febrero 8.1%, marzo 6.4%, abril 5.6%, mayo 5.7%, junio 6.3%, julio 6.4%, agosto 7.9%, setiembre 9.9%, octubre 12.9%, noviembre 11.6%, diciembre 10.8%."><rect class="fb " x="3.0" y="52.7" width="19.0" height="55.3" rx="2"/><text class="ft" x="12.5" y="122">E</text><rect class="fb " x="28.0" y="55.3" width="19.0" height="52.7" rx="2"/><text class="ft" x="37.5" y="122">F</text><rect class="fb " x="53.0" y="66.3" width="19.0" height="41.7" rx="2"/><text class="ft" x="62.5" y="122">M</text><rect class="fb " x="78.0" y="71.5" width="19.0" height="36.5" rx="2"/><text class="ft" x="87.5" y="122">A</text><rect class="fb " x="103.0" y="70.9" width="19.0" height="37.1" rx="2"/><text class="ft" x="112.5" y="122">M</text><rect class="fb " x="128.0" y="67.0" width="19.0" height="41.0" rx="2"/><text class="ft" x="137.5" y="122">J</text><rect class="fb " x="153.0" y="66.3" width="19.0" height="41.7" rx="2"/><text class="ft" x="162.5" y="122">J</text><rect class="fb " x="178.0" y="56.6" width="19.0" height="51.4" rx="2"/><text class="ft" x="187.5" y="122">A</text><rect class="fb fuerte" x="203.0" y="43.5" width="19.0" height="64.5" rx="2"/><text class="ft" x="212.5" y="122">S</text><rect class="fb pico" x="228.0" y="24.0" width="19.0" height="84.0" rx="2"/><text class="ft" x="237.5" y="122">O</text><rect class="fb fuerte" x="253.0" y="32.5" width="19.0" height="75.5" rx="2"/><text class="ft" x="262.5" y="122">N</text><rect class="fb fuerte" x="278.0" y="37.7" width="19.0" height="70.3" rx="2"/><text class="ft" x="287.5" y="122">D</text></svg>
+        <p>El 45% de la demanda de insumos cae entre setiembre y diciembre; el pico es octubre (12.9% del año). <a href="/#resumen">Ver en el panel</a></p>
+      </figure>
+      <figure class="ld-fig">
+        <figcaption><span class="ld-fig-t"><svg class="ico" aria-hidden="true"><use href="#i-funnel"/></svg>De productores a clientes</span></figcaption>
+        <svg viewBox="0 0 300 130" role="img" aria-label="Embudo: Productores agropecuarios 2,260,973; Unidades de más de 5 ha 402,544; Ya compran insumos 156,880; Ya compran a crédito 26,444."><rect class="fb " x="0" y="6" width="290.0" height="12" rx="2"/><text class="ft fl" x="0" y="31">Productores agropecuarios · 2,260,973</text><rect class="fb " x="0" y="37" width="51.6" height="12" rx="2"/><text class="ft fl" x="0" y="62">Unidades de más de 5 ha · 402,544</text><rect class="fb fuerte" x="0" y="68" width="20.1" height="12" rx="2"/><text class="ft fl" x="0" y="93">Ya compran insumos · 156,880</text><rect class="fb pico" x="0" y="99" width="4.0" height="12" rx="2"/><text class="ft fl" x="0" y="124">Ya compran a crédito · 26,444</text></svg>
+        <p>De 2,260,973 productores agropecuarios, 156,880 ya compran insumos y 26,444 compran a crédito. <a href="/#resumen">Ver en el panel</a></p>
+      </figure>
+      <figure class="ld-fig">
+        <figcaption><span class="ld-fig-t"><svg class="ico" aria-hidden="true"><use href="#i-map-pinned"/></svg>El SAM por departamento</span></figcaption>
+        <svg viewBox="0 0 300 130" role="img" aria-label="SAM por departamento, los seis mayores: La Libertad US$ 54.1 MM; Junín US$ 48.5 MM; San Martín US$ 47.1 MM; Huánuco US$ 35.1 MM; Lambayeque US$ 33.1 MM; Piura US$ 31.2 MM."><text class="ft fl" x="0" y="15">La Libertad</text><rect class="fb pico" x="92" y="5" width="150.0" height="12" rx="2"/><text class="ft fl" x="248.0" y="15">54.1 MM</text><text class="ft fl" x="0" y="36">Junín</text><rect class="fb fuerte" x="92" y="26" width="134.3" height="12" rx="2"/><text class="ft fl" x="232.3" y="36">48.5 MM</text><text class="ft fl" x="0" y="57">San Martín</text><rect class="fb fuerte" x="92" y="47" width="130.5" height="12" rx="2"/><text class="ft fl" x="228.5" y="57">47.1 MM</text><text class="ft fl" x="0" y="78">Huánuco</text><rect class="fb fuerte" x="92" y="68" width="97.4" height="12" rx="2"/><text class="ft fl" x="195.4" y="78">35.1 MM</text><text class="ft fl" x="0" y="99">Lambayeque</text><rect class="fb fuerte" x="92" y="89" width="91.9" height="12" rx="2"/><text class="ft fl" x="189.9" y="99">33.1 MM</text><text class="ft fl" x="0" y="120">Piura</text><rect class="fb fuerte" x="92" y="110" width="86.5" height="12" rx="2"/><text class="ft fl" x="184.5" y="120">31.2 MM</text></svg>
+        <p>Cinco departamentos suman el 43% del SAM de US$ 512.3 MM. <a href="/#departamentos">Ver en el panel</a></p>
+      </figure>
+    </div>
+    <p class="ld-fuente">Figuras armadas con los mismos datos que la plataforma (modelo v3 de AgroJuntos sobre INEI, MIDAGRI y SUNAT).</p>
+  </section>
+
   <section class="ld-modulos" aria-labelledby="ld-modulos-t">
     <span class="ld-eyebrow">17 módulos</span>
     <h2 id="ld-modulos-t">Todo lo que hay en el panel</h2>
@@ -77,31 +135,31 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
         <img src="/img/modulos/resumen-480.webp" srcset="/img/modulos/resumen-480.webp 480w, /img/modulos/resumen-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Resumen</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Resumen</strong>
         <span>Tamaño del mercado (TAM y SAM), embudo de productores a clientes, demanda mes a mes y las 24 regiones ordenadas por atractivo.</span></span></a></li>
       <li><a class="ld-card" href="/#canasta">
         <img src="/img/modulos/canasta-480.webp" srcset="/img/modulos/canasta-480.webp 480w, /img/modulos/canasta-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Canasta</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-shopping-basket"/></svg>Canasta</strong>
         <span>Qué insumo se compra, para qué cultivo y en qué mes, por departamento.</span></span></a></li>
       <li><a class="ld-card" href="/#precios">
         <img src="/img/modulos/precios-480.webp" srcset="/img/modulos/precios-480.webp 480w, /img/modulos/precios-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Precios</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-tags"/></svg>Precios</strong>
         <span>Precio de los cultivos de la canasta por año, en soles de hoy, según el Gran Mercado Mayorista de Lima.</span></span></a></li>
       <li><a class="ld-card" href="/#productos">
         <img src="/img/modulos/productos-480.webp" srcset="/img/modulos/productos-480.webp 480w, /img/modulos/productos-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Productos</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg>Productos</strong>
         <span>Qué se cultiva, qué se exporta y por qué aduana sale, por departamento.</span></span></a></li>
       <li><a class="ld-card" href="/#departamentos">
         <img src="/img/modulos/departamentos-480.webp" srcset="/img/modulos/departamentos-480.webp 480w, /img/modulos/departamentos-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Departamentos</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-map-pinned"/></svg>Departamentos</strong>
         <span>Ficha de cada departamento: mercado, clientes, cultivos, logística y estacionalidad.</span></span></a></li>
     </ul>
   </section>
@@ -112,25 +170,25 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
         <img src="/img/modulos/territorios-480.webp" srcset="/img/modulos/territorios-480.webp 480w, /img/modulos/territorios-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Territorios</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg>Territorios</strong>
         <span>Los 57 territorios de venta, con su mercado, el centro que los sirve y si se recorren en un día.</span></span></a></li>
       <li><a class="ld-card" href="/mapa">
         <img src="/img/modulos/mapa-480.webp" srcset="/img/modulos/mapa-480.webp 480w, /img/modulos/mapa-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Mapa</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Mapa</strong>
         <span>Atlas con sectores, hexágonos, provincias, territorios, red vial y centros, y un mapa propio por departamento, territorio y provincia.</span></span></a></li>
       <li><a class="ld-card" href="/#logistica">
         <img src="/img/modulos/logistica-480.webp" srcset="/img/modulos/logistica-480.webp 480w, /img/modulos/logistica-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Logística</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Logística</strong>
         <span>Horas al centro provincial y al puerto, y lo que cuesta servir cada región.</span></span></a></li>
       <li><a class="ld-card" href="/#expansion">
         <img src="/img/modulos/expansion-480.webp" srcset="/img/modulos/expansion-480.webp 480w, /img/modulos/expansion-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Expansión</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-warehouse"/></svg>Expansión</strong>
         <span>Qué centros de distribución abrir primero según el radio que se acepte, y las rutas de visita.</span></span></a></li>
     </ul>
   </section>
@@ -141,19 +199,19 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
         <img src="/img/modulos/empresas-480.webp" srcset="/img/modulos/empresas-480.webp 480w, /img/modulos/empresas-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Directorio</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-building-2"/></svg>Directorio</strong>
         <span>Directorio de empresas con RUC: clase, región, territorio de venta y comercio exterior, con búsqueda y filtros.</span></span></a></li>
       <li><a class="ld-card" href="/#fichas">
         <img src="/img/modulos/fichas-480.webp" srcset="/img/modulos/fichas-480.webp 480w, /img/modulos/fichas-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Fichas</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg>Fichas</strong>
         <span>Fichas de 6,060 productos y 686 moléculas: precio, concentración y, por cultivo y plaga, las opciones con su carencia.</span></span></a></li>
       <li><a class="ld-card" href="/#registro">
         <img src="/img/modulos/registro-480.webp" srcset="/img/modulos/registro-480.webp 480w, /img/modulos/registro-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Registro</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-file-check"/></svg>Registro</strong>
         <span>El padrón técnico de SENASA con la concentración leída de cada etiqueta y el documento que respalda cada dato.</span></span></a></li>
     </ul>
   </section>
@@ -164,19 +222,19 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
         <img src="/img/modulos/comercio-480.webp" srcset="/img/modulos/comercio-480.webp 480w, /img/modulos/comercio-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Comercio</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg>Comercio</strong>
         <span>Importadores de insumos y agroexportadores lado a lado, cada mitad con su período declarado.</span></span></a></li>
       <li><a class="ld-card" href="/#importacion">
         <img src="/img/modulos/importacion-480.webp" srcset="/img/modulos/importacion-480.webp 480w, /img/modulos/importacion-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Importación</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-package-open"/></svg>Importación</strong>
         <span>Qué importa el agro peruano, por categoría y partida, desde los manifiestos de aduanas.</span></span></a></li>
       <li><a class="ld-card" href="/#exportacion">
         <img src="/img/modulos/exportacion-480.webp" srcset="/img/modulos/exportacion-480.webp 480w, /img/modulos/exportacion-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Exportación</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-container"/></svg>Exportación</strong>
         <span>Cinco años de agroexportación medida: qué sale, a dónde, de qué departamento y quién embarca.</span></span></a></li>
     </ul>
   </section>
@@ -187,13 +245,13 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
         <img src="/img/modulos/metodo-480.webp" srcset="/img/modulos/metodo-480.webp 480w, /img/modulos/metodo-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Método</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-microscope"/></svg>Método</strong>
         <span>Cómo se calcula el mercado, contra qué se contrastó, las fuentes y los límites de lo que se afirma.</span></span></a></li>
       <li><a class="ld-card" href="/#decisiones">
         <img src="/img/modulos/decisiones-480.webp" srcset="/img/modulos/decisiones-480.webp 480w, /img/modulos/decisiones-800.webp 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>Decisiones</strong>
+        <span class="ld-card-txt"><strong><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg>Decisiones</strong>
         <span>Las decisiones del proyecto —qué contar, dónde estar, cómo servir— con la evidencia de cada una y qué la daría vuelta.</span></span></a></li>
     </ul>
   </section>

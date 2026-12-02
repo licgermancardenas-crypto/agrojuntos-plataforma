@@ -35,6 +35,7 @@ del repositorio oficial `google/fonts` y viajan junto a los archivos.
 |---|---|---|
 | `dashboard/vendor/maplibre-gl.js`, `maplibre-gl.css` (MapLibre GL JS 5.24.1) | Motor del mapa multicapa | BSD-3-Clause — `dashboard/vendor/LICENSE-maplibre-gl.txt` |
 | `dashboard/vendor/pmtiles.js` (PMTiles 4.5.0, Protomaps) | Lectura del archivo de teselas | BSD-3-Clause — `dashboard/vendor/LICENSE-pmtiles.txt` |
+| `dashboard/vendor/lucide-sprite.svg` (Lucide 1.86.0, `lucide-static`; 31 íconos), embebido en `index.html`, `mapa.html` y `landing.html` | Íconos del menú, de los KPI, de las tarjetas y figuras de la landing | ISC (algunos íconos derivados de Feather, MIT) — `dashboard/vendor/LICENSE-lucide.txt` |
 | `scripts/vendor/axe.min.js` (axe-core 4.10.2, Deque Systems) | Medir accesibilidad sin red | Mozilla Public License 2.0 |
 
 <!-- imagenes:inicio (lo escribe scripts/build_imagenes.py) -->

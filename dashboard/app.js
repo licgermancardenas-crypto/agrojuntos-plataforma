@@ -1695,6 +1695,54 @@ if (CONTEO_OK && window.MutationObserver) {
   }).observe(document.getElementById("vistas") || document.body, { childList: true, subtree: true });
 }
 
+/* ------------------------------------------------------ íconos de KPI -- */
+/* Cada rótulo de KPI lleva un ícono chico según lo que mide. La regla va por
+   palabras del rótulo, en orden: primero las entidades (quién), después el
+   dinero, la superficie, el tiempo… Un rótulo que no coincide con ninguna
+   queda sin ícono: mejor nada que un ícono que diga otra cosa. Los nombres
+   son símbolos del sprite embebido (scripts/build_iconos.py lo comprueba). */
+var ICONO_KPI = [
+  [/^tam$/i, "target"], [/^sam$/i, "crosshair"],
+  [/importador|exportador|empresas|agroexportadores/i, "building-2"],
+  [/cliente/i, "users"],
+  [/territorio/i, "mountain"],
+  [/hect|superficie/i, "wheat"],
+  [/peso/i, "weight"],
+  [/precio|por kg|caro|barato|normal/i, "tag"],
+  [/centro|puntos|comercio cerca|donde abrir|cadena completa/i, "store"],
+  [/horas|min|minutos|al centro/i, "clock"],
+  [/destino|país|paises|países|origen|salida/i, "globe"],
+  [/mes|temporada|semanas|ytd|embarque|\d{2} a \d{2}/i, "calendar"],
+  [/categor|familia|línea|canasta/i, "layers"],
+  [/promesa|margen|repartido|leíd|leído|concentración/i, "trending-up"],
+  [/gasto|ticket|mercado|import|export|fob|insumos|acumulado/i, "coins"],
+  [/productos|documentos|padrón|fertilizante/i, "file-check"]
+];
+function iconoKpi(texto) {
+  for (var i = 0; i < ICONO_KPI.length; i++)
+    if (ICONO_KPI[i][0].test(texto)) return ICONO_KPI[i][1];
+  return "";
+}
+function ponerIconosKpi(raiz) {
+  (raiz || document).querySelectorAll(".kpis .l").forEach(function (l) {
+    if (l.querySelector(".ico") || l.closest(".sk")) return;
+    var n = iconoKpi(l.textContent.trim());
+    if (!n) return;
+    l.insertAdjacentHTML("afterbegin",
+      '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>');
+  });
+}
+/* Las parrillas se llenan al llegar los datos; el observador corre antes de
+   pintar, así que el ícono aparece con la cifra y no después. */
+if (window.MutationObserver) {
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var t = muts[i].target;
+      if (t.classList && t.classList.contains("kpis")) { ponerIconosKpi(t.parentNode); return; }
+    }
+  }).observe(document.getElementById("vistas") || document.body, { childList: true, subtree: true });
+}
+
 /* ---------------------------------------------------- carga por vista -- */
 /* El código de cada vista vive en vistas/<vista>.js y se baja la primera vez
    que se abre esa vista. app.js tiene lo común —router, formato, tablas,

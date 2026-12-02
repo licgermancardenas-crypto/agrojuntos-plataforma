@@ -968,3 +968,36 @@ header.top{background:var(--surf); border:1px solid var(--line);
   .vcab:has(> .vcab-img){grid-template-columns:72px minmax(0,1fr)}
   .vcab > .vcab-img{width:72px; height:45px}
 }
+
+/* ------------------------------------------------ íconos (Lucide, ISC) -- */
+/* Un solo juego de íconos de línea; el color sale de currentColor. */
+.ico{width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px}
+/* Menú: el ícono de cada módulo, en el color de su grupo; el activo, en el
+   del acento. */
+#nav a{display:flex; align-items:center}
+#nav a .ico{margin-right:8px; color:color-mix(in srgb, var(--firma, var(--forest)) 80%, var(--muted))}
+#nav a.on .ico{color:var(--forest)}
+/* KPI: en la esquina superior derecha del recuadro, fuera del flujo del
+   texto. Delante del rótulo le sumaba ancho: rótulos largos pasaban a dos
+   líneas y la parrilla crecía por encima del alto reservado (CLS 0.33 en
+   Expansión). Así no ocupa lugar y no puede mover nada. */
+.kpis > div{position:relative}
+.kpis .l .ico{position:absolute; top:12px; right:12px; width:15px; height:15px;
+  color:color-mix(in srgb, var(--firma, var(--forest)) 65%, var(--faint)); display:none}
+/* Solo donde cada recuadro tiene lugar (~240 px): con menos, el ícono pisaba
+   cifras largas como «US$ 14,790 MM». El ancho de la parrilla manda, según
+   cuántas columnas tiene; donde no entra, el KPI queda como estaba. */
+.kpis{container-type:inline-size}
+@container (min-width:720px){
+  .kpis[data-n="2"] .l .ico,.kpis[data-n="3"] .l .ico{display:block}
+}
+@container (min-width:760px){
+  .kpis.jer .l .ico{display:block}
+}
+@container (min-width:1040px){
+  .kpis[data-n="4"] .l .ico{display:block}
+}
+@container (min-width:1200px){
+  .kpis[data-n="5"] .l .ico{display:block}
+}

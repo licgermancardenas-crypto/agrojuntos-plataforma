@@ -20,6 +20,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import iconos_def  # noqa: E402
+
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 D = Path(__file__).resolve().parent.parent / "dashboard"
 CRED = json.loads((D / "img" / "creditos.json").read_text(encoding="utf-8"))
@@ -70,11 +73,98 @@ def e(s):
     return html.escape(s, quote=True)
 
 
+def ico(n):
+    return f'<svg class="ico" aria-hidden="true"><use href="#i-{n}"/></svg>'
+
+
+def nf(v, d=0):
+    return f"{v:,.{d}f}"
+
+
 def usd(v):
     if v >= 1e9:
         return "US$ " + f"{v / 1e6:,.0f}" + " MM"
     return "US$ " + f"{v / 1e6:,.1f}" + " MM"
 
+
+# ------------------------------------------------- figuras con datos reales --
+MES_L = {"Ene": "enero", "Feb": "febrero", "Mar": "marzo", "Abr": "abril", "May": "mayo",
+         "Jun": "junio", "Jul": "julio", "Ago": "agosto", "Set": "setiembre", "Sep": "setiembre",
+         "Oct": "octubre", "Nov": "noviembre", "Dic": "diciembre"}
+
+
+def fig_curva():
+    cur = RES["curva"]
+    mx = max(x["pct"] for x in cur)
+    top4 = [x["m"] for x in sorted(cur, key=lambda x: -x["pct"])[:4]]
+    pico = max(cur, key=lambda x: x["pct"])
+    conc = sum(x["pct"] for x in cur if x["m"] in top4)
+    W, H, base, alto = 300, 130, 108, 84
+    bw = W / len(cur)
+    barras = []
+    for i, x in enumerate(cur):
+        h = alto * x["pct"] / mx
+        cls = "pico" if x is pico else ("fuerte" if x["m"] in top4 else "")
+        barras.append(f'<rect class="fb {cls}" x="{i * bw + 3:.1f}" y="{base - h:.1f}" '
+                      f'width="{bw - 6:.1f}" height="{h:.1f}" rx="2"/>'
+                      f'<text class="ft" x="{i * bw + bw / 2:.1f}" y="{base + 14}">{x["m"][0]}</text>')
+    orden = [x["m"] for x in cur]
+    idx = sorted(orden.index(m) for m in top4)
+    seguidos = all(idx[i] == idx[i - 1] + 1 for i in range(1, len(idx)))
+    tramo = (f"entre {MES_L[orden[idx[0]]]} y {MES_L[orden[idx[-1]]]}" if seguidos
+             else "en " + ", ".join(MES_L[orden[i]] for i in idx))
+    frase = (f"El {nf(conc)}% de la demanda de insumos cae {tramo}; el pico es "
+             f"{MES_L[pico['m']]} ({nf(pico['pct'], 1)}% del año).")
+    aria = "Demanda de insumos por mes, en % del año: " + ", ".join(
+        f"{MES_L[x['m']]} {nf(x['pct'], 1)}%" for x in cur) + "."
+    return ("calendar", "Demanda mes a mes", W, H, "".join(barras), aria, frase, "/#resumen")
+
+
+def fig_embudo():
+    emb = RES["embudo"]
+    base = emb[0]["v"]
+    W, H = 300, 130
+    filas = []
+    for i, x in enumerate(emb):
+        w = max(4, 290 * x["v"] / base)
+        y = 6 + i * 31
+        filas.append(f'<rect class="fb {"fuerte" if i == 2 else "pico" if i == 3 else ""}" x="0" y="{y}" '
+                     f'width="{w:.1f}" height="12" rx="2"/>'
+                     f'<text class="ft fl" x="0" y="{y + 25}">{e(x["n"])} · {nf(x["v"])}</text>')
+    frase = (f"De {nf(emb[0]['v'])} productores agropecuarios, {nf(K['clientes'])} ya compran "
+             f"insumos y {nf(K['credito'])} compran a crédito.")
+    aria = "Embudo: " + "; ".join(f"{x['n']} {nf(x['v'])}" for x in emb) + "."
+    return ("funnel", "De productores a clientes", W, H, "".join(filas), aria, frase, "/#resumen")
+
+
+def fig_sam():
+    regs = sorted(RES["regiones"], key=lambda r: -r["sam"])
+    top = regs[:6]
+    mx = top[0]["sam"]
+    cinco = sum(r["sam"] for r in regs[:5])
+    W, H = 300, 130
+    filas = []
+    for i, r in enumerate(top):
+        y = 4 + i * 21
+        w = 150 * r["sam"] / mx
+        filas.append(f'<text class="ft fl" x="0" y="{y + 11}">{e(r["n"])}</text>'
+                     f'<rect class="fb {"pico" if i == 0 else "fuerte"}" x="92" y="{y + 1}" '
+                     f'width="{w:.1f}" height="12" rx="2"/>'
+                     f'<text class="ft fl" x="{98 + w:.1f}" y="{y + 11}">{usd(r["sam"]).replace("US$ ", "")}</text>')
+    frase = (f"Cinco departamentos suman el {nf(100 * cinco / K['sam'])}% del SAM de "
+             f"{usd(K['sam'])}.")
+    aria = "SAM por departamento, los seis mayores: " + "; ".join(
+        f"{r['n']} {usd(r['sam'])}" for r in top) + "."
+    return ("map-pinned", "El SAM por departamento", W, H, "".join(filas), aria, frase, "/#departamentos")
+
+
+figuras = []
+for icono, titulo, W, H, cuerpo, aria, frase, ruta in (fig_curva(), fig_embudo(), fig_sam()):
+    figuras.append(f'''      <figure class="ld-fig">
+        <figcaption><span class="ld-fig-t">{ico(icono)}{e(titulo)}</span></figcaption>
+        <svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(aria)}">{cuerpo}</svg>
+        <p>{e(frase)} <a href="{ruta}">Ver en el panel</a></p>
+      </figure>''')
 
 portada = next(c for c in CRED if c["id"] == "portada")
 mods = [c for c in CRED if c["id"] != "portada"]
@@ -90,7 +180,7 @@ for nombre, clave in GRUPOS:
         <img src="/{a480}" srcset="/{a480} 480w, /{a800} 800w"
              sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
              width="480" height="300" loading="lazy" decoding="async" alt="">
-        <span class="ld-card-txt"><strong>{e(c["modulo"])}</strong>
+        <span class="ld-card-txt"><strong>{ico(iconos_def.MODULO[c["id"]])}{e(c["modulo"])}</strong>
         <span>{e(DESC[c["id"]])}</span></span></a></li>''')
     bloques.append(f'''  <section class="ld-grupo" data-grupo="{clave}" aria-labelledby="g-{clave}">
     <h3 class="ld-gt" id="g-{clave}">{e(nombre)}</h3>
@@ -176,6 +266,15 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";}})();
            alt="Captura de la vista Resumen: TAM de {usd(K["tam"])} y SAM de {usd(K["sam"])}, barras de demanda mensual con el pico en octubre y mapa del Perú con burbujas del SAM por departamento.">
       <figcaption>Captura de la plataforma, vista Resumen, tema oscuro.</figcaption>
     </figure>
+  </section>
+
+  <section class="ld-cifras-sec" aria-labelledby="ld-cifras-t">
+    <span class="ld-eyebrow">En cifras</span>
+    <h2 id="ld-cifras-t">Lo que muestran los datos</h2>
+    <div class="ld-figs">
+{chr(10).join(figuras)}
+    </div>
+    <p class="ld-fuente">Figuras armadas con los mismos datos que la plataforma (modelo v3 de AgroJuntos sobre INEI, MIDAGRI y SUNAT).</p>
   </section>
 
   <section class="ld-modulos" aria-labelledby="ld-modulos-t">

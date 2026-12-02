@@ -951,3 +951,20 @@ header.top{background:var(--surf); border:1px solid var(--line);
 #nav .grupo .gt{color:color-mix(in srgb, var(--firma) 70%, var(--faint))}
 @media (min-width:901px){ #nav .grupo a.on::before{color:var(--firma)} }
 .vcab:not(:has(.hallazgo)){margin-bottom:var(--e-md)}
+
+/* ------------------------------------- imagen de cada módulo (landing) -- */
+/* La misma imagen y el mismo recorte 16:10 que su tarjeta en /landing, en
+   chico, junto al rótulo de la vista. Comparte fila solo con el rótulo: la
+   frase de hallazgo, debajo, conserva su ancho (y su alto reservado). El
+   tamaño está fijo en CSS: nada salta al llegar la imagen. Decorativa
+   (alt=""): el rótulo ya dice qué vista es. */
+.vcab:has(> .vcab-img){display:grid; grid-template-columns:96px minmax(0,1fr);
+  column-gap:var(--e-md); align-items:center}
+.vcab > .vcab-img{width:96px; height:60px; object-fit:cover; border-radius:var(--r-md);
+  border:1px solid color-mix(in srgb, var(--firma, var(--forest)) 45%, var(--line));
+  background:var(--surf3)}
+.vcab:has(> .vcab-img) > .hallazgo{grid-column:1 / -1}
+@media (max-width:820px){
+  .vcab:has(> .vcab-img){grid-template-columns:72px minmax(0,1fr)}
+  .vcab > .vcab-img{width:72px; height:45px}
+}

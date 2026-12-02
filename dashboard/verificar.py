@@ -1821,6 +1821,10 @@ with sync_playwright() as pw:
                                          "mercado.json"), encoding="utf-8"))
     pg.evaluate("() => location.hash = '#productos'")
     pg.wait_for_selector("#tAduanas tbody tr td", timeout=25000)
+    # La cifra, no una celda cualquiera: desde la carga por vista la tabla
+    # puede tener todavía las filas del esqueleto.
+    pg.wait_for_function("() => { const v = document.querySelector('#proKpis > div:nth-child(3) .v');"
+                         " return v && /[0-9]/.test(v.textContent); }", timeout=25000)
     pg.wait_for_timeout(500)
     _cerr = [a for a in EX2["anios_con_dato"]
              if a < EX2["anio_en_curso"]][-1]
@@ -2807,6 +2811,79 @@ with sync_playwright() as pw:
     if saltan:
         print("  LA VISTA SALTA AL ABRIR (CLS >= 0.1): " + "; ".join(saltan))
         ok = False
+
+    # La landing (/landing): página propia, sin app.js. La portada y las 17
+    # imágenes tienen que cargar, cada tarjeta abrir su módulo y el botón
+    # principal llevar al Resumen.
+    print("\nlanding")
+    _MOD = {"/#resumen", "/#canasta", "/#precios", "/#productos", "/#departamentos",
+            "/#territorios", "/mapa", "/#logistica", "/#expansion", "/#empresas",
+            "/#fichas", "/#registro", "/#comercio", "/#importacion", "/#exportacion",
+            "/#metodo", "/#decisiones"}
+    for ancho, alto in ((1440, 900), (390, 844)):
+        cx = b.new_context(viewport={"width": ancho, "height": alto})
+        cx.add_init_script(_CLS)
+        px = cx.new_page()
+        pedidos_ld = []
+        px.on("request", lambda r: pedidos_ld.append(r.url))
+        px.on("console", lambda m: errores.append("landing: " + m.text) if m.type == "error" else None)
+        px.on("pageerror", lambda e: errores.append("landing: " + str(e)))
+        px.goto(BASE + "/landing", wait_until="networkidle")
+        px.wait_for_timeout(800)
+        cls = px.evaluate("window.__cls")
+        hero = px.evaluate("() => { const i = document.querySelector('.ld-hero-img');"
+                           " return [i.complete && i.naturalWidth > 0, i.alt.length > 0]; }")
+        # Las tarjetas cargan en diferido: se recorren para que entren en pantalla.
+        px.evaluate("async () => { for (const c of document.querySelectorAll('.ld-card'))"
+                    " { c.scrollIntoView(); await new Promise(r => setTimeout(r, 60)); } }")
+        px.wait_for_timeout(1500)
+        cartas = px.evaluate("() => [...document.querySelectorAll('.ld-card')].map(a =>"
+                             " [a.getAttribute('href'), a.querySelector('img').complete &&"
+                             " a.querySelector('img').naturalWidth > 0])")
+        rutas = {c[0] for c in cartas}
+        sin_img = [c[0] for c in cartas if not c[1]]
+        boton = px.evaluate("() => document.querySelector('.ld-hero-txt .ld-btn').getAttribute('href')")
+        if not all(hero):
+            print("  LA FOTO DE PORTADA NO CARGA O NO TIENE ALT"); ok = False
+        if len(cartas) != 17 or rutas != _MOD:
+            print(f"  TARJETAS: {len(cartas)}, rutas distintas del menú: {sorted(rutas ^ _MOD)}"); ok = False
+        if sin_img:
+            print(f"  IMÁGENES SIN CARGAR: {sin_img}"); ok = False
+        if boton != "/#resumen":
+            print(f"  EL BOTÓN PRINCIPAL LLEVA A {boton}"); ok = False
+        if any("/app.js" in u for u in pedidos_ld):
+            print("  LA LANDING CARGA app.js"); ok = False
+        if cls >= 0.1:
+            print(f"  LA LANDING SALTA AL ABRIR a {ancho}px: {cls:.3f}"); ok = False
+        print(f"  {ancho}px: portada ok, {len(cartas)} tarjetas con imagen, "
+              f"{len(cartas) - len(sin_img)} cargadas, sin app.js, CLS {cls:.3f}")
+        cx.close()
+
+    # Las tarjetas abren su módulo: un hash, otro hash y el atlas.
+    cx = b.new_context(viewport={"width": 1440, "height": 900})
+    px = cx.new_page()
+    for ruta, sel in (("/#canasta", "#v-canasta.on"), ("/#exportacion", "#v-exportacion.on"),
+                      ("/mapa", "#map")):
+        px.goto(BASE + "/landing", wait_until="domcontentloaded")
+        px.click(f'.ld-card[href="{ruta}"]')
+        try:
+            px.wait_for_selector(sel, timeout=20000)
+            print(f"  tarjeta {ruta}: abre {px.url.replace(BASE, '')}")
+        except Exception:
+            print(f"  LA TARJETA {ruta} NO ABRE SU MÓDULO ({px.url})"); ok = False
+    px.goto(BASE + "/landing", wait_until="domcontentloaded")
+    px.click(".ld-hero-txt .ld-btn")
+    px.wait_for_selector("#v-resumen.on #kpis .v", timeout=30000)
+    print("  botón principal: abre el Resumen")
+    # Las 16 miniaturas del panel (encabezado de cada vista) responden.
+    malas = px.evaluate("async () => { const r = []; for (const i of"
+                        " document.querySelectorAll('.vcab-img')) { const x = await fetch(i.src);"
+                        " if (!x.ok) r.push(i.src); } return [document.querySelectorAll('.vcab-img').length, r]; }")
+    if malas[0] != 16 or malas[1]:
+        print(f"  MINIATURAS DEL PANEL: {malas}"); ok = False
+    else:
+        print("  16 miniaturas del panel: responden")
+    cx.close()
 
     # La portada (/portada) es otra página: no carga app.js, y cada cifra
     # que muestra tiene que ser la de resumen.json escrita con formato.js.

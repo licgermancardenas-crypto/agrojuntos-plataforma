@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroJuntos · Inteligencia del mercado de insumos agrícolas del Perú</title>
+<meta name="description" content="Plataforma de inteligencia del mercado peruano de insumos agrícolas, construida sobre fuentes oficiales: tamaño del mercado, territorios, empresas y comercio exterior.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+<!-- La foto de portada es el elemento mayor de la primera pantalla: se pide
+     primero y con prioridad alta. -->
+<link rel="preload" as="image" href="/img/landing/portada-1280.webp" imagesrcset="/img/landing/portada-768.webp 768w, /img/landing/portada-1280.webp 1280w, /img/landing/portada-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fuentes.css?v=dc245000">
+<link rel="stylesheet" href="/tokens.css?v=908934d4">
+<link rel="stylesheet" href="/landing.css?v=022491a8">
+<script>
+/* Mismo criterio de tema que el panel: oscuro salvo elección guardada. */
+(function(){var t=null;try{t=localStorage.getItem("tema");}catch(e){}
+if(t==="light")document.documentElement.dataset.theme="light";
+else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
+</script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="ld-hero">
+  <img class="ld-hero-img" src="/img/landing/portada-1280.webp" srcset="/img/landing/portada-768.webp 768w, /img/landing/portada-1280.webp 1280w, /img/landing/portada-1920.webp 1920w"
+       sizes="100vw" width="1920" height="1280" fetchpriority="high" decoding="async"
+       alt="Andenes y campos de cultivo de Arequipa al amanecer, con montañas al fondo.">
+  <div class="ld-hero-velo" aria-hidden="true"></div>
+  <nav class="ld-barra" aria-label="Principal">
+    <a class="ld-marca" href="/landing">AgroJuntos</a>
+    <a class="ld-btn ld-btn-sec" href="/#resumen">Explorar el panel</a>
+  </nav>
+  <div class="ld-hero-txt">
+    <span class="ld-eyebrow">Inteligencia de mercado · Perú</span>
+    <h1>El mercado de insumos agrícolas del Perú, medido.</h1>
+    <p>AgroJuntos estima cuánto vale el mercado de fertilizantes y fitosanitarios, dónde
+      está, quién compra y en qué mes, sobre fuentes oficiales: MIDAGRI, INEI, SENASA y SUNAT.</p>
+    <dl class="ld-cifras">
+      <div><dt>Mercado total (TAM)</dt><dd>US$ 1,734 MM</dd></div>
+      <div><dt>Atendible hoy (SAM)</dt><dd>US$ 512.3 MM</dd></div>
+      <div><dt>Clientes</dt><dd>156,880</dd></div>
+    </dl>
+    <a class="ld-btn" href="/#resumen">Explorar el panel</a>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="ld-captura" aria-labelledby="ld-captura-t">
+    <div class="ld-captura-txt">
+      <span class="ld-eyebrow">Así se ve el Resumen</span>
+      <h2 id="ld-captura-t">La demanda mes a mes y el SAM de cada departamento, en una vista.</h2>
+      <p>Captura real de la vista Resumen: el tamaño del mercado, la demanda de cada mes
+        con su pico y el mapa del SAM por departamento, con capas de provincias, hexágonos
+        y red vial.</p>
+      <a class="ld-btn ld-btn-sec" href="/#resumen">Abrir el Resumen</a>
+    </div>
+    <figure class="ld-captura-fig">
+      <img src="/img/landing/resumen-captura-1200.webp"
+           srcset="/img/landing/resumen-captura-720.webp 720w, /img/landing/resumen-captura-1200.webp 1200w"
+           sizes="(max-width: 900px) 92vw, 720px" width="1200" height="693"
+           loading="lazy" decoding="async"
+           alt="Captura de la vista Resumen: TAM de US$ 1,734 MM y SAM de US$ 512.3 MM, barras de demanda mensual con el pico en octubre y mapa del Perú con burbujas del SAM por departamento.">
+      <figcaption>Captura de la plataforma, vista Resumen, tema oscuro.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ld-modulos" aria-labelledby="ld-modulos-t">
+    <span class="ld-eyebrow">17 módulos</span>
+    <h2 id="ld-modulos-t">Todo lo que hay en el panel</h2>
+  <section class="ld-grupo" data-grupo="mercado" aria-labelledby="g-mercado">
+    <h3 class="ld-gt" id="g-mercado">Mercado</h3>
+    <ul class="ld-cards">
+      <li><a class="ld-card" href="/#resumen">
+        <img src="/img/modulos/resumen-480.webp" srcset="/img/modulos/resumen-480.webp 480w, /img/modulos/resumen-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Resumen</strong>
+        <span>Tamaño del mercado (TAM y SAM), embudo de productores a clientes, demanda mes a mes y las 24 regiones ordenadas por atractivo.</span></span></a></li>
+      <li><a class="ld-card" href="/#canasta">
+        <img src="/img/modulos/canasta-480.webp" srcset="/img/modulos/canasta-480.webp 480w, /img/modulos/canasta-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Canasta</strong>
+        <span>Qué insumo se compra, para qué cultivo y en qué mes, por departamento.</span></span></a></li>
+      <li><a class="ld-card" href="/#precios">
+        <img src="/img/modulos/precios-480.webp" srcset="/img/modulos/precios-480.webp 480w, /img/modulos/precios-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Precios</strong>
+        <span>Precio de los cultivos de la canasta por año, en soles de hoy, según el Gran Mercado Mayorista de Lima.</span></span></a></li>
+      <li><a class="ld-card" href="/#productos">
+        <img src="/img/modulos/productos-480.webp" srcset="/img/modulos/productos-480.webp 480w, /img/modulos/productos-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Productos</strong>
+        <span>Qué se cultiva, qué se exporta y por qué aduana sale, por departamento.</span></span></a></li>
+      <li><a class="ld-card" href="/#departamentos">
+        <img src="/img/modulos/departamentos-480.webp" srcset="/img/modulos/departamentos-480.webp 480w, /img/modulos/departamentos-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Departamentos</strong>
+        <span>Ficha de cada departamento: mercado, clientes, cultivos, logística y estacionalidad.</span></span></a></li>
+    </ul>
+  </section>
+  <section class="ld-grupo" data-grupo="territorio" aria-labelledby="g-territorio">
+    <h3 class="ld-gt" id="g-territorio">Territorio</h3>
+    <ul class="ld-cards">
+      <li><a class="ld-card" href="/#territorios">
+        <img src="/img/modulos/territorios-480.webp" srcset="/img/modulos/territorios-480.webp 480w, /img/modulos/territorios-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Territorios</strong>
+        <span>Los 57 territorios de venta, con su mercado, el centro que los sirve y si se recorren en un día.</span></span></a></li>
+      <li><a class="ld-card" href="/mapa">
+        <img src="/img/modulos/mapa-480.webp" srcset="/img/modulos/mapa-480.webp 480w, /img/modulos/mapa-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Mapa</strong>
+        <span>Atlas con sectores, hexágonos, provincias, territorios, red vial y centros, y un mapa propio por departamento, territorio y provincia.</span></span></a></li>
+      <li><a class="ld-card" href="/#logistica">
+        <img src="/img/modulos/logistica-480.webp" srcset="/img/modulos/logistica-480.webp 480w, /img/modulos/logistica-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Logística</strong>
+        <span>Horas al centro provincial y al puerto, y lo que cuesta servir cada región.</span></span></a></li>
+      <li><a class="ld-card" href="/#expansion">
+        <img src="/img/modulos/expansion-480.webp" srcset="/img/modulos/expansion-480.webp 480w, /img/modulos/expansion-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Expansión</strong>
+        <span>Qué centros de distribución abrir primero según el radio que se acepte, y las rutas de visita.</span></span></a></li>
+    </ul>
+  </section>
+  <section class="ld-grupo" data-grupo="empresas" aria-labelledby="g-empresas">
+    <h3 class="ld-gt" id="g-empresas">Empresas</h3>
+    <ul class="ld-cards">
+      <li><a class="ld-card" href="/#empresas">
+        <img src="/img/modulos/empresas-480.webp" srcset="/img/modulos/empresas-480.webp 480w, /img/modulos/empresas-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Directorio</strong>
+        <span>Directorio de empresas con RUC: clase, región, territorio de venta y comercio exterior, con búsqueda y filtros.</span></span></a></li>
+      <li><a class="ld-card" href="/#fichas">
+        <img src="/img/modulos/fichas-480.webp" srcset="/img/modulos/fichas-480.webp 480w, /img/modulos/fichas-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Fichas</strong>
+        <span>Fichas de 6,060 productos y 686 moléculas: precio, concentración y, por cultivo y plaga, las opciones con su carencia.</span></span></a></li>
+      <li><a class="ld-card" href="/#registro">
+        <img src="/img/modulos/registro-480.webp" srcset="/img/modulos/registro-480.webp 480w, /img/modulos/registro-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Registro</strong>
+        <span>El padrón técnico de SENASA con la concentración leída de cada etiqueta y el documento que respalda cada dato.</span></span></a></li>
+    </ul>
+  </section>
+  <section class="ld-grupo" data-grupo="comercio" aria-labelledby="g-comercio">
+    <h3 class="ld-gt" id="g-comercio">Comercio exterior</h3>
+    <ul class="ld-cards">
+      <li><a class="ld-card" href="/#comercio">
+        <img src="/img/modulos/comercio-480.webp" srcset="/img/modulos/comercio-480.webp 480w, /img/modulos/comercio-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Comercio</strong>
+        <span>Importadores de insumos y agroexportadores lado a lado, cada mitad con su período declarado.</span></span></a></li>
+      <li><a class="ld-card" href="/#importacion">
+        <img src="/img/modulos/importacion-480.webp" srcset="/img/modulos/importacion-480.webp 480w, /img/modulos/importacion-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Importación</strong>
+        <span>Qué importa el agro peruano, por categoría y partida, desde los manifiestos de aduanas.</span></span></a></li>
+      <li><a class="ld-card" href="/#exportacion">
+        <img src="/img/modulos/exportacion-480.webp" srcset="/img/modulos/exportacion-480.webp 480w, /img/modulos/exportacion-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Exportación</strong>
+        <span>Cinco años de agroexportación medida: qué sale, a dónde, de qué departamento y quién embarca.</span></span></a></li>
+    </ul>
+  </section>
+  <section class="ld-grupo" data-grupo="metodologia" aria-labelledby="g-metodologia">
+    <h3 class="ld-gt" id="g-metodologia">Metodología</h3>
+    <ul class="ld-cards">
+      <li><a class="ld-card" href="/#metodo">
+        <img src="/img/modulos/metodo-480.webp" srcset="/img/modulos/metodo-480.webp 480w, /img/modulos/metodo-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Método</strong>
+        <span>Cómo se calcula el mercado, contra qué se contrastó, las fuentes y los límites de lo que se afirma.</span></span></a></li>
+      <li><a class="ld-card" href="/#decisiones">
+        <img src="/img/modulos/decisiones-480.webp" srcset="/img/modulos/decisiones-480.webp 480w, /img/modulos/decisiones-800.webp 800w"
+             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 360px"
+             width="480" height="300" loading="lazy" decoding="async" alt="">
+        <span class="ld-card-txt"><strong>Decisiones</strong>
+        <span>Las decisiones del proyecto —qué contar, dónde estar, cómo servir— con la evidencia de cada una y qué la daría vuelta.</span></span></a></li>
+    </ul>
+  </section>
+  </section>
+</main>
+
+<footer class="ld-pie">
+  <p><b>Fuentes de los datos.</b> MIDAGRI, INEI (IV Censo Nacional Agropecuario 2012,
+    costos de producción ENA 2018), SENASA (padrón y etiquetas) y SUNAT (padrón RUC y
+    manifiestos de aduanas). Las cifras de mercado son estimaciones del modelo de
+    AgroJuntos sobre esas fuentes; la metodología está en <a href="/#metodo">Método</a>.</p>
+  <details class="ld-creditos">
+    <summary>Créditos de las imágenes</summary>
+    <ul>
+      <li><b>Portada</b>: Matthew Mayer · <a href="https://www.pexels.com/photo/stunning-landscape-in-arequipa-peru-at-dawn-29756103/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Resumen</b>: Sam McCool · <a href="https://www.pexels.com/photo/aerial-view-of-vast-green-farmland-at-sunset-33786597/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Canasta</b>: Mariam Antadze · <a href="https://www.pexels.com/photo/assorted-beans-placed-in-rows-on-white-fabric-5913170/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Precios</b>: Bia Limova · <a href="https://www.pexels.com/photo/financial-analysis-with-calculator-and-documents-33175651/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Productos</b>: fabersam (Pixabay) · <a href="https://pixabay.com/photos/fertilizer-white-balls-pearls-5201380/" rel="noopener">ficha</a> · <a href="https://pixabay.com/service/license-summary" rel="noopener">Pixabay Content License</a>.</li>
+      <li><b>Departamentos</b>: Alexis Eco · <a href="https://commons.wikimedia.org/wiki/File:Departamentos_del_Per%C3%BA.svg" rel="noopener">ficha</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>. Adaptación: rasterizado a PNG por Wikimedia, compuesto sobre fondo claro, recortado a 16:10 y convertido a WebP.</li>
+      <li><b>Territorios</b>: Viajes con Astro Cartografía · <a href="https://unsplash.com/photos/a-river-running-through-a-lush-green-valley-GeIMAtqkFhM" rel="noopener">ficha</a> · <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>. Ubicada por la ficha en Caral, valle de Supe.</li>
+      <li><b>Mapa</b>: Maulucioni (derivada de «South America satellite») · <a href="https://commons.wikimedia.org/wiki/File:Imagen_satelital_de_Per%C3%BA.jpg" rel="noopener">ficha</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>. Adaptación: recortada a 16:10 y convertida a WebP.</li>
+      <li><b>Logística</b>: Marek Piwnicki · <a href="https://www.pexels.com/photo/rural-road-in-rainy-peruvian-countryside-33461179/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Expansión</b>: Hyukman Kwon · <a href="https://www.pexels.com/photo/man-and-woman-talking-and-looking-on-a-field-13212978/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Directorio</b>: Centre for Ageing Better · <a href="https://www.pexels.com/photo/employees-looking-at-the-clipboard-while-standing-near-metal-shelves-13804490/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Fichas</b>: Miguel González · <a href="https://www.pexels.com/photo/a-woman-is-standing-behind-a-counter-in-a-store-28153646/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>. Tomada en una tienda de Lerma de Villada (México), según la ficha.</li>
+      <li><b>Registro</b>: MART PRODUCTION · <a href="https://www.pexels.com/photo/a-businessman-signing-documents-on-a-clipboard-7643734/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Comercio</b>: Daniel Reynaga · <a href="https://www.pexels.com/photo/the-big-port-27744456/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Importación</b>: Jubair Hosen Junet · <a href="https://www.pexels.com/photo/workers-loading-sacks-onto-a-truck-outside-warehouse-29948458/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Exportación</b>: Mark Stebnicki · <a href="https://www.pexels.com/photo/top-view-of-containers-with-blueberries-2478276/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Método</b>: SHVETS production · <a href="https://www.pexels.com/photo/a-magnifying-glass-on-a-graphing-paper-and-green-pen-9743042/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+      <li><b>Decisiones</b>: Mikael Blomkvist · <a href="https://www.pexels.com/photo/a-group-of-people-with-graphs-and-pie-charts-on-table-6476258/" rel="noopener">ficha</a> · <a href="https://pexels.com/license" rel="noopener">Pexels License</a>.</li>
+    </ul>
+    <p>Los dos mapas de Wikimedia Commons se publican aquí adaptados (recorte 16:10 y
+      conversión a WebP; el de departamentos, además, compuesto sobre fondo claro) bajo la
+      misma licencia CC BY-SA 4.0.</p>
+  </details>
+</footer>
+</body>
+</html>

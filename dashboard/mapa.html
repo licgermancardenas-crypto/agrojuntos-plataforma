@@ -483,6 +483,54 @@ html.embed .navmov{display:none}
 .aj-cred a{color:var(--muted); text-decoration:underline}
 @media (max-width:700px){ .aj-pfoto img{aspect-ratio:16/8} .aj-ptxt{padding:8px 10px 9px}
   .mapwrap.con-globo .legend{display:none} }
+/* ------------------------------------------ puertos: galería y satélite 3D */
+.aj-mini{display:block; width:200px; height:125px; object-fit:cover; border-radius:6px; margin:0 0 7px}
+.aj-satbtn{margin-top:9px; width:100%; font:inherit; font-size:12.5px; font-weight:600; padding:7px 10px;
+  border-radius:7px; border:1px solid var(--forest); background:var(--forest); color:var(--sobre-acento); cursor:pointer}
+.puertos{margin:18px 0 6px}
+.p-cab h2{margin:2px 0 4px; font-size:20px}
+.p-cab p{margin:0 0 12px; color:var(--ink2); font-size:13.5px; max-width:70ch}
+.pgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+@media (max-width:1100px){ .pgrid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:520px){ .pgrid{grid-template-columns:1fr} }
+.pcard{background:var(--surf); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  display:flex; flex-direction:column; box-shadow:var(--shadow)}
+.pcard img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:var(--line)}
+.pc-txt{padding:10px 12px 12px; display:flex; flex-direction:column; gap:2px; flex:1}
+.pc-txt h3{margin:0; font-size:15px}
+.pc-txt .m{color:var(--muted); font-size:12px}
+.pc-acc{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+.pc-acc button{font:inherit; font-size:12px; padding:5px 9px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surf2); color:var(--ink)}
+.pc-acc button[data-sat]{border-color:var(--forest); background:var(--forest); color:var(--sobre-acento); font-weight:600}
+.pc-txt .aj-cred{margin-top:auto; padding-top:8px}
+.solo-gl3,.aj-satbtn{display:none}
+.con-gl3 .solo-gl3{display:inline-block}
+.con-gl3 .aj-satbtn{display:block}
+.sat3d{width:min(1180px,96vw); height:min(760px,92vh); padding:0; border:1px solid var(--line);
+  border-radius:12px; background:var(--surf); color:var(--ink); overflow:hidden}
+.sat3d[open]{display:flex; flex-direction:column}
+.sat3d::backdrop{background:rgba(0,0,0,.6)}
+.sat-cab{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px;
+  border-bottom:1px solid var(--line)}
+.sat-cab h2{margin:0; font-size:18px}
+.sat-cab .m{color:var(--muted); font-size:12px}
+.sat-acc{display:flex; gap:6px}
+.sat-acc button{font:inherit; font-size:13px; min-width:34px; padding:6px 10px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surf2); color:var(--ink)}
+.sat-cuerpo{flex:1; display:grid; grid-template-columns:1fr 280px; min-height:0}
+.satmap{position:relative; min-height:0}
+.sat-lado{border-left:1px solid var(--line); padding:12px; overflow-y:auto; font-size:12.5px}
+.sat-lado img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:8px}
+.sat-lado .m{color:var(--muted); line-height:1.45}
+.satmap .maplibregl-ctrl-attrib{font-size:10px}
+@media (max-width:760px){
+  .sat3d{width:100vw; height:100dvh; max-width:none; max-height:none; border-radius:0}
+  .sat-cuerpo{grid-template-columns:1fr; grid-template-rows:1fr auto}
+  .sat-lado{border-left:0; border-top:1px solid var(--line); max-height:34vh}
+  .sat-lado img{max-height:120px}
+  #satGiro{display:none}
+}
 </style>
 <script>
 /* El tema se fija antes de pintar: al final del documento, la página aparecería
@@ -751,6 +799,32 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
   </div>
 </div>
 
+<section class="puertos" id="puertos" aria-labelledby="puertosT">
+  <div class="p-cab">
+    <span class="eyebrow">Puertos</span>
+    <h2 id="puertosT">Los 16 puertos del atlas</h2>
+    <p>Foto de cada puerto y, en <b>Satélite 3D</b>, el puerto desde el aire sobre el relieve,
+       con los edificios de OpenStreetMap en volumen.</p>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<dialog id="sat3d" class="sat3d" aria-labelledby="satT">
+  <div class="sat-cab">
+    <div><h2 id="satT"></h2><div class="m" id="satM"></div></div>
+    <div class="sat-acc">
+      <button type="button" id="satAnt" aria-label="Puerto anterior">‹</button>
+      <button type="button" id="satGiro" aria-pressed="true">Pausar giro</button>
+      <button type="button" id="satSig" aria-label="Puerto siguiente">›</button>
+      <button type="button" id="satCerrar" aria-label="Cerrar">✕</button>
+    </div>
+  </div>
+  <div class="sat-cuerpo">
+    <div id="satmap" class="satmap" role="region" aria-label="Vista satelital 3D del puerto"></div>
+    <aside class="sat-lado"><div id="satFoto"></div><p class="m" id="satNota"></p></aside>
+  </div>
+</dialog>
+
 </main>
 
 <footer>
@@ -771,7 +845,9 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
   teselas de elevación Terrarium (Tilezen); SRTM y GMTED2010 por cortesía del
   U.S. Geological Survey, ETOPO1 de la NOAA. Mapa base: OpenFreeMap, © OpenMapTiles,
   datos © colaboradores de OpenStreetMap (ODbL). Fotos de puertos: Wikimedia
-  Commons; autor y licencia en la ficha de cada puerto.
+  Commons; autor y licencia en la ficha de cada puerto. Vista satelital: Sentinel-2
+  cloudless 2016 por EOX IT Services GmbH (contiene datos Copernicus Sentinel
+  modificados, 2016), CC BY 4.0.
 </footer>
 </div>
 
@@ -2659,10 +2735,12 @@ var GL = { activo:false };
       tip.innerHTML=fichaProv(PROVS[j]); tip.classList.add("on"); situarTip(cx,cy);
     } else {
       var p=st.puertos && enCapa(e,"aj-pue");
-      if(p){ tip.innerHTML="<b>"+p.properties.n+"</b><div class='m'>Puerto "+
+      if(p){ var mini=FOTOS[p.properties.n];
+             tip.innerHTML=(mini?"<img class='aj-mini' src='/"+esc(mini.archivo)+"' alt='' width='200' height='125'>":"")+
+               "<b>"+p.properties.n+"</b><div class='m'>Puerto "+
                (p.properties.tipo==="fluvial"?"fluvial":"marítimo")+
                (p.properties.alta?" · agroexportador principal":"")+"</div>"+
-               (FOTOS[p.properties.n]?"<div class='m' style='margin:6px 0 0'>Clic para ver la foto</div>":"");
+               (mini?"<div class='m' style='margin:6px 0 0'>Clic para la foto y la vista satelital 3D</div>":"");
              map.getCanvas().style.cursor="pointer";
              tip.classList.add("on"); situarTip(cx,cy); return; }
       map.getCanvas().style.cursor="";
@@ -2687,6 +2765,7 @@ var GL = { activo:false };
          "</a> · "+(c.licencia_url?"<a href='"+esc(c.licencia_url)+"' target='_blank' rel='noopener'>"+esc(c.licencia)+"</a>":esc(c.licencia))+
          (c.adaptacion?" · "+esc(c.adaptacion):"")+" · Wikimedia Commons</div>";
     }
+    h+="<button type='button' class='aj-satbtn' data-sat='"+esc(n)+"'>Ver en satélite 3D</button>";
     return h+"</div></div>";
   }
   function abrirPuerto(f){
@@ -2715,6 +2794,12 @@ var GL = { activo:false };
   };
   GL.zoom=function(f){ if(map) map.easeTo({zoom:map.getZoom()+Math.log2(f), duration:reducido?0:300}); };
   GL.sync=sincronizar;
+  GL.verPuerto=function(p){
+    if(!map) return;
+    var f={geometry:{coordinates:[p.lon,p.lat]}, properties:{n:p.n, tipo:p.tipo, alta:p.rel==="alta"?1:0}};
+    map.flyTo({center:[p.lon,p.lat], zoom:10, pitch:0, bearing:0, duration:reducido?0:1400, essential:true});
+    map.once("moveend", function(){ abrirPuerto(f); });
+  };
   GL.tema=function(){
     if(!map) return;
     var t=oscuro()?"dark":"light";
@@ -2808,6 +2893,164 @@ var GL = { activo:false };
   s.onload=function(){ try{ crear(); }catch(e){ console.warn("atlas GL:", e); } };
   s.onerror=function(){ console.warn("atlas GL: MapLibre no llegó; sigue el lienzo"); };
   document.head.appendChild(s);
+})();
+
+
+/* ================================================= puertos: galería y 3D ==
+   Debajo del mapa, la galería de los 16 puertos con su foto. Cada uno se
+   puede ver en el mapa o en «Satélite 3D»: el puerto desde el aire, como la
+   vista de refinerías de Pulso Energético. Esa vista pone la imagen
+   satelital sobre el relieve, levanta en volumen los edificios de
+   OpenStreetMap y gira despacio alrededor del puerto.
+
+   Imagen: Sentinel-2 cloudless 2016 de EOX (CC BY 4.0 según el propio
+   servicio; las capas de años posteriores son no comerciales y no se usan).
+   Es una imagen de 10 m por píxel: se ven muelles, rompeolas y patios, no
+   barcos ni grúas, y muestra el puerto como estaba en 2016. */
+(function(){
+  var SAT = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg";
+  var SAT_ATRIB = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless 2016</a> por EOX IT Services GmbH (contiene datos Copernicus Sentinel modificados, 2016), CC BY 4.0';
+  var DEM3 = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+  var OSM_ATRIB = 'OpenFreeMap © OpenMapTiles · datos © colaboradores de OpenStreetMap';
+  /* Lo que la imagen de 2016 no puede mostrar. */
+  var NOTA_SAT = { "Chancay":"El puerto de Chancay se inauguró en 2024: en la imagen de 2016 todavía no está." };
+  var reducido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FOTOS = {}, orden = PUE.map(function(p){ return p.n; });
+  function esc(t){ return String(t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function puerto(n){ return PUE.filter(function(p){ return p.n===n; })[0]; }
+  function tipo(p){ return "Puerto "+(p.tipo==="fluvial"?"fluvial":"marítimo")+(p.rel==="alta"?" · agroexportador principal":""); }
+  function hayGL(){ return !!(window.maplibregl && GL && GL.activo); }
+
+  /* ---------- galería ---------- */
+  function galeria(){
+    var g=document.getElementById("pgrid"); if(!g) return;
+    g.innerHTML = PUE.map(function(p){
+      var c=FOTOS[p.n];
+      return '<article class="pcard">'+
+        (c ? '<img src="/'+esc(c.archivo)+'" alt="'+esc(c.alt)+'" width="320" height="200" loading="lazy" decoding="async">' : '')+
+        '<div class="pc-txt"><h3>'+esc(p.n)+'</h3><div class="m">'+esc(tipo(p))+'</div>'+
+        '<div class="pc-acc"><button type="button" data-ver="'+esc(p.n)+'">Ver en el mapa</button>'+
+        '<button type="button" class="solo-gl3" data-sat="'+esc(p.n)+'">Satélite 3D</button></div>'+
+        (c ? '<div class="aj-cred">Foto: <a href="'+esc(c.ficha)+'" target="_blank" rel="noopener">'+esc(c.autor)+'</a> · '+esc(c.licencia)+'</div>' : '')+
+        '</div></article>';
+    }).join("");
+  }
+  document.addEventListener("click", function(e){
+    var b=e.target.closest && e.target.closest("[data-ver],[data-sat]");
+    if(!b) return;
+    if(b.hasAttribute("data-sat")){ abrir(b.getAttribute("data-sat")); return; }
+    var p=puerto(b.getAttribute("data-ver")); if(!p) return;
+    document.getElementById("mapwrap").scrollIntoView({behavior:reducido?"auto":"smooth", block:"center"});
+    if(GL && GL.activo) GL.verPuerto(p);
+    else { encuadrar([p.lon-.6,p.lat-.6,p.lon+.6,p.lat+.6]); draw(); }
+  });
+
+  /* ---------- satélite 3D ---------- */
+  var dlg=document.getElementById("sat3d"), smap=null, actual=null, girando=false, raf=0, marca=null;
+  function girar(){
+    if(!girando || !smap) return;
+    smap.setBearing(smap.getBearing()+0.06);
+    raf=requestAnimationFrame(girar);
+  }
+  function setGiro(on){
+    girando = on && !reducido;
+    var b=document.getElementById("satGiro");
+    b.setAttribute("aria-pressed", String(girando));
+    b.textContent = girando ? "Pausar giro" : "Girar";
+    cancelAnimationFrame(raf); if(girando) raf=requestAnimationFrame(girar);
+  }
+  function estilo(){
+    return {version:8, glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sources:{
+        sat:{type:"raster", tiles:[SAT], tileSize:256, maxzoom:15, attribution:SAT_ATRIB},
+        dem:{type:"raster-dem", tiles:[DEM3], tileSize:256, encoding:"terrarium", maxzoom:12,
+             attribution:"Relieve: Terrarium (SRTM/GMTED2010 USGS, ETOPO1 NOAA)"},
+        osm:{type:"vector", url:"https://tiles.openfreemap.org/planet", attribution:OSM_ATRIB}
+      },
+      layers:[
+        {id:"fondo", type:"background", paint:{"background-color":"#0b1612"}},
+        {id:"sat", type:"raster", source:"sat", paint:{"raster-saturation":0.1, "raster-contrast":0.08}},
+        {id:"edificios", type:"fill-extrusion", source:"osm", "source-layer":"building", minzoom:13,
+         paint:{"fill-extrusion-color":"#efe9dc", "fill-extrusion-opacity":0.82,
+                "fill-extrusion-height":["coalesce",["get","render_height"],6],
+                "fill-extrusion-base":["coalesce",["get","render_min_height"],0]}},
+        {id:"agua-nombre", type:"symbol", source:"osm", "source-layer":"water_name",
+         layout:{"text-field":["coalesce",["get","name:es"],["get","name"]], "text-font":["Noto Sans Italic"], "text-size":12},
+         paint:{"text-color":"#cfe8ff", "text-halo-color":"rgba(0,0,0,.7)", "text-halo-width":1.4}},
+        {id:"lugares", type:"symbol", source:"osm", "source-layer":"place", minzoom:9,
+         filter:["in",["get","class"],["literal",["city","town","village","suburb"]]],
+         layout:{"text-field":["coalesce",["get","name:es"],["get","name"]], "text-font":["Noto Sans Bold"],
+                 "text-size":["interpolate",["linear"],["zoom"],10,11,15,14]},
+         paint:{"text-color":"#ffffff", "text-halo-color":"rgba(0,0,0,.75)", "text-halo-width":1.6}}
+      ]};
+  }
+  function crearSat(){
+    smap=new maplibregl.Map({container:"satmap", style:estilo(), center:[actual.lon,actual.lat], zoom:13.4,
+      pitch:reducido?45:62, bearing:-20, maxZoom:15.5, minZoom:9, maxPitch:75,
+      attributionControl:{compact:true}});
+    smap.addControl(new maplibregl.NavigationControl({visualizePitch:true}), "top-right");
+    smap.addControl(new maplibregl.ScaleControl({unit:"metric"}), "bottom-left");
+    smap.on("styleimagemissing", function(e){
+      if(!smap.hasImage(e.id)) smap.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)}); });
+    var avisado=false;
+    smap.on("error", function(e){
+      var msg=String(e && e.error && e.error.message || "");
+      if(e.sourceId || e.tile || /Failed to fetch|AJAXError|aborted/i.test(msg)){
+        if(!avisado){ avisado=true; console.warn("satélite 3D: hay teselas que no llegaron;", msg); } return; }
+      console.error("satélite 3D:", e.error || e);
+    });
+    smap.on("load", function(){ smap.setTerrain({source:"dem", exaggeration:1.5}); });
+    ["mousedown","touchstart","wheel"].forEach(function(ev){
+      smap.getCanvas().addEventListener(ev, function(){ if(girando) setGiro(false); }, {passive:true}); });
+  }
+  function mostrar(n){
+    var p=puerto(n); if(!p) return;
+    actual=p;
+    var c=FOTOS[n];
+    document.getElementById("satT").textContent=p.n;
+    document.getElementById("satM").textContent=tipo(p);
+    document.getElementById("satNota").innerHTML=
+      "Imagen satelital de 2016 (Sentinel-2, 10 m por píxel): se ven muelles, rompeolas y patios; no barcos ni grúas. "+
+      "Edificios en volumen según OpenStreetMap; relieve exagerado ×1,5."+
+      (NOTA_SAT[n] ? " <b>"+esc(NOTA_SAT[n])+"</b>" : "")+
+      "<span class='aj-cred' style='display:block'>Imagen: "+SAT_ATRIB+". Relieve: Terrarium (SRTM/GMTED2010 del USGS, ETOPO1 de la NOAA). "+
+      "Edificios y nombres: "+OSM_ATRIB+".</span>";
+    var f=document.getElementById("satFoto");
+    f.innerHTML = c ? '<img src="/'+esc(c.archivo)+'" alt="'+esc(c.alt)+'" width="320" height="200">'+
+      '<div class="aj-cred">Foto: <a href="'+esc(c.ficha)+'" target="_blank" rel="noopener">'+esc(c.autor)+'</a> · '+esc(c.licencia)+'</div>' : "";
+    if(!smap) crearSat();
+    else smap.flyTo({center:[p.lon,p.lat], zoom:13.4, pitch:reducido?45:62, duration:reducido?0:2200, essential:true});
+    if(marca) marca.remove();
+    var el=document.createElement("div"); el.className="aj-latido"; el.setAttribute("role","img"); el.setAttribute("aria-label","Puerto "+p.n);
+    el.innerHTML='<span class="aj-anillo"></span><span class="aj-centro"></span>';
+    marca=new maplibregl.Marker({element:el}).setLngLat([p.lon,p.lat]).addTo(smap);
+    setGiro(true);
+  }
+  function abrir(n){
+    if(!hayGL()) return;
+    if(!dlg.open) dlg.showModal();
+    mostrar(n);
+    setTimeout(function(){ if(smap) smap.resize(); }, 30);
+  }
+  function paso(d){
+    var i=orden.indexOf(actual.n); mostrar(orden[(i+d+orden.length)%orden.length]);
+  }
+  document.getElementById("satCerrar").onclick=function(){ dlg.close(); };
+  document.getElementById("satAnt").onclick=function(){ paso(-1); };
+  document.getElementById("satSig").onclick=function(){ paso(1); };
+  document.getElementById("satGiro").onclick=function(){ setGiro(!girando); };
+  dlg.addEventListener("close", function(){ setGiro(false); });
+  dlg.addEventListener("click", function(e){ if(e.target===dlg) dlg.close(); });
+
+  window.AJ_PUERTOS = { abrir:abrir, fotos:FOTOS };
+  fetch("/img/puertos/creditos.json").then(function(r){ return r.ok?r.json():[]; })
+    .then(function(l){ l.forEach(function(c){ FOTOS[c.puerto]=c; }); galeria(); })
+    .catch(galeria);
+  /* El botón «Satélite 3D» aparece cuando el mapa completo está andando. */
+  var vigia=setInterval(function(){
+    if(hayGL()){ document.documentElement.classList.add("con-gl3"); clearInterval(vigia); }
+  }, 500);
+  setTimeout(function(){ clearInterval(vigia); }, 60000);
 })();
 
 /* ---------------- arranque ---------------- */

@@ -11,28 +11,28 @@
    espacio, duración y curva salen de un token. */
 
 :root{
-  --bg:#EFF2ED; --surf:#FFFFFF; --surf2:#F6F9F3; --surf3:#EDF1E9;
-  --ink:#0F1A16; --ink2:#37443E; --muted:#545C56; --faint:#666F69;
-  /* Texto sobre el verde de acento. En claro el acento es oscuro y
-     admite blanco; en oscuro es claro y el blanco encima da 2.9:1. */
+  --bg:#F4F1EA; --surf:#FFFFFF; --surf2:#FAF8F3; --surf3:#F0ECE3;
+  --ink:#1B1F24; --ink2:#3F4754; --muted:#4F5866; --faint:#636C7A;
+  /* Texto sobre el acento. En claro el acento es navy y admite blanco; en
+     oscuro es naranja claro y va con texto casi negro. */
   --sobre-acento:#FFFFFF;
-  --line:#D5DBD2; --line2:#E7EBE3;
-  --forest:#0F4C3F; --forest2:#16624F; --brass:#B07D2E; --brass2:#F7EDD8;
-  --sky:#2E6E8E; --danger:#A34A25; --good:#2E7D5B;
-  --shadow:0 1px 2px rgba(15,26,22,.05),0 6px 22px -14px rgba(15,26,22,.20);
+  --line:#E4DED2; --line2:#ECE7DD;
+  --forest:#0B1F3A; --forest2:#16335C; --brass:#8A6600; --brass2:#F6EBCB;
+  --sky:#1F6FD1; --danger:#B4441A; --good:#2E7D5B;
+  --shadow:0 1px 2px rgba(11,31,58,.05),0 6px 22px -14px rgba(11,31,58,.22);
 
   /* Identidad (oleada V0). Lima: solo lo clave —el SAM, el pico, la cifra que
      decide—, nunca decoración. En claro es un oliva que da 6:1 sobre blanco;
      en oscuro, un lima que da 13:1 sobre la tarjeta. */
-  --lima:#4E6B0B;
+  --lima:#A84414;
   /* Vidrio: solo encabezado y KPI, sobre la textura de relieve. */
-  --vidrio:rgba(255,255,255,.72); --vidrio-borde:rgba(15,76,63,.12);
+  --vidrio:rgba(255,255,255,.78); --vidrio-borde:rgba(11,31,58,.10);
   /* Curvas de nivel de fondo (topografia.svg, propia). */
-  --topo:rgba(15,76,63,.06);
+  --topo:rgba(11,31,58,.045);
   /* Firma de cada grupo del menú (oleada V3): color de su eyebrow, de su
      glifo y del filete de sus tarjetas. Todos >= 6:1 como texto. */
-  --firma-mercado:#0F4C3F; --firma-territorio:#235E7B; --firma-empresas:#7A5418;
-  --firma-comercio:#3F4DA8; --firma-metodologia:#545C56;
+  --firma-mercado:#A84414; --firma-territorio:#1A5CAD; --firma-empresas:#7A5A00;
+  --firma-comercio:#6A3BAE; --firma-metodologia:#4F5866;
   /* Familias. Mono para cifras, rótulos y eyebrows; sans para leer. */
   --f-mono:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
   --f-sans:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -66,33 +66,33 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#06120F; --surf:#0B1C18; --surf2:#0F231E; --surf3:#132A24;
-    --ink:#E4EFEA; --ink2:#B6C9C1; --muted:#95ABA3; --faint:#82998F;
-    --sobre-acento:#06120F;
-    --line:#1C3830; --line2:#15302A;
-    --forest:#4FD1A5; --forest2:#3DBB91; --brass:#D9A94E; --brass2:#2E2814;
-    --sky:#5CB8D6; --danger:#E58A5C; --good:#4FD1A5;
-    --lima:#C8F169;
-    --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
-    --vidrio:rgba(11,28,24,.62); --vidrio-borde:rgba(79,209,165,.16);
-    --topo:rgba(79,209,165,.075);
-    --firma-mercado:#4FD1A5; --firma-territorio:#5CB8D6; --firma-empresas:#D9A94E;
-    --firma-comercio:#9AA8F5; --firma-metodologia:#95ABA3;
+    --bg:#0B1F3A; --surf:#102A4C; --surf2:#143257; --surf3:#183A63;
+  --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#8AA3C7;
+  --sobre-acento:#0B1F3A;
+  --line:#23446F; --line2:#1B3A60;
+  --forest:#F08A4B; --forest2:#E07A3B; --brass:#F0C45C; --brass2:#2B2A1E;
+  --sky:#5FB3E6; --danger:#F08A6B; --good:#5FD3A0;
+  --lima:#F0C45C;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px -14px rgba(0,0,0,.6);
+  --vidrio:rgba(16,42,76,.72); --vidrio-borde:rgba(95,179,230,.18);
+  --topo:rgba(95,179,230,.045);
+  --firma-mercado:#F08A4B; --firma-territorio:#5FB3E6; --firma-empresas:#F0C45C;
+  --firma-comercio:#B9A4F2; --firma-metodologia:#9DB7DD;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#06120F; --surf:#0B1C18; --surf2:#0F231E; --surf3:#132A24;
-  --ink:#E4EFEA; --ink2:#B6C9C1; --muted:#95ABA3; --faint:#82998F;
-  --sobre-acento:#06120F;
-  --line:#1C3830; --line2:#15302A;
-  --forest:#4FD1A5; --forest2:#3DBB91; --brass:#D9A94E; --brass2:#2E2814;
-  --sky:#5CB8D6; --danger:#E58A5C; --good:#4FD1A5;
-  --lima:#C8F169;
-  --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 24px -14px rgba(0,0,0,.75);
-  --vidrio:rgba(11,28,24,.62); --vidrio-borde:rgba(79,209,165,.16);
-  --topo:rgba(79,209,165,.075);
-  --firma-mercado:#4FD1A5; --firma-territorio:#5CB8D6; --firma-empresas:#D9A94E;
-  --firma-comercio:#9AA8F5; --firma-metodologia:#95ABA3;
+  --bg:#0B1F3A; --surf:#102A4C; --surf2:#143257; --surf3:#183A63;
+  --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#8AA3C7;
+  --sobre-acento:#0B1F3A;
+  --line:#23446F; --line2:#1B3A60;
+  --forest:#F08A4B; --forest2:#E07A3B; --brass:#F0C45C; --brass2:#2B2A1E;
+  --sky:#5FB3E6; --danger:#F08A6B; --good:#5FD3A0;
+  --lima:#F0C45C;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px -14px rgba(0,0,0,.6);
+  --vidrio:rgba(16,42,76,.72); --vidrio-borde:rgba(95,179,230,.18);
+  --topo:rgba(95,179,230,.045);
+  --firma-mercado:#F08A4B; --firma-territorio:#5FB3E6; --firma-empresas:#F0C45C;
+  --firma-comercio:#B9A4F2; --firma-metodologia:#9DB7DD;
 }
 
 /* Las barras de desplazamiento las dibuja el navegador, no la página, y sin

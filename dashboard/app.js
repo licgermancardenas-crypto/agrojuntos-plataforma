@@ -394,6 +394,8 @@ function vistaResumen() {
       ": " + pct(conc, 0) + " del año, con el pico en " + MES_LARGO[pico.m] +
       " (" + pct(pico.pct) + ").";
 
+    prepararMapaResumen(D.regiones);
+
     tabla(document.getElementById("tRegiones"), [
       { k: "rank", t: "#", f: function (r) { return r.rank; } },
       { k: "n", t: "Región", l: true, f: function (r) { return esc(r.n); } },
@@ -452,6 +454,77 @@ function mesesTexto(curva, elegidos) {
   }
   var nombres = idx.map(function (i) { return MES_LARGO[orden[i]]; });
   return "en " + nombres.slice(0, -1).join(", ") + " y " + nombres[nombres.length - 1];
+}
+
+/* ------------------------------------------------- mapa del resumen (M) -- */
+/* El mapa multicapa se monta cuando su tarjeta está por entrar en pantalla y
+   el navegador está ocioso: MapLibre pesa ~1 MB y no compite con las cifras.
+   Si el navegador no puede (sin WebGL) o algo no llega, la tarjeta lo dice y
+   remite a la tabla de regiones, que tiene los mismos datos. */
+var MAPA_RES = null;
+function prepararMapaResumen(regiones) {
+  var caja = document.getElementById("resMapa");
+  if (!caja || caja.dataset.listo) return;
+  caja.dataset.listo = "1";
+  var top = regiones.slice().sort(function (a, b) { return b.sam - a.sam; }).slice(0, 5);
+  caja.setAttribute("aria-label", "Mapa del SAM por departamento. Los cinco mayores: " +
+    top.map(function (r) { return r.n + " " + usd(r.sam); }).join(", ") +
+    ". Los 24 departamentos están en la tabla de abajo.");
+  var estado = document.getElementById("resMapaEstado");
+
+  function montar() {
+    estado.textContent = "Cargando el mapa…";
+    var url = window.MAPA_CAPAS_JS || "/mapa-capas.js";
+    var listo = window.montarMapaCapas ? Promise.resolve() : new Promise(function (ok, mal) {
+      var s = document.createElement("script");
+      s.src = url; s.onload = ok; s.onerror = function () { mal(new Error("mapa-capas.js")); };
+      document.head.appendChild(s);
+    });
+    listo.then(function () {
+      var vis = {};
+      document.querySelectorAll(".mc-capas [data-capa]").forEach(function (b) {
+        vis[b.dataset.capa] = b.getAttribute("aria-pressed") === "true";
+      });
+      return window.montarMapaCapas(caja, {
+        capas: vis,
+        detalle: function (p) {
+          return "<b>" + esc(p.n) + "</b><br>SAM " + usd(+p.sam) + " · " +
+                 nf(+p.cli) + " clientes";
+        }
+      });
+    }).then(function (m) {
+      MAPA_RES = m;
+      estado.remove();
+    }).catch(function (e) {
+      console.warn(e);
+      estado.innerHTML = e && /WebGL/.test(e.message)
+        ? "Este navegador no puede dibujar el mapa (le falta WebGL). Los mismos datos están en la tabla de regiones."
+        : "El mapa no se pudo cargar. Los mismos datos están en la tabla de regiones.";
+    });
+  }
+
+  function cuandoOcioso() {
+    (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(montar, { timeout: 2500 });
+  }
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      if (document.readyState === "complete") cuandoOcioso();
+      else window.addEventListener("load", cuandoOcioso, { once: true });
+    }, { rootMargin: "200px 0px" });
+    io.observe(caja);
+  } else {
+    window.addEventListener("load", cuandoOcioso, { once: true });
+  }
+
+  document.querySelectorAll(".mc-capas [data-capa]").forEach(function (b) {
+    b.onclick = function () {
+      var on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(on));
+      if (MAPA_RES) MAPA_RES.capa(b.dataset.capa, on);
+    };
+  });
 }
 
 /* Un canvas no se entera de nada. Si se dibuja mientras su sección está oculta,
@@ -1270,6 +1343,7 @@ function aplicarTema(t) {
   repintarCurva(true);
   repintarPrevias();
   repintarLocalizador();
+  if (MAPA_RES) MAPA_RES.tema();
 }
 
 /* Las vistas previas son píxeles: no se enteran de un cambio de tema ni de un
@@ -1304,7 +1378,10 @@ function repintarPrevias() {
   // Si el usuario dejó "auto", seguir los cambios del sistema en vivo.
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
   var cb = function () {
-    if (!document.documentElement.dataset.theme) repintarCurva(true);
+    if (!document.documentElement.dataset.theme) {
+      repintarCurva(true);
+      if (MAPA_RES) MAPA_RES.tema();
+    }
   };
   if (mq.addEventListener) mq.addEventListener("change", cb);
   else if (mq.addListener) mq.addListener(cb);

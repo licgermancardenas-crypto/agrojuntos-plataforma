@@ -22,10 +22,13 @@ del repositorio oficial `google/fonts` y viajan junto a los archivos.
 |---|---|---|---|
 | `dashboard/data/relieve.jpg` | Sombreado de relieve del atlas | Teselas de elevación Terrarium de AWS (proyecto Tilezen/joerd, `elevation-tiles-prod`), procesadas por `scripts/build_relieve_web.py`. Para Perú los datos de origen son SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA). | Datos de dominio público con atribución requerida según https://github.com/tilezen/joerd/blob/master/docs/attribution.md : «SRTM y GMTED2010 por cortesía del U.S. Geological Survey; ETOPO1 de la NOAA». La atribución aparece en el pie del atlas. |
 | `dashboard/topografia.svg` | Textura de fondo (curvas de nivel) | Propia: relieve sintético generado por `scripts/generar_topografia.py` (suma de ondas, semilla fija). No representa ningún lugar ni sale de ningún dato de terceros. | Obra del proyecto; sin licencia de terceros. |
+| `dashboard/tiles/peru.pmtiles` | Mapa multicapa del Resumen | Provincias y departamentos: geoBoundaries PER ADM2 (IGN, OCHA ROLAC); red vial: OpenStreetMap; SAM y grilla: propios. Detalle en `docs/mapa-fuentes.md`. | CC BY 3.0 IGO (límites) y ODbL 1.0 (vías); atribución en el control (i) del mapa. |
 | Red vial | Capa del atlas | OpenStreetMap, © colaboradores de OpenStreetMap | ODbL 1.0 — la atribución aparece en el pie del atlas. |
 
 ## Herramientas de medición
 
 | Recurso | Uso | Licencia |
 |---|---|---|
+| `dashboard/vendor/maplibre-gl.js`, `maplibre-gl.css` (MapLibre GL JS 5.24.1) | Motor del mapa multicapa | BSD-3-Clause — `dashboard/vendor/LICENSE-maplibre-gl.txt` |
+| `dashboard/vendor/pmtiles.js` (PMTiles 4.5.0, Protomaps) | Lectura del archivo de teselas | BSD-3-Clause — `dashboard/vendor/LICENSE-pmtiles.txt` |
 | `scripts/vendor/axe.min.js` (axe-core 4.10.2, Deque Systems) | Medir accesibilidad sin red | Mozilla Public License 2.0 |

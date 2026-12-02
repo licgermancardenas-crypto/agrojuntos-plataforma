@@ -827,12 +827,34 @@ header.top{background:var(--surf); border:1px solid var(--line);
 /* Portada: KPI a la izquierda, mapa a la derecha. */
 .res-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,32%);
   gap:16px; align-items:stretch}
-.res-top > .kpis{align-self:start}
+.res-izq{display:flex; flex-direction:column; gap:16px; min-width:0}
 .res-mapa{display:flex; flex-direction:column}
-.pendiente-mapa{flex:1; display:flex; align-items:center;
-  border:1px dashed var(--line); border-radius:var(--r-md); margin:var(--e-md);
-  color:var(--muted); font-size:var(--t-apoyo)}
-.pendiente-mapa p{margin:0}
+
+/* Mapa multicapa (oleada M). El alto está reservado desde el HTML: el mapa
+   se monta después y no mueve nada. */
+.mcapas{position:relative; flex:1; min-height:360px; background:var(--surf)}
+.mc-estado{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  margin:var(--e-md); padding:var(--e-lg); text-align:center; color:var(--muted);
+  font-size:var(--t-apoyo); border:1px dashed var(--line); border-radius:var(--r-md)}
+.mc-capas{display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px; border-top:1px solid var(--line2)}
+.mc-tip{position:absolute; z-index:3; pointer-events:none; background:var(--surf);
+  color:var(--ink); border:1px solid var(--line); border-radius:var(--r-sm);
+  padding:6px 9px; font-size:var(--t-menor); line-height:1.4; box-shadow:var(--shadow)}
+.mc-tip b{font-family:var(--f-titulo)}
+.mcapas .maplibregl-ctrl-group{background:var(--surf); border:1px solid var(--line); box-shadow:none}
+.mcapas .maplibregl-ctrl-group button + button{border-top:1px solid var(--line)}
+:root[data-theme="dark"] .mcapas .maplibregl-ctrl-icon{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .mcapas .maplibregl-ctrl-icon{filter:invert(1) hue-rotate(180deg)}
+}
+.mcapas .maplibregl-ctrl-attrib{background:color-mix(in srgb, var(--surf) 85%, transparent);
+  color:var(--muted); font-size:10px}
+.mcapas .maplibregl-ctrl-attrib a{color:var(--muted)}
+.mcapas .maplibregl-ctrl-attrib.maplibregl-compact{background:var(--surf); border:1px solid var(--line)}
+.mcapas .maplibregl-ctrl-attrib-button{filter:none}
+:root[data-theme="dark"] .mcapas .maplibregl-ctrl-attrib-button{filter:invert(1)}
+.mcapas .maplibregl-cooperative-gesture-screen{font-family:var(--f-sans)}
+@media (max-width:1100px){ .mcapas{min-height:380px} }
 @media (max-width:1100px){ .res-top{grid-template-columns:minmax(0,1fr)} }
 
 /* Cifras en mono. La fila principal (TAM y SAM) va en una línea; el SAM, que

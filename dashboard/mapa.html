@@ -230,6 +230,12 @@ input[type="search"]::placeholder{color:var(--faint)}
   /* Plegado por defecto: en esta pantalla el mapa manda, y los controles se
      piden cuando se necesitan. */
   .ctrl:not([open]){background:var(--surf)}
+  /* Con los controles al pie, el zoom y la leyenda suben: los tres
+     compartían la franja de abajo y se tapaban —el panel plegado quedaba
+     detrás de los botones como un recuadro vacío—. `.mapwrap .zoom` por la
+     misma razón que `.panel .tools`: la regla base se declara más abajo. */
+  .mapwrap .zoom{top:10px; bottom:auto}
+  .mapwrap .legend{top:10px; bottom:auto}
 }
 .panel{background:var(--surf); border:1px solid var(--line); border-radius:10px;
   box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column}

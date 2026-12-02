@@ -13,7 +13,7 @@
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
 <link rel="stylesheet" href="/tokens.css?v=908934d4">
-<link rel="stylesheet" href="/styles.css?v=1477c895">
+<link rel="stylesheet" href="/styles.css?v=0d1faeef">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 <script>
@@ -39,6 +39,8 @@ var VISTA_JS = {
   registro: "/vistas/registro.js?v=b4003cef",
   territorios: "/vistas/territorios.js?v=501a2557"
 };
+/* El mapa multicapa (oleada M) se baja aparte y solo cuando hace falta. */
+var MAPA_CAPAS_JS = "/mapa-capas.js?v=2ab72e8e";
 (function () {
   var h = (location.hash || "").replace(/^#/, "").split("?")[0];
   var v = /^empresa=/.test(h) ? "empresa" : h.split("/")[0];
@@ -299,50 +301,54 @@ function esqVista() {
     <p class="hallazgo" id="resHallazgo" data-sk="1" data-sk-alto="56" data-sk-alto-movil="76"></p>
   </div>
   <div class="res-top">
-    <div class="kpis jer" id="kpis" data-sk="6"></div>
+    <div class="res-izq">
+      <div class="kpis jer" id="kpis" data-sk="6"></div>
+      <div class="card">
+        <div class="h"><h3>Demanda mes a mes</h3>
+          <span class="eyebrow">Nacional · % de la demanda anual</span></div>
+        <div class="b">
+          <div class="curvacaja"><canvas id="curva" height="150"></canvas></div>
+          <p class="sub" id="curvaNota" data-sk="2"></p>
+          <div class="note brass">
+            <span class="h">Lo que decide</span>
+            El inventario y el crédito a clientes deben estar dispuestos antes del
+            pico, no repartidos en doce cuotas iguales.
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="card res-mapa">
       <div class="h"><h3>El SAM sobre el mapa</h3>
-        <span class="eyebrow">Por departamento</span></div>
-      <div class="b pendiente-mapa" role="note">
-        <p><b>Mapa pendiente.</b> Las burbujas del SAM por departamento llegan
-        con la capa nueva del atlas. Mientras tanto, las cifras por
-        departamento están en la tabla de abajo y el mapa completo en
-        <a class="vermapa" href="/mapa#peru">el atlas</a>.</p>
+        <span class="eyebrow">Burbuja = SAM</span></div>
+      <div class="mcapas" id="resMapa" role="region" aria-label="Mapa del SAM por departamento">
+        <p class="mc-estado" id="resMapaEstado">El mapa se carga al llegar aquí.</p>
+      </div>
+      <div class="mc-capas" role="group" aria-label="Capas del mapa">
+        <button type="button" class="chip" data-capa="sam" aria-pressed="true">SAM</button>
+        <button type="button" class="chip" data-capa="departamentos" aria-pressed="true">Departamentos</button>
+        <button type="button" class="chip" data-capa="provincias" aria-pressed="false">Provincias</button>
+        <button type="button" class="chip" data-capa="hex" aria-pressed="false">Hexágonos</button>
+        <button type="button" class="chip" data-capa="vial" aria-pressed="true">Red vial</button>
       </div>
     </div>
   </div>
 
-  <div class="grid2">
-    <div class="card">
-      <div class="h"><h3>De productores a clientes</h3>
-        <span class="eyebrow">Embudo · nacional</span></div>
-      <div class="b">
-        <div class="funnel" id="funnel" data-sk="4"></div>
-        <div class="note">
-          <span class="h">Por qué se estrecha tanto</span>
-          Tener tierra no hace cliente. Por debajo de cinco hectáreas la
-          agricultura es de autoconsumo, y de los que superan ese umbral solo
-          una parte declara aplicar fertilizante o pesticida. El último escalón
-          —quienes ya compran a crédito— es el punto de entrada natural: compran
-          como AgroJuntos vende.
-        </div>
-      </div>
-    </div>
-
-    <div class="card llena">
-      <div class="h"><h3>Demanda mes a mes</h3>
-        <span class="eyebrow">Nacional · % de la demanda anual</span></div>
-      <div class="b">
-        <div class="curvacaja"><canvas id="curva" height="150"></canvas></div>
-        <p class="sub" id="curvaNota" data-sk="2"></p>
-        <div class="note brass">
-          <span class="h">Lo que decide</span>
-          El inventario y el crédito a clientes deben estar dispuestos antes del
-          pico, no repartidos en doce cuotas iguales.
-        </div>
+  <div class="card" style="margin-top:16px">
+    <div class="h"><h3>De productores a clientes</h3>
+      <span class="eyebrow">Embudo · nacional</span></div>
+    <div class="b">
+      <div class="funnel" id="funnel" data-sk="4"></div>
+      <div class="note">
+        <span class="h">Por qué se estrecha tanto</span>
+        Tener tierra no hace cliente. Por debajo de cinco hectáreas la
+        agricultura es de autoconsumo, y de los que superan ese umbral solo
+        una parte declara aplicar fertilizante o pesticida. El último escalón
+        —quienes ya compran a crédito— es el punto de entrada natural: compran
+        como AgroJuntos vende.
       </div>
     </div>
   </div>
+
 
   <div class="card" style="margin-top:16px">
     <div class="h"><h3>Las 24 regiones, ordenadas por atractivo</h3>
@@ -1123,6 +1129,6 @@ function esqVista() {
 <!-- El buscador va antes: `app.js` lo monta al arrancar. -->
 <script src="/buscador.js?v=b04c95ca"></script>
 <script src="/formato.js?v=e66eb3ac"></script>
-<script src="/app.js?v=59a38690"></script>
+<script src="/app.js?v=e921c231"></script>
 </body>
 </html>

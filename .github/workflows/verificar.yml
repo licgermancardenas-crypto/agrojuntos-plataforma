@@ -27,6 +27,8 @@ jobs:
           python-version: "3.12"
       - name: los datos publicados
         run: python scripts/verificar_datos.py
+      - name: ninguna vista usa código de otra
+        run: python scripts/verificar_vistas.py
 
   dashboard:
     runs-on: ubuntu-latest

@@ -1,0 +1,463 @@
+{
+ "medido": "2026-11-30T17:11:22",
+ "base": "https://agrojuntos.vercel.app",
+ "entorno": {
+  "so": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.3",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "lighthouse": "12.6.0 (npx)",
+  "nota": "Lighthouse con su emulación por defecto: móvil = Moto G con red 4G lenta y CPU 4x; escritorio = preset desktop."
+ },
+ "paginas": {
+  "resumen": {
+   "movil": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 83,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "cls": 0,
+    "cls_rango": [
+     0,
+     0
+    ],
+    "lcp_ms": 3555,
+    "lcp_ms_rango": [
+     2652,
+     3623
+    ],
+    "tbt_ms": 111,
+    "tbt_ms_rango": [
+     0,
+     177
+    ],
+    "fcp_ms": 3310,
+    "fcp_ms_rango": [
+     2652,
+     3623
+    ],
+    "bytes_transferidos": 226458,
+    "bytes_transferidos_rango": [
+     226437,
+     226461
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   },
+   "escritorio": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 90,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "cls": 0.001,
+    "cls_rango": [
+     0.001,
+     0.001
+    ],
+    "lcp_ms": 1280,
+    "lcp_ms_rango": [
+     1083,
+     2893
+    ],
+    "tbt_ms": 0,
+    "tbt_ms_rango": [
+     0,
+     4
+    ],
+    "fcp_ms": 1280,
+    "fcp_ms_rango": [
+     1083,
+     2893
+    ],
+    "bytes_transferidos": 226462,
+    "bytes_transferidos_rango": [
+     226458,
+     226485
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   }
+  },
+  "exportacion": {
+   "movil": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 49,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "cls": 0.003,
+    "cls_rango": [
+     0.003,
+     0.003
+    ],
+    "lcp_ms": 5749,
+    "lcp_ms_rango": [
+     5565,
+     6258
+    ],
+    "tbt_ms": 1639,
+    "tbt_ms_rango": [
+     524,
+     3886
+    ],
+    "fcp_ms": 2295,
+    "fcp_ms_rango": [
+     1913,
+     2890
+    ],
+    "bytes_transferidos": 639080,
+    "bytes_transferidos_rango": [
+     639059,
+     639086
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   },
+   "escritorio": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 55,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "cls": 0.019,
+    "cls_rango": [
+     0.019,
+     0.019
+    ],
+    "lcp_ms": 3139,
+    "lcp_ms_rango": [
+     2211,
+     17780
+    ],
+    "tbt_ms": 349,
+    "tbt_ms_rango": [
+     0,
+     1237
+    ],
+    "fcp_ms": 1647,
+    "fcp_ms_rango": [
+     1612,
+     12722
+    ],
+    "bytes_transferidos": 639110,
+    "bytes_transferidos_rango": [
+     639089,
+     639194
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   }
+  },
+  "tablas_directorio": {
+   "movil": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 56,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "cls": 0.116,
+    "cls_rango": [
+     0.116,
+     0.116
+    ],
+    "lcp_ms": 6121,
+    "lcp_ms_rango": [
+     5894,
+     6125
+    ],
+    "tbt_ms": 506,
+    "tbt_ms_rango": [
+     104,
+     3483
+    ],
+    "fcp_ms": 3137,
+    "fcp_ms_rango": [
+     2707,
+     3390
+    ],
+    "bytes_transferidos": 770755,
+    "bytes_transferidos_rango": [
+     770730,
+     770758
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   },
+   "escritorio": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 94,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "cls": 0.011,
+    "cls_rango": [
+     0.011,
+     0.013
+    ],
+    "lcp_ms": 1095,
+    "lcp_ms_rango": [
+     1074,
+     1295
+    ],
+    "tbt_ms": 0,
+    "tbt_ms_rango": [
+     0,
+     10
+    ],
+    "fcp_ms": 1095,
+    "fcp_ms_rango": [
+     1074,
+     1295
+    ],
+    "bytes_transferidos": 770750,
+    "bytes_transferidos_rango": [
+     770750,
+     770754
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   }
+  },
+  "atlas_incrustado": {
+   "movil": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 35,
+     "accessibility": 100,
+     "best-practices": 93,
+     "seo": 100
+    },
+    "cls": 0.12,
+    "cls_rango": [
+     0.0,
+     0.12
+    ],
+    "lcp_ms": 5711,
+    "lcp_ms_rango": [
+     5337,
+     7169
+    ],
+    "tbt_ms": 1436,
+    "tbt_ms_rango": [
+     742,
+     1533
+    ],
+    "fcp_ms": 5711,
+    "fcp_ms_rango": [
+     5337,
+     7169
+    ],
+    "bytes_transferidos": 2371319,
+    "bytes_transferidos_rango": [
+     2371308,
+     2371357
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   },
+   "escritorio": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 55,
+     "accessibility": 100,
+     "best-practices": 96,
+     "seo": 100
+    },
+    "cls": 0.001,
+    "cls_rango": [
+     0.001,
+     0.001
+    ],
+    "lcp_ms": 1706,
+    "lcp_ms_rango": [
+     1620,
+     1926
+    ],
+    "tbt_ms": 950,
+    "tbt_ms_rango": [
+     0,
+     1495
+    ],
+    "fcp_ms": 1706,
+    "fcp_ms_rango": [
+     1620,
+     1926
+    ],
+    "bytes_transferidos": 2371322,
+    "bytes_transferidos_rango": [
+     2371288,
+     2371340
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   }
+  },
+  "mapa": {
+   "movil": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 29,
+     "accessibility": 100,
+     "best-practices": 93,
+     "seo": 100
+    },
+    "cls": 0.125,
+    "cls_rango": [
+     0.12,
+     0.125
+    ],
+    "lcp_ms": 6063,
+    "lcp_ms_rango": [
+     5426,
+     6196
+    ],
+    "tbt_ms": 3904,
+    "tbt_ms_rango": [
+     1020,
+     5455
+    ],
+    "fcp_ms": 5906,
+    "fcp_ms_rango": [
+     5426,
+     6196
+    ],
+    "bytes_transferidos": 2416448,
+    "bytes_transferidos_rango": [
+     2416438,
+     2416448
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   },
+   "escritorio": {
+    "corridas": 3,
+    "lighthouse": "12.6.0",
+    "puntajes": {
+     "performance": 55,
+     "accessibility": 100,
+     "best-practices": 96,
+     "seo": 100
+    },
+    "cls": 0.0,
+    "cls_rango": [
+     0.0,
+     0.001
+    ],
+    "lcp_ms": 1963,
+    "lcp_ms_rango": [
+     1551,
+     2955
+    ],
+    "tbt_ms": 1712,
+    "tbt_ms_rango": [
+     408,
+     2300
+    ],
+    "fcp_ms": 1836,
+    "fcp_ms_rango": [
+     1260,
+     1963
+    ],
+    "bytes_transferidos": 2416455,
+    "bytes_transferidos_rango": [
+     2416439,
+     2416462
+    ],
+    "axe": {
+     "por_severidad": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "reglas": []
+    }
+   }
+  }
+ }
+}

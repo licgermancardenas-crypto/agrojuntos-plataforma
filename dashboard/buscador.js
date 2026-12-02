@@ -87,7 +87,28 @@ function indice() {
   return BUSCA_CARGANDO;
 }
 
+/* Las vistas del sitio, con su grupo del menú. No dependen del índice de
+   empresas: se buscan al instante y, con el campo vacío, son la lista de
+   acceso rápido. Mismo orden y mismos nombres que el menú de index.html. */
+var VISTAS = [
+  ["Resumen", "Mercado", "#resumen"], ["Canasta", "Mercado", "#canasta"],
+  ["Precios", "Mercado", "#precios"], ["Productos", "Mercado", "#productos"],
+  ["Departamentos", "Mercado", "#departamentos"],
+  ["Territorios", "Territorio", "#territorios"], ["Mapa", "Territorio", "/mapa"],
+  ["Logística", "Territorio", "#logistica"], ["Expansión", "Territorio", "#expansion"],
+  ["Directorio", "Empresas", "#empresas"], ["Fichas", "Empresas", "#fichas"],
+  ["Registro", "Empresas", "#registro"],
+  ["Comercio", "Comercio exterior", "#comercio"],
+  ["Importación", "Comercio exterior", "#importacion"],
+  ["Exportación", "Comercio exterior", "#exportacion"],
+  ["Método", "Metodología", "#metodo"], ["Decisiones", "Metodología", "#decisiones"]
+].map(function (v) {
+  return { t: "vista", n: v[0], sub: v[1], dest: v[2],
+           norm: normalizar(v[0] + " " + v[1]) };
+});
+
 var GRUPOS_BUSCA = [
+  ["vista", "Vistas"],
   ["empresa", "Empresas"], ["region", "Regiones"],
   ["provincia", "Provincias"], ["territorio", "Territorios"]
 ];
@@ -132,6 +153,7 @@ function primero(lista, tipo) {
    no necesita saber como esta hecha la pagina que lo hospeda: quien la conoce
    es `irA`, que llega por parametro. */
 function destinoDe(x) {
+  if (x.t === "vista") return x.dest;
   if (x.t === "empresa") return "#empresa=" + x.ruc;
   if (x.t === "region") return "#departamentos/" + x.k;
   if (x.t === "provincia") return "/mapa#prov=" + x.k;
@@ -196,14 +218,15 @@ function montarBuscador(opts) {
 
   function consultar() {
     var q = campo.value;
-    if (!q.trim()) { sel = 0; pintar([], "Escribe para buscar."); cuenta.textContent = ""; return; }
+    sel = 0;
+    if (!q.trim()) { pintar(VISTAS); cuenta.textContent = "Ir a una vista"; return; }
     if (!BUSCA) {
-      pintar([], "Cargando el índice…");
+      var ya = buscar(VISTAS, q);
+      if (ya.length) pintar(ya); else pintar([], "Cargando el índice…");
       indice().then(function () { if (caja.hasAttribute("hidden")) return; consultar(); });
       return;
     }
-    sel = 0;
-    var todo = buscar(BUSCA, q);
+    var todo = buscar(VISTAS.concat(BUSCA), q);
 
     /* El orden de los grupos lo decide la calidad de la coincidencia, no una
        jerarquía fija. Hay veinticinco mil empresas y veinticuatro regiones, así
@@ -227,8 +250,7 @@ function montarBuscador(opts) {
     devolverFoco = document.activeElement;
     caja.removeAttribute("hidden");
     campo.value = "";
-    pintar([], "Escribe para buscar.");
-    cuenta.textContent = "";
+    consultar();
     campo.focus();
     indice();
   }

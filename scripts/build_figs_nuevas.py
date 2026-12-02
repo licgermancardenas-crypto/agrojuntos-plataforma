@@ -8,6 +8,10 @@ import re
 import unicodedata
 
 import geopandas as gpd
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import limites  # noqa: E402  límites de geoBoundaries, ver limites.py
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
@@ -65,7 +69,10 @@ est_r = pd.read_csv("out/estacionalidad_region.csv", encoding="utf-8-sig")
 puertos = pd.read_csv("out/puertos.csv", encoding="utf-8-sig")
 log["k"] = log["dep"].map(key)
 
-dep_g = gpd.read_file("data/peru_departamental_simple.geojson").to_crs(4326)
+# Límites de geoBoundaries (CC BY 3.0 IGO), ver limites.py.
+
+
+dep_g = limites.departamentos()
 dep_g["k"] = dep_g["NOMBDEP"].map(key)
 
 XLIM, YLIM = (-81.6, -68.5), (-18.6, -0.0)

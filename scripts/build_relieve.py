@@ -23,6 +23,10 @@ import time
 import unicodedata
 
 import geopandas as gpd
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import limites  # noqa: E402  límites de geoBoundaries, ver limites.py
 import numpy as np
 import pandas as pd
 import requests
@@ -131,7 +135,8 @@ def mosaico(lon0, lat0, lon1, lat1):
 def main():
     os.makedirs(CACHE, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
-    dep = gpd.read_file("data/peru_departamental_simple.geojson").to_crs(4326)
+    # Límites de geoBoundaries (CC BY 3.0 IGO), ver limites.py.
+    dep = limites.departamentos()
     perfil = pd.read_pickle("out/perfil_dep.pkl")
 
     dep["k"] = dep["NOMBDEP"].map(key)

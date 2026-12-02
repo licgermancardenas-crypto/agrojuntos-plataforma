@@ -55,7 +55,8 @@ RENOMBRES = {"semanas_procesadas.json": "_semanas_procesadas.json"}
 # nombrados uno a uno para que la lista de «publicados sin fuente» siga
 # significando lo que dice —nadie los regenera— y no se llene de falsos.
 DESDE_DATA = {
-    "geo/peru_departamental_simple.geojson": "peru_departamental_simple.geojson",
+    # El contorno departamental ya no se publica: el proyecto usa los límites
+    # de geoBoundaries (limites.py). Ver docs/mapa-fuentes.md.
     "geo/peru_distrital_simple.geojson": "peru_distrital_simple.geojson",
     "geo/peru_provincial_simple.geojson": "peru_provincial_simple.geojson",
     "comercio/aduanas_manifiesto.json": "aduanas_hist/manifiesto.json",

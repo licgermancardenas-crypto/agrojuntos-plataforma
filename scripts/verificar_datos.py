@@ -248,7 +248,7 @@ def huellas_de_assets():
             continue
         with io.open(ruta, encoding="utf-8") as f:
             txt = f.read()
-        for asset, puesta in re.findall(r'["\']/([a-z]+\.(?:js|css))\?v=([0-9a-f]+)["\']', txt):
+        for asset, puesta in re.findall(r'["\']/((?:vistas/)?[a-z]+\.(?:js|css))\?v=([0-9a-f]+)["\']', txt):
             aruta = os.path.join(base, asset)
             if not os.path.exists(aruta):
                 falla("%s referencia %s, que no existe" % (pagina, asset))

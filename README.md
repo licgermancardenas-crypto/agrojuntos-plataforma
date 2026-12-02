@@ -156,6 +156,11 @@ build_cartera.py          cruza el padrón con territorios y centros
 build_vial_mapa.py        simplifica la red vial principal para dibujarla
 build_mapa_geo.py         empaqueta las capas para el atlas web
 build_atlas_html.py       compone plantilla + datos en un HTML autónomo
+limites.py                provincias y departamentos de geoBoundaries (lo usan
+                          build_mapa_geo y build_perfiles)
+contorno_geoboundaries.py rehace el contorno del atlas y geo_min.json desde lo ya
+                          publicado, sin la carpeta de trabajo del pipeline
+build_teselas.py          arma tiles/peru.pmtiles, el mapa multicapa del Resumen
 build_cultivos.py         qué se siembra en cada región, y qué mercado implica
 build_agroexport.py       qué se exporta y por qué aduana sale, desde el manifiesto
 build_figs_export.py      la serie mensual de exportación y el perfil por región
@@ -625,6 +630,8 @@ diferencias respecto del vértice anterior, los números pasan de `-80.1234` a
 `-3`: 2.6 MB quedan en 1.2, que son **0.46 MB comprimidos**, lo mismo que
 pesaban los círculos. La capa se decodifica una vez al recibirla, no en cada
 cuadro.
+
+**Actualización (01/12/2026): el contorno departamental ya no sale del IGN.** No se pudo verificar la licencia de su WFS; el geojson que usaban las vistas previas (`juaneladio/peru-geojson`) declara MPL-2.0 pero no dice de dónde salen sus polígonos, y el proyecto pasó a una sola fuente de límites con procedencia declarada. Desde entonces el atlas (`DATA.deps`) y `data/geo_min.json` dibujan la unión por departamento de las provincias de geoBoundaries (CC BY 3.0 IGO, fuente declarada IGN y OCHA ROLAC), desde `scripts/limites.py`, que usan también las figuras y láminas impresas. Ver `docs/mapa-fuentes.md`. Lo que sigue describe cómo era antes.
 
 **Los límites vienen del IGN y no del geojson publicado.** El archivo que se
 usaba antes ya venía generalizado por su editor —de ahí el «simple» de su

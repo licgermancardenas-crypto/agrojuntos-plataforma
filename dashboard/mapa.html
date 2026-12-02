@@ -483,54 +483,155 @@ html.embed .navmov{display:none}
 .aj-cred a{color:var(--muted); text-decoration:underline}
 @media (max-width:700px){ .aj-pfoto img{aspect-ratio:16/8} .aj-ptxt{padding:8px 10px 9px}
   .mapwrap.con-globo .legend{display:none} }
-/* ------------------------------------------ puertos: galería y satélite 3D */
-.aj-mini{display:block; width:200px; height:125px; object-fit:cover; border-radius:6px; margin:0 0 7px}
-.aj-satbtn{margin-top:9px; width:100%; font:inherit; font-size:12.5px; font-weight:600; padding:7px 10px;
-  border-radius:7px; border:1px solid var(--forest); background:var(--forest); color:var(--sobre-acento); cursor:pointer}
-.puertos{margin:18px 0 6px}
+/* ============================== paleta y tarjetas de Pulso Energético ==
+   El atlas toma el sistema visual de Pulso: en oscuro, fondo casi negro
+   azulado con tarjetas navy y acentos naranja (marítimo), celeste (fluvial),
+   violeta y ámbar; en claro, papel con tarjetas blancas y navy de acento.
+   Los colores de los DATOS (rampa de mercado, bandas de acceso, territorios)
+   no cambian: solo la interfaz. */
+:root{
+  --bg:#F4F1EA; --surf:#FFFFFF; --surf2:#FAF8F3; --surf3:#F0ECE3;
+  --ink:#1B1F24; --ink2:#4A5260; --muted:#5E6674; --faint:#7A8394;
+  --line:#E4DED2; --line2:#ECE7DD;
+  --forest:#0B1F3A; --forest2:#16335C; --sobre-acento:#FFFFFF;
+  --brass:#A87D00; --brass2:#F6EBCB; --sky:#1F6FD1; --lima:#C4531A;
+  --land:#E9E4D8; --land-line:#CFC6B4;
+  --vidrio:rgba(255,255,255,.78); --vidrio-borde:rgba(11,31,58,.10); --topo:rgba(11,31,58,.05);
+  --c-mar:#C4531A; --c-flu:#1F6FD1; --c-3:#7A45C2; --c-4:#A87D00;
+  --sombra-tj:0 4px 14px rgba(11,31,58,.10);
+  --firma-mercado:#C4531A; --firma-territorio:#1F6FD1; --firma-empresas:#A87D00; --firma-comercio:#7A45C2;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#05080F; --surf:#0A1222; --surf2:#0E1A2E; --surf3:#13223A;
+    --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#7F93B2;
+    --line:#1E2E4A; --line2:#172439;
+    --forest:#F08A4B; --forest2:#E07A3B; --sobre-acento:#05080F;
+    --brass:#F0C45C; --brass2:#2B2410; --sky:#5FB3E6; --lima:#F0C45C;
+    --land:#0D1526; --land-line:#2A3A58;
+    --vidrio:rgba(10,18,34,.72); --vidrio-borde:rgba(95,179,230,.16); --topo:rgba(95,179,230,.06);
+    --c-mar:#F08A4B; --c-flu:#5FB3E6; --c-3:#A58BE8; --c-4:#F0C45C;
+    --sombra-tj:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px -14px rgba(0,0,0,.9);
+    --firma-mercado:#F08A4B; --firma-territorio:#5FB3E6; --firma-empresas:#F0C45C; --firma-comercio:#A58BE8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#05080F; --surf:#0A1222; --surf2:#0E1A2E; --surf3:#13223A;
+  --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#7F93B2;
+  --line:#1E2E4A; --line2:#172439;
+  --forest:#F08A4B; --forest2:#E07A3B; --sobre-acento:#05080F;
+  --brass:#F0C45C; --brass2:#2B2410; --sky:#5FB3E6; --lima:#F0C45C;
+  --land:#0D1526; --land-line:#2A3A58;
+  --vidrio:rgba(10,18,34,.72); --vidrio-borde:rgba(95,179,230,.16); --topo:rgba(95,179,230,.06);
+  --c-mar:#F08A4B; --c-flu:#5FB3E6; --c-3:#A58BE8; --c-4:#F0C45C;
+  --sombra-tj:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px -14px rgba(0,0,0,.9);
+  --firma-mercado:#F08A4B; --firma-territorio:#5FB3E6; --firma-empresas:#F0C45C; --firma-comercio:#A58BE8;
+}
+.panel{border-radius:12px; box-shadow:var(--sombra-tj)}
+
+/* ---------- KPI: tarjetas ---------- */
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(150px,1fr)); gap:10px}
+.kpi,.kpi:first-child{padding:10px 14px 11px; border:1px solid var(--line); border-radius:12px;
+  background:var(--surf); box-shadow:var(--sombra-tj); display:flex; flex-direction:column; min-width:0}
+.kpi .l{order:0; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--kc,var(--c-mar)); font-family:var(--f-sans)}
+.kpi .n{font-size:11.5px; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kpi .v{margin-top:6px; font-size:26px; line-height:1.05; color:var(--ink); font-weight:600; letter-spacing:-.02em}
+.kpi-1{--kc:var(--c-mar)} .kpi-2{--kc:var(--c-4)} .kpi-3{--kc:var(--c-flu)} .kpi-4{--kc:var(--c-3)}
+@media (max-width:700px){
+  /* Dos filas de tarjeta (rótulo, nota y cifra) más el hueco: se reserva
+     desde el primer pintado, antes de que el script las llene. */
+  .titulo .kpis,.kpis{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; min-height:164px}
+  .kpi,.kpi:nth-child(odd){padding:8px 10px; border-left:1px solid var(--line)}
+  .kpi .v{font-size:19px}
+}
+
+/* ---------- panel Detalle: celdas como mini KPI ---------- */
+.det h3{font-size:19px}
+.grid{gap:8px; background:none; border:0; overflow:visible}
+.grid div{display:flex; flex-direction:column-reverse; justify-content:flex-end; background:var(--surf2);
+  border:1px solid var(--line); border-radius:10px; padding:8px 10px}
+.grid .l{margin:0 0 3px; font-size:10.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--c-flu)}
+.grid div:nth-child(4n+1) .l{color:var(--c-mar)} .grid div:nth-child(4n+2) .l{color:var(--c-4)}
+.grid div:nth-child(4n+3) .l{color:var(--c-flu)} .grid div:nth-child(4n+4) .l{color:var(--c-3)}
+.grid .v{font-size:17px; color:var(--ink)}
+.note{border-left-color:var(--c-4); border-radius:0 8px 8px 0}
+
+/* ---------- tarjetas de puerto ---------- */
+.tj{--fam:var(--c-mar); background:var(--surf); color:var(--ink); border:1px solid var(--line); border-radius:12px;
+  box-shadow:var(--sombra-tj); font-size:13px; line-height:1.45}
+.tj-flu{--fam:var(--c-flu)}
+.tj h3{margin:1px 0 0; font-size:18px; font-weight:700; letter-spacing:-.01em}
+.tj p{margin:0}
+.tj-rot{font-size:11px; font-weight:600; letter-spacing:.07em; color:var(--fam)}
+.tj-rot-2{color:var(--c-4)} .tj-rot-3{color:var(--c-3)} .tj-rot-4{color:var(--c-flu)}
+.tj-mar .tj-rot-4{color:var(--c-flu)} .tj-flu .tj-rot-4{color:var(--c-mar)}
+.tj-nota{color:var(--muted); font-size:12px}
+.tj-cifra{font-family:var(--f-mono); font-variant-numeric:tabular-nums; font-size:26px; font-weight:600;
+  letter-spacing:-.02em; color:var(--ink); line-height:1.1; margin-top:4px}
+.tj-img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:var(--line)}
+.tj-cred{font-size:10.5px; color:var(--faint); line-height:1.4; margin-top:6px}
+.tj-cred a{color:var(--faint); text-decoration:underline}
+.tj-kpis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:8px}
+.tj-kpis div{background:var(--surf2); border:1px solid var(--line); border-radius:8px; padding:6px 8px; min-width:0}
+.tj-kpis .l{display:block; font-size:9.5px; overflow-wrap:anywhere; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.tj-kpis .v{display:block; font-family:var(--f-mono); font-variant-numeric:tabular-nums; font-size:14px; font-weight:600}
+.tj-kpis .v-txt{font-family:var(--f-sans); font-size:12.5px}
+.tj-boton,.tj-acc button{font:inherit; font-size:12.5px; font-weight:600; padding:7px 12px; border-radius:8px;
+  cursor:pointer; border:1px solid var(--fam); background:var(--fam); color:#05080F}
+:root[data-theme="light"] .tj-boton,:root[data-theme="light"] .tj-acc button{color:#fff}
+@media (prefers-color-scheme:light){ :root:not([data-theme="dark"]) .tj-boton,:root:not([data-theme="dark"]) .tj-acc button{color:#fff} }
+
+/* ficha completa, en el panel Detalle */
+.det-puerto{padding:10px}
+.det-puerto .tj{padding:12px; display:flex; flex-direction:column; gap:14px; box-shadow:none}
+.tj-cab{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
+.tj-cerrar{font:inherit; font-size:14px; width:30px; height:30px; border-radius:8px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surf2); color:var(--ink2); flex:none}
+.det-puerto section > .tj-rot{margin-bottom:6px}
+.det-puerto .tj-img{border-radius:8px}
+.tj-acc{display:flex; gap:8px}
+.tj-pie{font-size:11px; color:var(--faint); border-top:1px solid var(--line); padding-top:9px}
+
+/* vista aérea embebida (como VistaAerea de Pulso) */
+.aerea{margin:0; display:grid; gap:6px}
+.aerea-foto{position:relative; aspect-ratio:16/10; width:100%; overflow:clip; border-radius:8px;
+  background:#0b1f3a; box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.aerea-foto img,.tj-sat img{position:absolute; max-width:none; user-select:none}
+.aerea-marca{position:absolute; left:50%; top:50%; width:26px; height:26px; transform:translate(-50%,-50%);
+  border-radius:50%; border:2px solid var(--fam,#F08A4B); box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.aerea-niveles{position:absolute; right:6px; top:6px; display:flex; gap:4px}
+.aerea-niveles button{font:inherit; font-size:11px; font-weight:600; padding:2px 8px; border-radius:5px; cursor:pointer;
+  border:0; background:rgba(0,0,0,.7); color:#fff}
+.aerea-niveles button[aria-pressed="true"]{background:var(--fam,#F08A4B); color:#05080F}
+.aerea-escala{position:absolute; left:6px; bottom:6px; font-size:10px; color:#fff; background:rgba(0,0,0,.7);
+  padding:1px 6px; border-radius:4px}
+.aerea figcaption{font-size:10.5px; color:var(--faint); line-height:1.4}
+.aerea figcaption a{color:var(--faint)}
+
+/* mini tarjeta, en el globo del mapa */
+.tj-mini{overflow:hidden; border:0; box-shadow:none; border-radius:0}
+.tj-mini .tj-cuerpo{padding:10px 12px 11px}
+.tj-mini .tj-kpis{grid-template-columns:1fr 1fr}
+.tj-mini .tj-boton{width:100%; margin-top:9px}
+.aj-globo .maplibregl-popup-content{border-radius:12px; overflow:hidden}
+
+/* galería */
+.puertos{margin:22px 0 6px}
 .p-cab h2{margin:2px 0 4px; font-size:20px}
-.p-cab p{margin:0 0 12px; color:var(--ink2); font-size:13.5px; max-width:70ch}
-.pgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.p-cab p{margin:0 0 14px; color:var(--ink2); font-size:13.5px; max-width:78ch}
+.pgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
 @media (max-width:1100px){ .pgrid{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:520px){ .pgrid{grid-template-columns:1fr} }
-.pcard{background:var(--surf); border:1px solid var(--line); border-radius:10px; overflow:hidden;
-  display:flex; flex-direction:column; box-shadow:var(--shadow)}
-.pcard img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:var(--line)}
-.pc-txt{padding:10px 12px 12px; display:flex; flex-direction:column; gap:2px; flex:1}
-.pc-txt h3{margin:0; font-size:15px}
-.pc-txt .m{color:var(--muted); font-size:12px}
-.pc-acc{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
-.pc-acc button{font:inherit; font-size:12px; padding:5px 9px; border-radius:6px; cursor:pointer;
-  border:1px solid var(--line); background:var(--surf2); color:var(--ink)}
-.pc-acc button[data-sat]{border-color:var(--forest); background:var(--forest); color:var(--sobre-acento); font-weight:600}
-.pc-txt .aj-cred{margin-top:auto; padding-top:8px}
-.solo-gl3,.aj-satbtn{display:none}
-.con-gl3 .solo-gl3{display:inline-block}
-.con-gl3 .aj-satbtn{display:block}
-.sat3d{width:min(1180px,96vw); height:min(760px,92vh); padding:0; border:1px solid var(--line);
-  border-radius:12px; background:var(--surf); color:var(--ink); overflow:hidden}
-.sat3d[open]{display:flex; flex-direction:column}
-.sat3d::backdrop{background:rgba(0,0,0,.6)}
-.sat-cab{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px;
-  border-bottom:1px solid var(--line)}
-.sat-cab h2{margin:0; font-size:18px}
-.sat-cab .m{color:var(--muted); font-size:12px}
-.sat-acc{display:flex; gap:6px}
-.sat-acc button{font:inherit; font-size:13px; min-width:34px; padding:6px 10px; border-radius:7px; cursor:pointer;
-  border:1px solid var(--line); background:var(--surf2); color:var(--ink)}
-.sat-cuerpo{flex:1; display:grid; grid-template-columns:1fr 280px; min-height:0}
-.satmap{position:relative; min-height:0}
-.sat-lado{border-left:1px solid var(--line); padding:12px; overflow-y:auto; font-size:12.5px}
-.sat-lado img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:8px}
-.sat-lado .m{color:var(--muted); line-height:1.45}
-.satmap .maplibregl-ctrl-attrib{font-size:10px}
-@media (max-width:760px){
-  .sat3d{width:100vw; height:100dvh; max-width:none; max-height:none; border-radius:0}
-  .sat-cuerpo{grid-template-columns:1fr; grid-template-rows:1fr auto}
-  .sat-lado{border-left:0; border-top:1px solid var(--line); max-height:34vh}
-  .sat-lado img{max-height:120px}
-  #satGiro{display:none}
-}
+.tj-gal{overflow:hidden; display:flex; flex-direction:column}
+.tj-media{position:relative}
+.tj-sat{position:absolute; right:8px; bottom:8px; width:34%; aspect-ratio:16/10; overflow:clip; border-radius:7px;
+  box-shadow:0 0 0 2px rgba(255,255,255,.9), 0 6px 16px rgba(0,0,0,.45); background:#0b1f3a}
+.tj-sat .aerea-marca{width:14px; height:14px; border-width:2px}
+.tj-gal .tj-cuerpo{padding:12px 14px 14px; display:flex; flex-direction:column; gap:2px; flex:1}
+.tj-gal .tj-cifra{margin-top:10px}
+.tj-gal .tj-boton{align-self:flex-start; margin-top:12px}
+.tj-gal .tj-cred{margin-top:auto; padding-top:10px}
 </style>
 <script>
 /* El tema se fija antes de pintar: al final del documento, la página aparecería
@@ -803,27 +904,13 @@ else if(t!=="auto")document.documentElement.dataset.theme="dark";})();
   <div class="p-cab">
     <span class="eyebrow">Puertos</span>
     <h2 id="puertosT">Los 16 puertos del atlas</h2>
-    <p>Foto de cada puerto y, en <b>Satélite 3D</b>, el puerto desde el aire sobre el relieve,
-       con los edificios de OpenStreetMap en volumen.</p>
+    <p>Foto, vista satelital y entorno de cada puerto: el mercado agrícola a menos de 100 km,
+       la ciudad y el centro de distribución más cercanos. <b>Ver ficha</b> la abre en el panel
+       Detalle, junto al mapa.</p>
   </div>
   <div class="pgrid" id="pgrid"></div>
 </section>
 
-<dialog id="sat3d" class="sat3d" aria-labelledby="satT">
-  <div class="sat-cab">
-    <div><h2 id="satT"></h2><div class="m" id="satM"></div></div>
-    <div class="sat-acc">
-      <button type="button" id="satAnt" aria-label="Puerto anterior">‹</button>
-      <button type="button" id="satGiro" aria-pressed="true">Pausar giro</button>
-      <button type="button" id="satSig" aria-label="Puerto siguiente">›</button>
-      <button type="button" id="satCerrar" aria-label="Cerrar">✕</button>
-    </div>
-  </div>
-  <div class="sat-cuerpo">
-    <div id="satmap" class="satmap" role="region" aria-label="Vista satelital 3D del puerto"></div>
-    <aside class="sat-lado"><div id="satFoto"></div><p class="m" id="satNota"></p></aside>
-  </div>
-</dialog>
 
 </main>
 
@@ -1034,7 +1121,7 @@ function norm(s){ return String(s).normalize("NFD")
   .replace(/[̀-ͯ]/g,"").toLowerCase(); }
 
 /* ---------------- estado ---------------- */
-var st = { capa:"sam", vista:"area", umbral:"2", vial:1, relieve:true,
+var st = { capa:"sam", vista:"area", umbral:"2", vial:1, relieve:true, puerto:null,
            dep:-1, reg:-1,
            ter:-1, prov:-1, q:"",
            hovP:-1,
@@ -1064,9 +1151,13 @@ function renderKpis(){
        {v:nf(M.clientes), l:"clientes"}];
   }
   k.push({v:M.territorios, l:"territorios"});
-  document.getElementById("kpis").innerHTML = k.map(function(x){
-    return '<div class="kpi"><span class="v">'+x.v+
-      '</span><span class="l">'+x.l+'</span></div>'; }).join("");
+  /* Tarjetas KPI como las de Pulso: rótulo del color de su familia, nota
+     gris con el alcance y la cifra grande. */
+  /* Las cifras son nacionales (el filtro se cuenta aparte, en la barra). */
+  var notas = ["en todo el Perú", "anual, en todo el Perú", "en todo el Perú", "de venta, en todo el Perú"];
+  document.getElementById("kpis").innerHTML = k.map(function(x,i){
+    return '<div class="kpi kpi-'+(i+1)+'"><span class="l">'+x.l+'</span>'+
+      '<span class="n">'+notas[i]+'</span><span class="v">'+x.v+'</span></div>'; }).join("");
 }
 renderKpis();
 document.getElementById("pieCeldas").textContent=nf(M.celdas);
@@ -1355,7 +1446,7 @@ document.getElementById("q").oninput=function(e){
   tq=setTimeout(function(){ st.q=norm(v).trim(); aplicarFiltros(); },140);
 };
 document.getElementById("reset").onclick=function(){
-  st.dep=-1; st.ter=-1; st.prov=-1; st.reg=-1; st.q=""; st.sel=-1;
+  st.dep=-1; st.ter=-1; st.prov=-1; st.reg=-1; st.q=""; st.sel=-1; st.puerto=null;
   document.getElementById("fDep").value="-1";
   document.getElementById("fTer").value="-1";
   document.getElementById("fProv").value="-1";
@@ -2235,6 +2326,12 @@ function renderList(){
 /* ---------------- detalle ---------------- */
 function renderDet(){
   var el=document.getElementById("det");
+  /* Un puerto elegido manda sobre lo demás: su ficha ocupa el panel. */
+  if(st.puerto && window.AJ_PUERTOS){
+    el.className="det det-puerto";
+    el.innerHTML=AJ_PUERTOS.ficha(st.puerto);
+    return;
+  }
   if(st.capa==="hubs"){
     var L=HUBS[st.umbral]||[], seis=L.filter(function(h){return h.k<=6;});
     var p6=seis.length?seis[seis.length-1].pct:0;
@@ -2740,7 +2837,7 @@ var GL = { activo:false };
                "<b>"+p.properties.n+"</b><div class='m'>Puerto "+
                (p.properties.tipo==="fluvial"?"fluvial":"marítimo")+
                (p.properties.alta?" · agroexportador principal":"")+"</div>"+
-               (mini?"<div class='m' style='margin:6px 0 0'>Clic para la foto y la vista satelital 3D</div>":"");
+               (mini?"<div class='m' style='margin:6px 0 0'>Clic para la foto y la ficha del puerto</div>":"");
              map.getCanvas().style.cursor="pointer";
              tip.classList.add("on"); situarTip(cx,cy); return; }
       map.getCanvas().style.cursor="";
@@ -2753,20 +2850,7 @@ var GL = { activo:false };
   var FOTOS={}, globo=null;
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function fichaPuerto(f){
-    var n=f.properties.n, c=FOTOS[n];
-    var h="<div class='aj-pfoto'>";
-    if(c) h+="<img src='/"+esc(c.archivo)+"' alt='"+esc(c.alt)+"' width='320' height='200' loading='lazy'>";
-    h+="<div class='aj-ptxt'><b>"+esc(n)+"</b><div class='m'>Puerto "+
-       (f.properties.tipo==="fluvial"?"fluvial":"marítimo")+
-       (f.properties.alta?" · agroexportador principal":"")+"</div>";
-    if(c){
-      if(c.nota) h+="<div class='m'>"+esc(c.nota)+"</div>";
-      h+="<div class='aj-cred'>Foto: <a href='"+esc(c.ficha)+"' target='_blank' rel='noopener'>"+esc(c.autor)+
-         "</a> · "+(c.licencia_url?"<a href='"+esc(c.licencia_url)+"' target='_blank' rel='noopener'>"+esc(c.licencia)+"</a>":esc(c.licencia))+
-         (c.adaptacion?" · "+esc(c.adaptacion):"")+" · Wikimedia Commons</div>";
-    }
-    h+="<button type='button' class='aj-satbtn' data-sat='"+esc(n)+"'>Ver en satélite 3D</button>";
-    return h+"</div></div>";
+    return window.AJ_PUERTOS ? AJ_PUERTOS.mini(f.properties.n) : "<b>"+esc(f.properties.n)+"</b>";
   }
   function abrirPuerto(f){
     hideTip();
@@ -2776,7 +2860,7 @@ var GL = { activo:false };
        puerto baja a dos tercios del alto y el globo se abre encima. */
     if(chico) map.easeTo({center:f.geometry.coordinates, offset:[0, map.getContainer().clientHeight*0.18],
                           duration:reducido?0:400});
-    globo=new maplibregl.Popup({closeButton:true, maxWidth:chico?"250px":"340px", offset:12,
+    globo=new maplibregl.Popup({closeButton:true, maxWidth:chico?"250px":"300px", offset:12,
                                 anchor:chico?"bottom":undefined, className:"aj-globo"})
       .setLngLat(f.geometry.coordinates).setHTML(fichaPuerto(f)).addTo(map);
     wrap.classList.add("con-globo");
@@ -2794,11 +2878,11 @@ var GL = { activo:false };
   };
   GL.zoom=function(f){ if(map) map.easeTo({zoom:map.getZoom()+Math.log2(f), duration:reducido?0:300}); };
   GL.sync=sincronizar;
-  GL.verPuerto=function(p){
+  GL.verPuerto=function(p, sinGlobo){
     if(!map) return;
     var f={geometry:{coordinates:[p.lon,p.lat]}, properties:{n:p.n, tipo:p.tipo, alta:p.rel==="alta"?1:0}};
     map.flyTo({center:[p.lon,p.lat], zoom:10, pitch:0, bearing:0, duration:reducido?0:1400, essential:true});
-    map.once("moveend", function(){ abrirPuerto(f); });
+    if(!sinGlobo) map.once("moveend", function(){ abrirPuerto(f); });
   };
   GL.tema=function(){
     if(!map) return;
@@ -2896,161 +2980,218 @@ var GL = { activo:false };
 })();
 
 
-/* ================================================= puertos: galería y 3D ==
-   Debajo del mapa, la galería de los 16 puertos con su foto. Cada uno se
-   puede ver en el mapa o en «Satélite 3D»: el puerto desde el aire, como la
-   vista de refinerías de Pulso Energético. Esa vista pone la imagen
-   satelital sobre el relieve, levanta en volumen los edificios de
-   OpenStreetMap y gira despacio alrededor del puerto.
+/* ================================================ puertos: tarjetas ====
+   Tarjetas al estilo de Pulso Energético: rótulo en mayúsculas del color de
+   la familia (marítimo naranja, fluvial celeste), cifra grande, la vista
+   aérea dentro de la tarjeta y una nota de qué no dicen los datos.
 
-   Imagen: Sentinel-2 cloudless 2016 de EOX (CC BY 4.0 según el propio
-   servicio; las capas de años posteriores son no comerciales y no se usan).
-   Es una imagen de 10 m por píxel: se ven muelles, rompeolas y patios, no
-   barcos ni grúas, y muestra el puerto como estaba en 2016. */
+   - Ficha del puerto: ocupa el panel Detalle al elegir un puerto (desde el
+     mapa, el globo o la galería).
+   - Galería: los 16 puertos debajo del atlas.
+   - Entorno: todo sale de los datos del atlas, por cercanía en línea recta:
+     celdas cuyo centro queda a menos de 100 km, la ciudad más cercana y el
+     centro de distribución propuesto más cercano. No es el área de influencia
+     real del puerto (eso no es dato público).
+
+   Vista aérea: mosaicos de Sentinel-2 cloudless 2016 (EOX, CC BY 4.0 según
+   el propio servicio; las capas de años posteriores son no comerciales y no
+   se usan). 10 m por píxel: «Cerca» es el nivel 14, el último nítido. */
 (function(){
   var SAT = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg";
-  var SAT_ATRIB = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless 2016</a> por EOX IT Services GmbH (contiene datos Copernicus Sentinel modificados, 2016), CC BY 4.0';
-  var DEM3 = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
-  var OSM_ATRIB = 'OpenFreeMap © OpenMapTiles · datos © colaboradores de OpenStreetMap';
-  /* Lo que la imagen de 2016 no puede mostrar. */
+  var SAT_CRED = 'Imagen: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless 2016</a> por EOX IT Services GmbH (contiene datos Copernicus Sentinel modificados, 2016), CC BY 4.0.';
+  var NIVELES = [[12,"Lejos"],[13,"Medio"],[14,"Cerca"]];
   var NOTA_SAT = { "Chancay":"El puerto de Chancay se inauguró en 2024: en la imagen de 2016 todavía no está." };
+  var RADIO = 100;
   var reducido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FOTOS = {}, orden = PUE.map(function(p){ return p.n; });
+  var FOTOS = {}, nivel = {}, cache = {};
   function esc(t){ return String(t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function puerto(n){ return PUE.filter(function(p){ return p.n===n; })[0]; }
-  function tipo(p){ return "Puerto "+(p.tipo==="fluvial"?"fluvial":"marítimo")+(p.rel==="alta"?" · agroexportador principal":""); }
-  function hayGL(){ return !!(window.maplibregl && GL && GL.activo); }
+  function familia(p){ return p.tipo==="fluvial" ? "flu" : "mar"; }
+  function rotulo(p){ return (p.tipo==="fluvial"?"Puerto fluvial":"Puerto marítimo")+(p.rel==="alta"?" · agroexportador principal":""); }
+  function km(a,b){
+    var R=Math.PI/180, dLa=(b[1]-a[1])*R, dLo=(b[0]-a[0])*R;
+    var h=Math.pow(Math.sin(dLa/2),2)+Math.cos(a[1]*R)*Math.cos(b[1]*R)*Math.pow(Math.sin(dLo/2),2);
+    return 12742*Math.asin(Math.sqrt(h));
+  }
+  var CENTROS=null;
+  function centros(){
+    if(CENTROS) return CENTROS;
+    CENTROS=HEX.map(function(h){
+      var r=h[VS], x=0, y=0; r.forEach(function(q){ x+=q[0]; y+=q[1]; });
+      return [x/r.length, y/r.length];
+    });
+    return CENTROS;
+  }
+  /* Departamento: el contorno que contiene al puerto; si el punto cae en el
+     agua, junto a la costa, el del vértice más cercano. (La celda más cercana
+     no sirve: al Callao le tocaba una celda de Lima.) */
+  function dentro(x,y,r){
+    var c=false;
+    for(var i=0,j=r.length-1;i<r.length;j=i++){
+      var a=r[i], b=r[j];
+      if(((a[1]>y)!==(b[1]>y)) && (x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])) c=!c;
+    }
+    return c;
+  }
+  function depDe(p){
+    var mejor=-1, dmin=1e9;
+    for(var k=0;k<DEPS.length;k++){
+      var rs=DEPS[k].r;
+      for(var m=0;m<rs.length;m++){
+        if(dentro(p.lon,p.lat,rs[m])) return DEPS[k].n;
+        for(var v=0;v<rs[m].length;v+=3){
+          var q=rs[m][v], d=(q[0]-p.lon)*(q[0]-p.lon)+(q[1]-p.lat)*(q[1]-p.lat);
+          if(d<dmin){ dmin=d; mejor=k; }
+        }
+      }
+    }
+    return mejor>=0 ? DEPS[mejor].n : "";
+  }
+  /* Lo que rodea al puerto, de los datos del atlas. */
+  function entorno(p){
+    var k=p.n+"|"+st.umbral; if(cache[k]) return cache[k];
+    var o=[p.lon,p.lat], C=centros(), sam=0, cli=0, exp=0, n=0, cerca=-1, dmin=1e9;
+    HEX.forEach(function(h,i){
+      var d=km(o,C[i]);
+      if(d<dmin){ dmin=d; cerca=i; }
+      if(d<=RADIO){ sam+=h[SAM]; cli+=h[CLI]; exp+=h[EXP]; n++; }
+    });
+    var ciu=null, dc=1e9;
+    CIU.forEach(function(c){ var d=km(o,[c.lon,c.lat]); if(d<dc){ dc=d; ciu=c; } });
+    var hub=null, dh=1e9;
+    (HUBS[st.umbral]||[]).filter(function(h){ return h.k<=6; }).forEach(function(h){
+      var d=km(o,[h.lon,h.lat]); if(d<dh){ dh=d; hub=h; } });
+    return cache[k]={ sam:sam*1000, cli:cli, exp:exp, celdas:n, dep:depDe(p),
+      ciu:ciu, dciu:dc, hub:hub, dhub:dh };
+  }
+  function kmTxt(d){ return d<1 ? "menos de 1 km" : nf(Math.round(d))+" km"; }
 
+  /* Mosaico satelital centrado en el puerto, sin librerías (como VistaAerea
+     de Pulso): se calculan los mosaicos Web Mercator del recuadro. */
+  function merc(lon,lat,z){
+    var n=256*Math.pow(2,z), s=Math.sin(lat*Math.PI/180);
+    return [(lon+180)/360*n, (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n];
+  }
+  function mosaico(p,z,W,H){
+    var c=merc(p.lon,p.lat,z), x0=c[0]-W/2, y0=c[1]-H/2, h="";
+    for(var tx=Math.floor(x0/256); tx<=Math.floor((x0+W)/256); tx++)
+      for(var ty=Math.floor(y0/256); ty<=Math.floor((y0+H)/256); ty++)
+        h+='<img alt="" loading="lazy" decoding="async" draggable="false" onerror="ajTesela(this)" src="'+
+           SAT.replace("{z}",z).replace("{y}",ty).replace("{x}",tx)+'" style="left:'+
+           ((tx*256-x0)/W*100)+'%;top:'+((ty*256-y0)/H*100)+'%;width:'+(256/W*100)+'%;height:'+(256/H*100)+'%">';
+    return h;
+  }
+  /* Una tesela que no llega (el servidor de EOX corta pedidos sueltos cuando
+     se piden muchos a la vez) se reintenta una vez; si vuelve a fallar se
+     oculta, en vez de dejar el ícono de imagen rota. */
+  window.ajTesela=function(img){
+    if(img.dataset.reintento){ img.style.visibility="hidden"; return; }
+    img.dataset.reintento="1";
+    setTimeout(function(){ img.src=img.src.split("?")[0]+"?r=1"; }, 1200+Math.random()*1500);
+  };
+  function vistaAerea(p){
+    var z=nivel[p.n]||13, W=512, H=320;
+    var metros=W*40075016*Math.cos(p.lat*Math.PI/180)/(256*Math.pow(2,z));
+    return '<figure class="aerea"><div class="aerea-foto" role="img" aria-label="Vista satelital alrededor del puerto '+esc(p.n)+'">'+
+      mosaico(p,z,W,H)+'<span class="aerea-marca" aria-hidden="true"></span>'+
+      '<div class="aerea-niveles">'+NIVELES.map(function(v){
+        return '<button type="button" data-nivel="'+v[0]+'" data-puerto="'+esc(p.n)+'" aria-pressed="'+(v[0]===z)+'">'+v[1]+'</button>'; }).join("")+'</div>'+
+      '<span class="aerea-escala">ancho ≈ '+(metros>=1000 ? nf(Math.round(metros/100)/10)+' km' : nf(Math.round(metros/10)*10)+' m')+'</span></div>'+
+      '<figcaption>'+SAT_CRED+' Imagen de 2016, 10 m por píxel: se ven muelles, rompeolas y patios; no barcos ni grúas.'+
+      (NOTA_SAT[p.n]?' <b>'+esc(NOTA_SAT[p.n])+'</b>':'')+'</figcaption></figure>';
+  }
+  function credFoto(c){
+    return 'Foto: <a href="'+esc(c.ficha)+'" target="_blank" rel="noopener">'+esc(c.autor)+'</a> · '+
+      (c.licencia_url?'<a href="'+esc(c.licencia_url)+'" target="_blank" rel="noopener">'+esc(c.licencia)+'</a>':esc(c.licencia))+
+      (c.adaptacion?' · '+esc(c.adaptacion):'')+' · Wikimedia Commons';
+  }
+
+  /* ---------- ficha completa (panel Detalle) ---------- */
+  function ficha(n){
+    var p=puerto(n); if(!p) return "";
+    var e=entorno(p), c=FOTOS[n], f=familia(p);
+    return '<article class="tj tj-'+f+'">'+
+      '<div class="tj-cab"><div><p class="tj-rot">'+esc(rotulo(p).toUpperCase())+'</p>'+
+      '<h3>'+esc(p.n)+'</h3><p class="tj-nota">Dep. '+esc(e.dep)+' · '+Math.abs(p.lat).toFixed(2)+'° S, '+Math.abs(p.lon).toFixed(2)+'° O</p></div>'+
+      '<button type="button" class="tj-cerrar" data-cerrar-puerto aria-label="Cerrar la ficha del puerto">✕</button></div>'+
+      '<section><p class="tj-rot">VISTA AÉREA</p>'+vistaAerea(p)+'</section>'+
+      (c?'<section><p class="tj-rot">FOTO</p><img class="tj-img" src="/'+esc(c.archivo)+'" alt="'+esc(c.alt)+'" width="320" height="200" loading="lazy">'+
+        '<p class="tj-cred">'+(c.nota?esc(c.nota)+' ':'')+credFoto(c)+'</p></section>':'')+
+      '<section><p class="tj-rot tj-rot-2">MERCADO A MENOS DE '+RADIO+' KM</p>'+
+      '<p class="tj-cifra">'+usd(e.sam)+'</p>'+
+      '<div class="tj-kpis"><div><span class="l">Clientes</span><span class="v">'+nf(e.cli)+'</span></div>'+
+      '<div><span class="l">Exportadores</span><span class="v">'+nf(e.exp)+'</span></div>'+
+      '<div><span class="l">Celdas</span><span class="v">'+nf(e.celdas)+'</span></div></div></section>'+
+      (e.ciu?'<section><p class="tj-rot tj-rot-3">CIUDAD MÁS CERCANA</p><p><b>'+esc(e.ciu.n)+'</b> · Dep. '+esc(e.ciu.d)+'</p>'+
+        '<p class="tj-nota">a '+kmTxt(e.dciu)+' en línea recta</p></section>':'')+
+      (e.hub?'<section><p class="tj-rot tj-rot-4">CENTRO DE DISTRIBUCIÓN PROPUESTO MÁS CERCANO</p><p><b>'+esc(e.hub.hub)+'</b> · '+esc(e.hub.region)+'</p>'+
+        '<p class="tj-nota">a '+kmTxt(e.dhub)+' · entre los 6 primeros del modelo con radio de '+st.umbral+' h (cámbialo en Centros)</p></section>':'')+
+      '<div class="tj-acc"><button type="button" data-ver-puerto="'+esc(p.n)+'">Ver en el mapa</button></div>'+
+      '<p class="tj-pie">Son cercanías en línea recta sobre los datos del atlas: no dicen qué zonas embarcan de verdad por este puerto (eso no es dato público).</p>'+
+      '</article>';
+  }
+  /* ---------- mini tarjeta (globo del mapa) ---------- */
+  function mini(n){
+    var p=puerto(n); if(!p) return "";
+    var e=entorno(p), c=FOTOS[n], f=familia(p);
+    return '<article class="tj tj-mini tj-'+f+'">'+
+      (c?'<img class="tj-img" src="/'+esc(c.archivo)+'" alt="'+esc(c.alt)+'" width="320" height="200" loading="lazy">':'')+
+      '<div class="tj-cuerpo"><p class="tj-rot">'+esc(rotulo(p).toUpperCase())+'</p><h3>'+esc(p.n)+'</h3>'+
+      '<div class="tj-kpis"><div><span class="l">Mercado a '+RADIO+' km</span><span class="v">'+usd(e.sam)+'</span></div>'+
+      (e.ciu?'<div><span class="l">Ciudad más cercana</span><span class="v v-txt">'+esc(e.ciu.n)+' · '+kmTxt(e.dciu)+'</span></div>':'')+'</div>'+
+      '<button type="button" class="tj-boton" data-ficha-puerto="'+esc(p.n)+'">Ver ficha completa</button>'+
+      (c?'<p class="tj-cred">'+credFoto(c)+'</p>':'')+'</div></article>';
+  }
   /* ---------- galería ---------- */
   function galeria(){
     var g=document.getElementById("pgrid"); if(!g) return;
-    g.innerHTML = PUE.map(function(p){
-      var c=FOTOS[p.n];
-      return '<article class="pcard">'+
-        (c ? '<img src="/'+esc(c.archivo)+'" alt="'+esc(c.alt)+'" width="320" height="200" loading="lazy" decoding="async">' : '')+
-        '<div class="pc-txt"><h3>'+esc(p.n)+'</h3><div class="m">'+esc(tipo(p))+'</div>'+
-        '<div class="pc-acc"><button type="button" data-ver="'+esc(p.n)+'">Ver en el mapa</button>'+
-        '<button type="button" class="solo-gl3" data-sat="'+esc(p.n)+'">Satélite 3D</button></div>'+
-        (c ? '<div class="aj-cred">Foto: <a href="'+esc(c.ficha)+'" target="_blank" rel="noopener">'+esc(c.autor)+'</a> · '+esc(c.licencia)+'</div>' : '')+
-        '</div></article>';
+    g.innerHTML=PUE.map(function(p){
+      var e=entorno(p), c=FOTOS[p.n];
+      return '<article class="tj tj-gal tj-'+familia(p)+'">'+
+        '<div class="tj-media">'+(c?'<img class="tj-img" src="/'+esc(c.archivo)+'" alt="'+esc(c.alt)+'" width="320" height="200" loading="lazy" decoding="async">':'')+
+        '<div class="tj-sat" role="img" aria-label="Vista satelital de '+esc(p.n)+'">'+mosaico(p,12,160,100)+'<span class="aerea-marca" aria-hidden="true"></span></div></div>'+
+        '<div class="tj-cuerpo"><p class="tj-rot">'+esc(rotulo(p).toUpperCase())+'</p><h3>'+esc(p.n)+'</h3>'+
+        '<p class="tj-nota">Dep. '+esc(e.dep)+'</p>'+
+        '<p class="tj-cifra">'+usd(e.sam)+'</p><p class="tj-nota">mercado agro a menos de '+RADIO+' km · '+nf(e.cli)+' clientes</p>'+
+        '<button type="button" class="tj-boton" data-ficha-puerto="'+esc(p.n)+'">Ver ficha</button>'+
+        (c?'<p class="tj-cred">'+credFoto(c)+'</p>':'')+'</div></article>';
     }).join("");
   }
-  document.addEventListener("click", function(e){
-    var b=e.target.closest && e.target.closest("[data-ver],[data-sat]");
-    if(!b) return;
-    if(b.hasAttribute("data-sat")){ abrir(b.getAttribute("data-sat")); return; }
-    var p=puerto(b.getAttribute("data-ver")); if(!p) return;
-    document.getElementById("mapwrap").scrollIntoView({behavior:reducido?"auto":"smooth", block:"center"});
-    if(GL && GL.activo) GL.verPuerto(p);
-    else { encuadrar([p.lon-.6,p.lat-.6,p.lon+.6,p.lat+.6]); draw(); }
+
+  function elegir(n, mover){
+    var p=puerto(n); if(!p) return;
+    st.puerto=n; renderDet();
+    if(mover){
+      var w=document.getElementById("mapwrap");
+      w.scrollIntoView({behavior:reducido?"auto":"smooth", block:"start"});
+      if(GL && GL.activo) GL.verPuerto(p, true);
+      else { encuadrar([p.lon-.6,p.lat-.6,p.lon+.6,p.lat+.6]); draw(); }
+    }
+    /* En el teléfono el panel Detalle queda debajo del mapa: se lo muestra. */
+    if(!mover && window.innerWidth<=700){
+      var d=document.getElementById("det");
+      if(d) d.scrollIntoView({behavior:reducido?"auto":"smooth", block:"start"});
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var t=ev.target.closest && ev.target.closest("[data-nivel],[data-ficha-puerto],[data-ver-puerto],[data-cerrar-puerto]");
+    if(!t) return;
+    if(t.hasAttribute("data-nivel")){
+      nivel[t.getAttribute("data-puerto")]=+t.getAttribute("data-nivel");
+      var fig=t.closest(".aerea"), p=puerto(t.getAttribute("data-puerto"));
+      if(fig && p){ var nuevo=document.createElement("div"); nuevo.innerHTML=vistaAerea(p); fig.replaceWith(nuevo.firstChild); }
+      return;
+    }
+    if(t.hasAttribute("data-cerrar-puerto")){ st.puerto=null; renderDet(); return; }
+    if(t.hasAttribute("data-ver-puerto")){ elegir(t.getAttribute("data-ver-puerto"), true); return; }
+    var n=t.getAttribute("data-ficha-puerto");
+    elegir(n, !!t.closest("#pgrid"));
   });
 
-  /* ---------- satélite 3D ---------- */
-  var dlg=document.getElementById("sat3d"), smap=null, actual=null, girando=false, raf=0, marca=null;
-  function girar(){
-    if(!girando || !smap) return;
-    smap.setBearing(smap.getBearing()+0.06);
-    raf=requestAnimationFrame(girar);
-  }
-  function setGiro(on){
-    girando = on && !reducido;
-    var b=document.getElementById("satGiro");
-    b.setAttribute("aria-pressed", String(girando));
-    b.textContent = girando ? "Pausar giro" : "Girar";
-    cancelAnimationFrame(raf); if(girando) raf=requestAnimationFrame(girar);
-  }
-  function estilo(){
-    return {version:8, glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-      sources:{
-        sat:{type:"raster", tiles:[SAT], tileSize:256, maxzoom:15, attribution:SAT_ATRIB},
-        dem:{type:"raster-dem", tiles:[DEM3], tileSize:256, encoding:"terrarium", maxzoom:12,
-             attribution:"Relieve: Terrarium (SRTM/GMTED2010 USGS, ETOPO1 NOAA)"},
-        osm:{type:"vector", url:"https://tiles.openfreemap.org/planet", attribution:OSM_ATRIB}
-      },
-      layers:[
-        {id:"fondo", type:"background", paint:{"background-color":"#0b1612"}},
-        {id:"sat", type:"raster", source:"sat", paint:{"raster-saturation":0.1, "raster-contrast":0.08}},
-        {id:"edificios", type:"fill-extrusion", source:"osm", "source-layer":"building", minzoom:13,
-         paint:{"fill-extrusion-color":"#efe9dc", "fill-extrusion-opacity":0.82,
-                "fill-extrusion-height":["coalesce",["get","render_height"],6],
-                "fill-extrusion-base":["coalesce",["get","render_min_height"],0]}},
-        {id:"agua-nombre", type:"symbol", source:"osm", "source-layer":"water_name",
-         layout:{"text-field":["coalesce",["get","name:es"],["get","name"]], "text-font":["Noto Sans Italic"], "text-size":12},
-         paint:{"text-color":"#cfe8ff", "text-halo-color":"rgba(0,0,0,.7)", "text-halo-width":1.4}},
-        {id:"lugares", type:"symbol", source:"osm", "source-layer":"place", minzoom:9,
-         filter:["in",["get","class"],["literal",["city","town","village","suburb"]]],
-         layout:{"text-field":["coalesce",["get","name:es"],["get","name"]], "text-font":["Noto Sans Bold"],
-                 "text-size":["interpolate",["linear"],["zoom"],10,11,15,14]},
-         paint:{"text-color":"#ffffff", "text-halo-color":"rgba(0,0,0,.75)", "text-halo-width":1.6}}
-      ]};
-  }
-  function crearSat(){
-    smap=new maplibregl.Map({container:"satmap", style:estilo(), center:[actual.lon,actual.lat], zoom:13.4,
-      pitch:reducido?45:62, bearing:-20, maxZoom:15.5, minZoom:9, maxPitch:75,
-      attributionControl:{compact:true}});
-    smap.addControl(new maplibregl.NavigationControl({visualizePitch:true}), "top-right");
-    smap.addControl(new maplibregl.ScaleControl({unit:"metric"}), "bottom-left");
-    smap.on("styleimagemissing", function(e){
-      if(!smap.hasImage(e.id)) smap.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)}); });
-    var avisado=false;
-    smap.on("error", function(e){
-      var msg=String(e && e.error && e.error.message || "");
-      if(e.sourceId || e.tile || /Failed to fetch|AJAXError|aborted/i.test(msg)){
-        if(!avisado){ avisado=true; console.warn("satélite 3D: hay teselas que no llegaron;", msg); } return; }
-      console.error("satélite 3D:", e.error || e);
-    });
-    smap.on("load", function(){ smap.setTerrain({source:"dem", exaggeration:1.5}); });
-    ["mousedown","touchstart","wheel"].forEach(function(ev){
-      smap.getCanvas().addEventListener(ev, function(){ if(girando) setGiro(false); }, {passive:true}); });
-  }
-  function mostrar(n){
-    var p=puerto(n); if(!p) return;
-    actual=p;
-    var c=FOTOS[n];
-    document.getElementById("satT").textContent=p.n;
-    document.getElementById("satM").textContent=tipo(p);
-    document.getElementById("satNota").innerHTML=
-      "Imagen satelital de 2016 (Sentinel-2, 10 m por píxel): se ven muelles, rompeolas y patios; no barcos ni grúas. "+
-      "Edificios en volumen según OpenStreetMap; relieve exagerado ×1,5."+
-      (NOTA_SAT[n] ? " <b>"+esc(NOTA_SAT[n])+"</b>" : "")+
-      "<span class='aj-cred' style='display:block'>Imagen: "+SAT_ATRIB+". Relieve: Terrarium (SRTM/GMTED2010 del USGS, ETOPO1 de la NOAA). "+
-      "Edificios y nombres: "+OSM_ATRIB+".</span>";
-    var f=document.getElementById("satFoto");
-    f.innerHTML = c ? '<img src="/'+esc(c.archivo)+'" alt="'+esc(c.alt)+'" width="320" height="200">'+
-      '<div class="aj-cred">Foto: <a href="'+esc(c.ficha)+'" target="_blank" rel="noopener">'+esc(c.autor)+'</a> · '+esc(c.licencia)+'</div>' : "";
-    if(!smap) crearSat();
-    else smap.flyTo({center:[p.lon,p.lat], zoom:13.4, pitch:reducido?45:62, duration:reducido?0:2200, essential:true});
-    if(marca) marca.remove();
-    var el=document.createElement("div"); el.className="aj-latido"; el.setAttribute("role","img"); el.setAttribute("aria-label","Puerto "+p.n);
-    el.innerHTML='<span class="aj-anillo"></span><span class="aj-centro"></span>';
-    marca=new maplibregl.Marker({element:el}).setLngLat([p.lon,p.lat]).addTo(smap);
-    setGiro(true);
-  }
-  function abrir(n){
-    if(!hayGL()) return;
-    if(!dlg.open) dlg.showModal();
-    mostrar(n);
-    setTimeout(function(){ if(smap) smap.resize(); }, 30);
-  }
-  function paso(d){
-    var i=orden.indexOf(actual.n); mostrar(orden[(i+d+orden.length)%orden.length]);
-  }
-  document.getElementById("satCerrar").onclick=function(){ dlg.close(); };
-  document.getElementById("satAnt").onclick=function(){ paso(-1); };
-  document.getElementById("satSig").onclick=function(){ paso(1); };
-  document.getElementById("satGiro").onclick=function(){ setGiro(!girando); };
-  dlg.addEventListener("close", function(){ setGiro(false); });
-  dlg.addEventListener("click", function(e){ if(e.target===dlg) dlg.close(); });
-
-  window.AJ_PUERTOS = { abrir:abrir, fotos:FOTOS };
+  window.AJ_PUERTOS={ ficha:ficha, mini:mini, fotos:FOTOS, elegir:elegir };
   fetch("/img/puertos/creditos.json").then(function(r){ return r.ok?r.json():[]; })
-    .then(function(l){ l.forEach(function(c){ FOTOS[c.puerto]=c; }); galeria(); })
+    .then(function(l){ l.forEach(function(c){ FOTOS[c.puerto]=c; }); galeria(); if(st.puerto) renderDet(); })
     .catch(galeria);
-  /* El botón «Satélite 3D» aparece cuando el mapa completo está andando. */
-  var vigia=setInterval(function(){
-    if(hayGL()){ document.documentElement.classList.add("con-gl3"); clearInterval(vigia); }
-  }, 500);
-  setTimeout(function(){ clearInterval(vigia); }, 60000);
 })();
 
 /* ---------------- arranque ---------------- */

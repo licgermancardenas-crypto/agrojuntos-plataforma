@@ -102,20 +102,34 @@ ciudades las rotula AgroJuntos (ordenadas por mercado) y las de la base salían
 repetidas al lado. Las vistas «Ir a» (Costa norte, Lima e Ica, Sierra central,
 Sur andino, Selva) son cajas aproximadas de cada zona; no son datos.
 
-### Puertos: galería y satélite 3D (02/12/2026)
+### Puertos: tarjetas al estilo Pulso (02/12/2026)
 
-Debajo del atlas, una galería con los 16 puertos (foto, «Ver en el mapa» y
-«Satélite 3D»). La vista satelital 3D, como la de refinerías de Pulso, pone
-la imagen sobre el relieve con la cámara inclinada, levanta los edificios de
-OpenStreetMap en volumen y gira despacio (no gira con prefers-reduced-motion).
+El atlas toma el sistema visual de Pulso Energético (solo la interfaz; los
+colores de los datos no cambian): en oscuro, fondo casi negro azulado,
+tarjetas navy y acentos naranja (marítimo), celeste (fluvial), violeta y
+ámbar; en claro, papel con tarjetas blancas y navy. KPI y celdas del panel
+Detalle son tarjetas con rótulo de color, nota y cifra grande.
+
+Cada puerto tiene tres tarjetas: la **ficha** (en el panel Detalle), la
+**mini tarjeta** del globo del mapa y la de la **galería** bajo el atlas. La
+ficha lleva la vista aérea embebida (como `VistaAerea` de Pulso: mosaicos sin
+librería, con Lejos/Medio/Cerca = niveles 12/13/14), la foto y el entorno:
+
+- **Mercado a menos de 100 km**: suma de las celdas del atlas cuyo centro
+  queda a menos de 100 km del puerto (mercado, clientes, exportadores).
+- **Ciudad más cercana** (de las ciudades del atlas) y **centro de
+  distribución propuesto más cercano** (entre los 6 primeros del modelo, con
+  el radio elegido en Centros).
+- Todo en línea recta: la ficha dice que no es el área de influencia real del
+  puerto (no es dato público). El departamento sale del contorno de
+  geoBoundaries que contiene al puerto.
 
 | Capa | Fuente | Licencia |
 |---|---|---|
 | Imagen satelital | Sentinel-2 cloudless **2016** de EOX (`tiles.maps.eox.at`, capa `s2cloudless_3857`) | CC BY 4.0, según el propio servicio (WMTSCapabilities): «Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)». Las capas 2017–2025 son CC BY-NC-SA (no comerciales): **no se usan**. Esri World Imagery se descartó porque sus términos para uso comercial sin cuenta no se pudieron confirmar. |
-| Relieve 3D | Terrarium (igual que el atlas) | SRTM/GMTED2010 (USGS), ETOPO1 (NOAA). |
-| Edificios y nombres | OpenFreeMap (`planet`, capas `building`, `place`, `water_name`) | ODbL 1.0 (OSM), atribución OpenFreeMap © OpenMapTiles. |
 
 Límites que la vista declara: la imagen es de 2016 y de 10 m por píxel (se
-ven muelles, rompeolas y patios; no barcos ni grúas). Chancay se inauguró en
-2024 y en esa imagen todavía no está; la ficha lo dice. Los edificios en
-volumen son los que OSM tiene cargados, con su altura si la tiene (si no, 6 m).
+ven muelles, rompeolas y patios; no barcos ni grúas); «Cerca» es el último
+nivel nítido. Chancay se inauguró en 2024 y en esa imagen todavía no está; la
+ficha lo dice. La ventana «Satélite 3D» anterior se reemplazó por esta vista
+embebida.

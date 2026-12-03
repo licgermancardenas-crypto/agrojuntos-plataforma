@@ -106,8 +106,8 @@ a{color:var(--forest)}
 .ld-fig svg{width:100%; height:auto; aspect-ratio:300 / 130; display:block}
 .ld-fig p{margin:0; font-size:var(--t-apoyo); color:var(--ink2)}
 .ld-fig a{white-space:nowrap}
-.fb{fill:color-mix(in srgb, var(--forest) 22%, var(--surf))}
-.fb.fuerte{fill:var(--forest)}
+.fb{fill:color-mix(in srgb, var(--serie) 28%, var(--surf))}
+.fb.fuerte{fill:var(--serie)}
 .fb.pico{fill:var(--lima)}
 .ft{fill:var(--muted); font:10px var(--f-mono); text-anchor:middle}
 .ft.fl{text-anchor:start; font-family:var(--f-sans); font-size:11px}

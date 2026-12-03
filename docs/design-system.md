@@ -39,6 +39,40 @@ baja de 12 px; el atlas, de 11 px.
 `--dur-cuenta` 800 · `--curva-entrada`, `--curva-salida`, `--curva-estandar`.
 `prefers-reduced-motion` anula toda transición.
 
+## Paleta navy y tipografía (diciembre 2026, PR #41–#44)
+
+El sitio tomó el sistema visual de Pulso Energético. Los nombres de los tokens
+no cambiaron; cambiaron sus valores:
+
+- **Oscuro (el de entrada):** `--bg` #0B1F3A navy, `--surf` #102A4C, líneas
+  #23446F; `--forest` es el acento **naranja** #F08A4B (con `--sobre-acento`
+  navy) y `--lima`, la cifra clave, **ámbar** #F0C45C.
+- **Claro:** papel #F4F1EA, tarjetas blancas, `--forest` **navy** #0B1F3A y
+  `--lima` naranja tostado #A84414.
+- **`--serie`** (nuevo): color de las barras de datos, celeste #5FB3E6 en
+  oscuro y azul #2F6FB8 en claro, con `--serie-suave`. El acento queda para
+  botones y lo que se destaca, y los gráficos no son del color de los botones.
+- Los colores de **datos** del atlas (rampa de mercado, bandas, territorios) no
+  cambiaron.
+
+**Sin monoespaciada.** `--f-mono` apunta a IBM Plex Sans: Plex Mono no llegaba
+a tiempo en una primera visita (`font-display: optional`) y las cifras caían en
+Courier New. Las columnas alinean con `font-variant-numeric: tabular-nums`, que
+el `body` aplica a todo. Las cifras grandes (KPI, tarjetas) van en Archivo.
+
+**KPI y tarjetas** son tarjetas separadas (borde, radio 12, sombra), no una
+planilla con divisiones. **Rótulos** (`.eyebrow`) en sans 11.5 px, 600,
+mayúsculas con espaciado .07em.
+
+**Menú.** Lateral sin numeración, la entrada activa como pastilla. En el
+teléfono, una sola barra con los cinco grupos («Comercio exterior» se abrevia
+«Comex», con el nombre entero en `aria-label`); tocar un grupo despliega sus
+módulos en un panel (`.navmov.desplegado`) que se cierra al elegir, tocar fuera
+o con Esc.
+
+Al tocar un CSS hay que correr `scripts/versionar_assets.py`: el `?v=` de cada
+hoja tiene que coincidir con su contenido o falla la verificación.
+
 ## Formato de cifras
 
 `usd()`: «US$ 1,734 MM» desde mil millones, «US$ 512.3 MM» desde un millón,

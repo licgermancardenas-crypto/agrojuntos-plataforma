@@ -1110,7 +1110,8 @@ var IS_SAM=2, IS_CLI=3, IS_HRS=4, IS_DEP=5, IS_REG=6, IS_PROV=7, IS_TER=8;
 
 var css=getComputedStyle(document.documentElement);
 function tok(n){ return css.getPropertyValue(n).trim(); }
-function refresh(){ css=getComputedStyle(document.documentElement); }
+function refresh(){
+  escalaSegunTema(); css=getComputedStyle(document.documentElement); }
 /* Los clientes de los sectores viajan con decimales para que la suma no
    acumule redondeos. Se muestran truncados, con la misma regla que el resumen
    —`int()` en build_dashboard_data.py—: así un departamento filtrado en el
@@ -1480,12 +1481,28 @@ if(RELMETA) toggle("tRelieve","relieve");
 else document.getElementById("tRelieve").style.display="none";
 
 /* ---------------- escalas ---------------- */
-var RAMPA=["#EDF2EA","#C9DCC2","#93BE93","#559A78","#22755F","#0B4C40"];
-var RAMPA_ACC=["#1F6B4C","#5D9330","#C9A227","#C1873F","#A34A25"];
+/* Escala de mercado y clientes, de menos a más. Cambia con el tema: en la
+   paleta navy de Pulso el valor alto tiene que ser lo que más brilla.
+   - Oscuro: azules que aclaran hasta celeste y terminan en ámbar.
+   - Claro: celestes que oscurecen hasta el navy.
+   Antes era una sola escala verde (clara = poco) para los dos temas: sobre
+   el navy, lo que menos mercado tenía era lo más luminoso del mapa. */
+var RAMPA_OSC=["#17355C","#22507F","#2F72A8","#4C9CD0","#9CCBE3","#F3D58A"];
+var RAMPA_CLA=["#E8F0F8","#C3D8EE","#8DB5DE","#548AC4","#2A5E9E","#0B1F3A"];
+var RAMPA=RAMPA_OSC.slice();
+/* Accesibilidad (horas al centro): frío = cerca, cálido = lejos. */
+var RAMPA_ACC=["#2F72A8","#4FA3D9","#F0C45C","#F08A4B","#D9542C"];
+function escalaSegunTema(){
+  var t=document.documentElement.dataset.theme;
+  var osc=t ? t==="dark" : !(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+  var r=osc?RAMPA_OSC:RAMPA_CLA;
+  for(var i=0;i<r.length;i++) RAMPA[i]=r[i];
+}
+escalaSegunTema();
 
 /* Cuatro bandas de isócrona. Los cortes son los del negocio —2, 4 y 6 h— y no
    cuartiles: es el radio de reparto lo que se está decidiendo. */
-var BANDAS=[[2,"#0B4C40"],[4,"#3E8E6B"],[6,"#C9A227"],[1e9,"#A34A25"]];
+var BANDAS=[[2,"#4FA3D9"],[4,"#2F72A8"],[6,"#F0C45C"],[1e9,"#E0663A"]];
 function BANDA(h){
   for(var i=0;i<BANDAS.length;i++) if(h<=BANDAS[i][0]) return BANDAS[i][1];
   return BANDAS[BANDAS.length-1][1];

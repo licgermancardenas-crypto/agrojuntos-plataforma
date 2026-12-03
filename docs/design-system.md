@@ -52,8 +52,11 @@ no cambiaron; cambiaron sus valores:
 - **`--serie`** (nuevo): color de las barras de datos, celeste #5FB3E6 en
   oscuro y azul #2F6FB8 en claro, con `--serie-suave`. El acento queda para
   botones y lo que se destaca, y los gráficos no son del color de los botones.
-- Los colores de **datos** del atlas (rampa de mercado, bandas, territorios) no
-  cambiaron.
+- **Escalas de datos del atlas** (`mapa.html`, PR #45): la de mercado y
+  clientes cambia con el tema (`RAMPA_OSC` azules → celeste → ámbar, de modo
+  que el valor alto es lo que más brilla sobre el navy; `RAMPA_CLA` celestes →
+  navy). Accesibilidad y bandas de isócrona: frío = cerca, cálido = lejos.
+  Los colores de territorios (`PALETA`) no cambiaron.
 
 **Sin monoespaciada.** `--f-mono` apunta a IBM Plex Sans: Plex Mono no llegaba
 a tiempo en una primera visita (`font-display: optional`) y las cifras caían en

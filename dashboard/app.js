@@ -589,7 +589,7 @@ function dibujarCurva(curva) {
      apagado: el ojo va primero al pico y después a la temporada. */
   /* Los colores se leen una vez: getComputedStyle dentro del bucle forzaba
      un recálculo de estilos por barra. */
-  var cLima = css("--lima"), cMenta = css("--forest"), cMuted = css("--muted"),
+  var cLima = css("--lima"), cMenta = css("--serie"), cMuted = css("--muted"),
       cResto = mezclar(cMenta, css("--surf"), 0.22);
   var mono = "'IBM Plex Mono','Plex Mono Respaldo',monospace";
 

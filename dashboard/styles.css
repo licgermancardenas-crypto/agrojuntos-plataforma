@@ -11,8 +11,9 @@ body{margin:0; background:var(--bg); color:var(--ink);
   font-family:var(--f-sans);
   font-size:var(--t-cuerpo); line-height:1.5; -webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--f-titulo); margin:0; text-wrap:balance}
-.mono{font-family:var(--f-mono);
-  font-variant-numeric:tabular-nums}
+/* Cifras de tabla: sans con dígitos tabulares (alinean igual que la mono y
+   no caen en Courier si la fuente tarda). */
+.mono{font-family:var(--f-sans); font-variant-numeric:tabular-nums lining-nums}
 /* Un enlace dentro de un párrafo no puede distinguirse solo por el color:
    quien no separa el verde del gris no ve que hay un enlace. Subrayado
    discreto, que se refuerza al pasar por encima. Los enlaces que son botones o
@@ -1044,3 +1045,11 @@ header.top{background:var(--surf); border:1px solid var(--line);
   .gbar button{flex:1 0 auto; padding:13px 10px; border-bottom:0; border-top:2px solid transparent}
   .gbar button[aria-selected="true"]{border-top-color:var(--forest); border-bottom-color:transparent}
 }
+
+/* ------------------------------------------------------ series (V6) -- */
+/* Las barras de datos van en el color de serie (celeste en oscuro, azul en
+   claro); el naranja queda para acentos y el ámbar para lo que se destaca. */
+.ftrack i,.mini i,.bar .bt i,.mc i,.serie .sb i{background:var(--serie)}
+.kpis .chispa{color:var(--serie)}
+.serie .sb.parcial i{background:repeating-linear-gradient(-45deg,
+  var(--serie) 0 3px, transparent 3px 6px); outline-color:var(--serie)}

@@ -589,7 +589,7 @@ function dibujarCurva(curva) {
      apagado: el ojo va primero al pico y después a la temporada. */
   /* Los colores se leen una vez: getComputedStyle dentro del bucle forzaba
      un recálculo de estilos por barra. */
-  var cLima = css("--lima"), cMenta = css("--forest"), cMuted = css("--muted"),
+  var cLima = css("--lima"), cMenta = css("--serie"), cMuted = css("--muted"),
       cResto = mezclar(cMenta, css("--surf"), 0.22);
   var mono = "'IBM Plex Mono','Plex Mono Respaldo',monospace";
 
@@ -886,7 +886,14 @@ var GRUPO_DE = {};
     b.textContent = g.querySelector(".gt").textContent;
     b.dataset.g = clave;
     b.setAttribute("role", "tab");
-    b.onclick = function () { abrirGrupo(clave); };
+    b.onclick = function () {
+      /* Tocar el grupo abierto con el panel a la vista lo cierra. */
+      var abierta = envoltura.classList.contains("desplegado") &&
+        b.getAttribute("aria-selected") === "true";
+      abrirGrupo(clave);
+      envoltura.classList.toggle("desplegado", !abierta);
+      b.setAttribute("aria-expanded", String(!abierta));
+    };
     barra.appendChild(b);
   });
 
@@ -903,6 +910,14 @@ var GRUPO_DE = {};
   nav.parentNode.insertBefore(envoltura, nav);
   envoltura.appendChild(barra);
   envoltura.appendChild(nav);
+  /* El panel de módulos se cierra al elegir uno, al tocar fuera o con Esc. */
+  function plegar() {
+    envoltura.classList.remove("desplegado");
+    barra.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+  }
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) plegar(); });
+  document.addEventListener("click", function (e) { if (!envoltura.contains(e.target)) plegar(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") plegar(); });
 
   /* Los desvanecidos de los bordes se encienden según lo que quede fuera, a un
      píxel de tolerancia porque el navegador redondea el desplazamiento. */

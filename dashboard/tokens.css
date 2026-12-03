@@ -19,6 +19,9 @@
   --line:#E4DED2; --line2:#ECE7DD;
   --forest:#0B1F3A; --forest2:#16335C; --brass:#8A6600; --brass2:#F6EBCB;
   --sky:#1F6FD1; --danger:#B4441A; --good:#2E7D5B;
+  /* Serie: color de las barras de datos. Distinto del acento para que los
+     gráficos no sean todos del color de los botones. */
+  --serie:#2F6FB8; --serie-suave:#B9CFEA;
   --shadow:0 1px 2px rgba(11,31,58,.05),0 6px 22px -14px rgba(11,31,58,.22);
 
   /* Identidad (oleada V0). Lima: solo lo clave —el SAM, el pico, la cifra que
@@ -72,6 +75,7 @@
   --line:#23446F; --line2:#1B3A60;
   --forest:#F08A4B; --forest2:#E07A3B; --brass:#F0C45C; --brass2:#2B2A1E;
   --sky:#5FB3E6; --danger:#F08A6B; --good:#5FD3A0;
+  --serie:#5FB3E6; --serie-suave:#2A4E78;
   --lima:#F0C45C;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px -14px rgba(0,0,0,.6);
   --vidrio:rgba(16,42,76,.72); --vidrio-borde:rgba(95,179,230,.18);
@@ -87,6 +91,7 @@
   --line:#23446F; --line2:#1B3A60;
   --forest:#F08A4B; --forest2:#E07A3B; --brass:#F0C45C; --brass2:#2B2A1E;
   --sky:#5FB3E6; --danger:#F08A6B; --good:#5FD3A0;
+  --serie:#5FB3E6; --serie-suave:#2A4E78;
   --lima:#F0C45C;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px -14px rgba(0,0,0,.6);
   --vidrio:rgba(16,42,76,.72); --vidrio-borde:rgba(95,179,230,.18);

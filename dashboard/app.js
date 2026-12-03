@@ -591,7 +591,7 @@ function dibujarCurva(curva) {
      un recálculo de estilos por barra. */
   var cLima = css("--lima"), cMenta = css("--serie"), cMuted = css("--muted"),
       cResto = mezclar(cMenta, css("--surf"), 0.22);
-  var mono = "'IBM Plex Mono','Plex Mono Respaldo',monospace";
+  var mono = "'IBM Plex Sans','Plex Sans Respaldo',sans-serif";
 
   curva.forEach(function (x, i) {
     var bh = (h - pad - arriba - 6) * x.v / mx;
@@ -883,7 +883,12 @@ var GRUPO_DE = {};
     });
     var b = document.createElement("button");
     b.type = "button";
-    b.textContent = g.querySelector(".gt").textContent;
+    /* En la barra del teléfono entran cinco grupos sin deslizar si el más
+       largo se abrevia; el nombre entero queda para lectores de pantalla. */
+    var nombre = g.querySelector(".gt").textContent;
+    var CORTO = { "Comercio exterior": "Comex" };
+    b.textContent = CORTO[nombre] || nombre;
+    if (CORTO[nombre]) b.setAttribute("aria-label", nombre);
     b.dataset.g = clave;
     b.setAttribute("role", "tab");
     b.onclick = function () {

@@ -14,7 +14,7 @@
 <link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
-<link rel="stylesheet" href="/tokens.css?v=6ead5b74">
+<link rel="stylesheet" href="/tokens.css?v=0c549772">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <style>
 /* Los tokens comunes vienen de tokens.css. Aquí solo lo del atlas: la tierra
@@ -45,9 +45,9 @@ body{background:var(--bg); color:var(--ink); margin:0;
   font-family:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,sans-serif;
   font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Archivo,"Archivo Respaldo",system-ui,sans-serif; margin:0; text-wrap:balance}
-.mono{font-family:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
+.mono{font-family:var(--f-mono);
   font-variant-numeric:tabular-nums}
-.eyebrow{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11px; font-weight:500;
+.eyebrow{font-family:var(--f-mono); font-size:11px; font-weight:500;
   letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 :focus-visible{outline:2px solid var(--brass); outline-offset:2px}
 
@@ -106,7 +106,7 @@ nav a.on{color:var(--forest); border-bottom-color:var(--forest); font-weight:600
 .kpis{display:flex; flex-wrap:wrap}
 .kpi{padding:0 16px; border-left:1px solid var(--line)}
 .kpi:first-child{padding-left:0; border-left:0}
-.kpi .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:18px; font-weight:600;
+.kpi .v{font-family:var(--f-mono); font-size:18px; font-weight:600;
   letter-spacing:-.02em; display:block; line-height:1.15; color:var(--forest)}
 .kpi .l{display:block; font-size:11px; color:var(--muted); margin-top:3px;
   letter-spacing:.1em; text-transform:uppercase}
@@ -152,7 +152,7 @@ input[type="search"]::placeholder{color:var(--faint)}
 .filtrosbtn::after{content:"▾"; color:var(--faint)}
 .filtrosbtn[aria-expanded="true"]::after{content:"▴"}
 .filtrosbtn.activos{border-color:var(--forest); color:var(--forest); font-weight:600}
-.cuenta{margin-left:auto; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:12px;
+.cuenta{margin-left:auto; font-family:var(--f-mono); font-size:12px;
   color:var(--muted); white-space:nowrap}
 
 .stage{display:grid; grid-template-columns:290px minmax(0,1fr) 300px;
@@ -299,7 +299,7 @@ html.embed .barra{margin-top:0}
 .zoom button{width:29px; height:29px; border:1px solid var(--line);
   background:var(--surf); color:var(--ink); border-radius:7px; cursor:pointer;
   font-size:15px; line-height:1; box-shadow:var(--shadow);
-  font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
+  font-family:var(--f-mono)}
 .zoom button.w{width:auto; padding:0 10px; font-size:12px}
 .legend{position:absolute; right:10px; bottom:11px; background:var(--surf);
   border:1px solid var(--line); border-radius:8px; padding:8px 10px;
@@ -316,7 +316,7 @@ html.embed .barra{margin-top:0}
 .ramp{display:flex; height:8px; border-radius:3px; overflow:hidden; margin-top:2px}
 .ramp i{flex:1}
 .rampL{display:flex; justify-content:space-between; font-size:11px;
-  color:var(--muted); font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
+  color:var(--muted); font-family:var(--f-mono)}
 
 .tip{position:absolute; pointer-events:none; background:var(--surf);
   border:1px solid var(--line); border-radius:8px; padding:9px 11px;
@@ -327,7 +327,7 @@ html.embed .barra{margin-top:0}
 .tip .m{color:var(--muted); font-size:11.5px; margin-bottom:6px}
 .tip dl{display:grid; grid-template-columns:auto auto; gap:2px 12px; margin:0}
 .tip dt{color:var(--muted); font-size:12px}
-.tip dd{margin:0; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:12px;
+.tip dd{margin:0; font-family:var(--f-mono); font-size:12px;
   text-align:right; font-variant-numeric:tabular-nums}
 
 /* La lista lleva hasta ochenta filas y conserva su scroll, pero no lo
@@ -347,7 +347,7 @@ html.embed .barra{margin-top:0}
   color:var(--ink); cursor:pointer; font:inherit}
 .item:hover{background:var(--surf2)}
 .item[aria-pressed="true"]{background:var(--brass2)}
-.item .r{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11px; color:var(--muted)}
+.item .r{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
 .item[aria-pressed="true"] .r{color:var(--brass); font-weight:600}
 /* La celda del medio es un span; sin volverla contenedor de bloque, el
    nombre, la region y la barra se encabalgan. min-width:0 permite que el
@@ -357,7 +357,7 @@ html.embed .barra{margin-top:0}
   text-overflow:ellipsis; white-space:nowrap}
 .item .s{font-size:11px; color:var(--muted); margin-top:1px; overflow:hidden;
   text-overflow:ellipsis; white-space:nowrap}
-.item .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:11.5px; text-align:right}
+.item .v{font-family:var(--f-mono); font-size:11.5px; text-align:right}
 .bar{width:48px; height:4px; background:var(--line2); border-radius:2px;
   overflow:hidden; margin-top:4px; flex:none}
 .bar i{display:block; height:100%; background:var(--forest)}
@@ -375,12 +375,12 @@ html.embed .barra{margin-top:0}
 .det h3{font-size:16px; font-weight:700; letter-spacing:-.01em}
 .chip{display:inline-flex; gap:5px; margin-top:5px; padding:3px 8px;
   border-radius:20px; background:var(--brass2); color:var(--brass);
-  font-size:11px; font-weight:600; font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace}
+  font-size:11px; font-weight:600; font-family:var(--f-mono)}
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:11px;
   background:var(--line2); border:1px solid var(--line2); border-radius:8px;
   overflow:hidden}
 .grid div{background:var(--surf); padding:7px 9px}
-.grid .v{font-family:"IBM Plex Mono","Plex Mono Respaldo",monospace; font-size:13.5px;
+.grid .v{font-family:var(--f-mono); font-size:13.5px;
   font-weight:600; display:block; color:var(--forest)}
 .grid .l{font-size:11px; color:var(--muted); display:block; margin-top:1px}
 .hint{color:var(--muted); font-size:12px; padding:12px; line-height:1.55}
@@ -632,6 +632,7 @@ html.embed .navmov{display:none}
 .tj-gal .tj-cifra{margin-top:10px}
 .tj-gal .tj-boton{align-self:flex-start; margin-top:12px}
 .tj-gal .tj-cred{margin-top:auto; padding-top:10px}
+body{font-variant-numeric:tabular-nums}
 </style>
 <script>
 /* El tema se fija antes de pintar: al final del documento, la página aparecería

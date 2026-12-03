@@ -7,7 +7,7 @@
    tokens.css y las fuentes en fuentes.css; los dos se cargan antes que este. */
 
 *{box-sizing:border-box}
-body{margin:0; background:var(--bg); color:var(--ink);
+body{margin:0; background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums;
   font-family:var(--f-sans);
   font-size:var(--t-cuerpo); line-height:1.5; -webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--f-titulo); margin:0; text-wrap:balance}
@@ -1053,3 +1053,9 @@ header.top{background:var(--surf); border:1px solid var(--line);
 .kpis .chispa{color:var(--serie)}
 .serie .sb.parcial i{background:repeating-linear-gradient(-45deg,
   var(--serie) 0 3px, transparent 3px 6px); outline-color:var(--serie)}
+
+/* Barra del teléfono: los cinco grupos en partes iguales, sin desplazamiento. */
+@media (max-width:900px){
+  .gbar,.gbar.masini,.gbar.masfin,.gbar.masini.masfin{mask-image:none; overflow:visible}
+  .gbar button{flex:1 1 0; min-width:0; padding:13px 1px; font-size:12px; letter-spacing:-.01em; text-align:center}
+}

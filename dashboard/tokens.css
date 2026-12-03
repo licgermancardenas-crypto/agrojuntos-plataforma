@@ -37,7 +37,10 @@
   --firma-mercado:#A84414; --firma-territorio:#1A5CAD; --firma-empresas:#7A5A00;
   --firma-comercio:#6A3BAE; --firma-metodologia:#4F5866;
   /* Familias. Mono para cifras, rótulos y eyebrows; sans para leer. */
-  --f-mono:"IBM Plex Mono","Plex Mono Respaldo",ui-monospace,monospace;
+  /* --f-mono ya no es monoespaciada: IBM Plex Mono no llegaba a tiempo en una
+     primera visita (font-display: optional) y caía en Courier New. Las cifras
+     alinean con dígitos tabulares de la sans (font-variant-numeric). */
+  --f-mono:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-sans:"IBM Plex Sans","Plex Sans Respaldo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-titulo:"Archivo","Archivo Respaldo","IBM Plex Sans","Plex Sans Respaldo",system-ui,sans-serif;
 

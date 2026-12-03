@@ -49,7 +49,7 @@ a{color:var(--forest)}
 .pt-cifras dt{font-family:var(--f-mono); font-size:var(--t-etiqueta); letter-spacing:.12em;
   color:var(--muted)}
 .pt-cifras dd{margin:0}
-.pt-cifra{font-family:var(--f-mono); font-weight:600; font-size:clamp(20px, 1.1rem + .8vw, 28px);
+.pt-cifra{font-family:var(--f-titulo); font-variant-numeric:tabular-nums; font-weight:650; font-size:clamp(20px, 1.1rem + .8vw, 28px);
   color:var(--forest); white-space:nowrap; line-height:1.3; letter-spacing:-.02em}
 .pt-cifras .clave{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--lima) 70%, transparent)}
 .pt-cifras .clave .pt-cifra{color:var(--lima)}

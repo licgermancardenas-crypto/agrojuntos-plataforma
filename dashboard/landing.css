@@ -24,7 +24,7 @@ a{color:var(--forest)}
 /* La foto ocupa toda la portada con un velo que garantiza el contraste del
    texto; el alto está fijado por CSS, así que nada salta al llegar la foto. */
 .ld-hero{position:relative; min-height:min(88vh, 780px); display:flex; flex-direction:column;
-  overflow:hidden; color:#F2F7F4; background:#0B1C18}
+  overflow:hidden; color:#F2F7F4; background:#0B1F3A}
 .ld-hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   object-position:50% 55%}
 .ld-hero-velo{position:absolute; inset:0;
@@ -34,10 +34,10 @@ a{color:var(--forest)}
   gap:16px; max-width:1200px; width:100%; margin:0 auto; padding:18px 24px}
 .ld-marca{font-family:var(--f-titulo); font-weight:700; font-size:20px; color:#F2F7F4;
   text-decoration:none}
-.ld-hero .ld-btn-sec{color:#F2F7F4; background:rgba(6,18,15,.45); border-color:rgba(242,247,244,.4)}
+.ld-hero .ld-btn-sec{color:#F2F7F4; background:rgba(11,31,58,.5); border-color:rgba(242,247,244,.4)}
 .ld-hero-txt{position:relative; max-width:1200px; width:100%; margin:auto auto 0;
   padding:24px 24px 56px}
-.ld-hero .ld-eyebrow{color:#7BE0BA}
+.ld-hero .ld-eyebrow{color:#F6A877}
 .ld-hero h1{font-family:var(--f-titulo); font-size:clamp(34px, 2.4rem + 2vw, 64px);
   line-height:1.04; letter-spacing:-.025em; margin:12px 0 16px; max-width:14ch; text-wrap:balance}
 .ld-hero p{font-size:clamp(16px, .95rem + .3vw, 19px); max-width:54ch; margin:0 0 24px;
@@ -45,9 +45,9 @@ a{color:var(--forest)}
 .ld-cifras{display:flex; flex-wrap:wrap; gap:10px 32px; margin:0 0 28px}
 .ld-cifras dt{font-family:var(--f-mono); font-size:var(--t-etiqueta); letter-spacing:.1em;
   color:#B9CEC5}
-.ld-cifras dd{margin:2px 0 0; font-family:var(--f-mono); font-weight:600; font-size:24px;
-  color:#7BE0BA; white-space:nowrap}
-.ld-cifras div:nth-child(2) dd{color:#C8F169}
+.ld-cifras dd{margin:2px 0 0; font-family:var(--f-titulo); font-variant-numeric:tabular-nums; font-weight:650; font-size:26px;
+  color:#F6A877; white-space:nowrap}
+.ld-cifras div:nth-child(2) dd{color:#F0C45C}
 
 /* ------------------------------------------------------------- captura -- */
 .ld-captura{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:40px;

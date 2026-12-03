@@ -14,7 +14,7 @@
 <link rel="preload" href="/fuentes/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fuentes.css?v=dc245000">
-<link rel="stylesheet" href="/tokens.css?v=908934d4">
+<link rel="stylesheet" href="/tokens.css?v=ad107ebc">
 <link rel="stylesheet" href="/buscador.css?v=d539d797">
 <style>
 /* Los tokens comunes vienen de tokens.css. Aquí solo lo del atlas: la tierra
@@ -503,26 +503,26 @@ html.embed .navmov{display:none}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#05080F; --surf:#0A1222; --surf2:#0E1A2E; --surf3:#13223A;
-    --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#7F93B2;
-    --line:#1E2E4A; --line2:#172439;
-    --forest:#F08A4B; --forest2:#E07A3B; --sobre-acento:#05080F;
+    --bg:#0B1F3A; --surf:#102A4C; --surf2:#143257; --surf3:#183A63;
+    --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#8AA3C7;
+    --line:#23446F; --line2:#1B3A60;
+    --forest:#F08A4B; --forest2:#E07A3B; --sobre-acento:#0B1F3A;
     --brass:#F0C45C; --brass2:#2B2410; --sky:#5FB3E6; --lima:#F0C45C;
-    --land:#0D1526; --land-line:#2A3A58;
-    --vidrio:rgba(10,18,34,.72); --vidrio-borde:rgba(95,179,230,.16); --topo:rgba(95,179,230,.06);
+    --land:#163560; --land-line:#2F5585;
+    --vidrio:rgba(16,42,76,.72); --vidrio-borde:rgba(95,179,230,.16); --topo:rgba(95,179,230,.045);
     --c-mar:#F08A4B; --c-flu:#5FB3E6; --c-3:#A58BE8; --c-4:#F0C45C;
     --sombra-tj:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px -14px rgba(0,0,0,.9);
     --firma-mercado:#F08A4B; --firma-territorio:#5FB3E6; --firma-empresas:#F0C45C; --firma-comercio:#A58BE8;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#05080F; --surf:#0A1222; --surf2:#0E1A2E; --surf3:#13223A;
-  --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#7F93B2;
-  --line:#1E2E4A; --line2:#172439;
-  --forest:#F08A4B; --forest2:#E07A3B; --sobre-acento:#05080F;
+  --bg:#0B1F3A; --surf:#102A4C; --surf2:#143257; --surf3:#183A63;
+  --ink:#F2F5FA; --ink2:#C9D6EA; --muted:#9DB7DD; --faint:#8AA3C7;
+  --line:#23446F; --line2:#1B3A60;
+  --forest:#F08A4B; --forest2:#E07A3B; --sobre-acento:#0B1F3A;
   --brass:#F0C45C; --brass2:#2B2410; --sky:#5FB3E6; --lima:#F0C45C;
-  --land:#0D1526; --land-line:#2A3A58;
-  --vidrio:rgba(10,18,34,.72); --vidrio-borde:rgba(95,179,230,.16); --topo:rgba(95,179,230,.06);
+  --land:#163560; --land-line:#2F5585;
+  --vidrio:rgba(16,42,76,.72); --vidrio-borde:rgba(95,179,230,.16); --topo:rgba(95,179,230,.045);
   --c-mar:#F08A4B; --c-flu:#5FB3E6; --c-3:#A58BE8; --c-4:#F0C45C;
   --sombra-tj:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px -14px rgba(0,0,0,.9);
   --firma-mercado:#F08A4B; --firma-territorio:#5FB3E6; --firma-empresas:#F0C45C; --firma-comercio:#A58BE8;
@@ -536,7 +536,7 @@ html.embed .navmov{display:none}
 .kpi .l{order:0; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
   color:var(--kc,var(--c-mar)); font-family:var(--f-sans)}
 .kpi .n{font-size:11.5px; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.kpi .v{margin-top:6px; font-size:26px; line-height:1.05; color:var(--ink); font-weight:600; letter-spacing:-.02em}
+.kpi .v{font-family:var(--f-titulo); font-variant-numeric:tabular-nums; margin-top:6px; font-size:26px; line-height:1.05; color:var(--ink); font-weight:600; letter-spacing:-.02em}
 .kpi-1{--kc:var(--c-mar)} .kpi-2{--kc:var(--c-4)} .kpi-3{--kc:var(--c-flu)} .kpi-4{--kc:var(--c-3)}
 @media (max-width:700px){
   /* Dos filas de tarjeta (rótulo, nota y cifra) más el hueco: se reserva
@@ -567,7 +567,7 @@ html.embed .navmov{display:none}
 .tj-rot-2{color:var(--c-4)} .tj-rot-3{color:var(--c-3)} .tj-rot-4{color:var(--c-flu)}
 .tj-mar .tj-rot-4{color:var(--c-flu)} .tj-flu .tj-rot-4{color:var(--c-mar)}
 .tj-nota{color:var(--muted); font-size:12px}
-.tj-cifra{font-family:var(--f-mono); font-variant-numeric:tabular-nums; font-size:26px; font-weight:600;
+.tj-cifra{font-family:var(--f-titulo); font-variant-numeric:tabular-nums; font-size:26px; font-weight:600;
   letter-spacing:-.02em; color:var(--ink); line-height:1.1; margin-top:4px}
 .tj-img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:var(--line)}
 .tj-cred{font-size:10.5px; color:var(--faint); line-height:1.4; margin-top:6px}
@@ -2568,6 +2568,16 @@ var GL = { activo:false };
                     "label_state","label_other","label_village","label_town",
                     "label_city","label_city_capital"];
   function capas(){
+    /* La base oscura de OpenFreeMap es gris casi negro: en la paleta navy
+       el mar y el fondo se tiñen del mismo azul que la página. */
+    if(temaCargado==="dark"){
+      map.getStyle().layers.forEach(function(l){
+        try{
+          if(l.type==="background") map.setPaintProperty(l.id,"background-color","#0E2444");
+          else if(l.type==="fill" && /water|ocean|lake/i.test(l.id)) map.setPaintProperty(l.id,"fill-color","#081830");
+        }catch(e){}
+      });
+    }
     BASE_OCULTAS.forEach(function(id){ if(map.getLayer(id)) map.setLayoutProperty(id,"visibility","none"); });
     var antes=primeraEtiqueta(), T=function(n){ return tok(n); };
     var fuente=function(id, data){ map.addSource(id, {type:"geojson", data:data||vacio()}); };

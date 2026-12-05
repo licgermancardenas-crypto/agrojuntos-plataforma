@@ -2163,6 +2163,12 @@ function aplicarVista(v){
 document.querySelectorAll("#vistaCtl [data-vista]").forEach(function(b){
   b.onclick=function(){
     var v=b.dataset.vista;
+    /* Las horas al centro provincial existen solo por hexágono: elegir otra
+       geometría con Accesibilidad activa vuelve la métrica a Mercado, que es
+       lo que esa geometría sabe mostrar. */
+    if(st.capa==="acceso" && v!=="hex"){
+      var bs=document.querySelector('.seg [data-capa="sam"]'); if(bs) bs.click();
+    }
     if(v==="hex"){ aplicarVista(v); return; }
     /* Se marca el botón antes de que llegue la respuesta: si no, el control
        se queda sin pulsar y parece que el clic no hizo nada. */
@@ -2183,6 +2189,10 @@ document.querySelectorAll("#vistaCtl [data-vista]").forEach(function(b){
 document.querySelectorAll(".seg [data-capa]").forEach(function(b){
   b.onclick=function(){
     st.capa=b.dataset.capa;
+    /* Accesibilidad solo tiene dato por hexágono (sectores, puntos,
+       provincias y calor traen solo mercado): se pasa a la grilla en vez de
+       cambiar la leyenda y dejar el mapa pintado por mercado. */
+    if(st.capa==="acceso" && st.vista!=="hex"){ st.vista="hex"; marcarVista("hex"); }
     document.querySelectorAll(".seg [data-capa]").forEach(function(o){
       o.setAttribute("aria-pressed", String(o===b)); });
     document.getElementById("hubCtl").style.display =
@@ -2213,7 +2223,9 @@ function renderLegend(){
     h='<div class="eyebrow">Horas al centro provincial</div>'+
       '<div class="ramp">'+RAMPA_ACC.map(function(c){
         return '<i style="background:'+c+'"></i>'; }).join("")+'</div>'+
-      '<div class="rampL"><span>0 h</span><span>8 h +</span></div>';
+      '<div class="rampL"><span>0 h</span><span>8 h +</span></div>'+
+      '<div style="font-size:11px;color:var(--muted);margin-top:6px;max-width:190px;line-height:1.35">'+
+      'Por hexágono: sectores, puntos y provincias solo traen el mercado.</div>';
   } else if(st.capa==="territorios"){
     h='<div class="eyebrow">Territorios de venta</div>'+
       '<div class="row"><span class="dot" style="background:'+PALETA[0]+
